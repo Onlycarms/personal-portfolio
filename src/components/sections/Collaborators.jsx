@@ -10,14 +10,14 @@ const collaborators = [
   {
     initials: "DB",
     name: "Dhennis Sewel Bagtas",
-    role: "AI Trainer/Full-Stack Developer",
+    role: "AI Trainer | Full-Stack Developer",
     colors: [[59, 130, 246]],
     bgClass: "bg-blue-900",
   },
   {
     initials: "CL",
     name: "Charles Ivan Lunita",
-    role: "AI Trainer/Full-Stack Developer",
+    role: "AI Trainer | Full-Stack Developer",
     colors: [
       [236, 72, 153],
       [232, 121, 249],
@@ -27,14 +27,14 @@ const collaborators = [
   {
     initials: "NG",
     name: "Nathaniel Garcia",
-    role: "AI Trainer/Full-Stack Developer",
+    role: "AI Trainer | Full-Stack Developer",
     colors: [[34, 197, 94]],
     bgClass: "bg-emerald-900",
   },
   {
-    initials: "AL",
-    name: "Anna Lee",
-    role: "Content Strategist",
+    initials: "MJ",
+    name: "Marc Joseph Carmona",
+    role: "AI Trainer | Front-End Developer | UI/UX Designer",
     colors: [[14, 165, 233]],
     bgClass: "bg-sky-900",
   },
@@ -61,13 +61,23 @@ const CornerIcon = ({ className }) => {
   );
 };
 
-const Card = ({ title, icon, children, description }) => {
+const Card = ({ title, icon, children, description, hoverColor }) => {
   const [hovered, setHovered] = useState(false);
+
+  // Convert RGB array to darker CSS color for background (30% brightness)
+  const bgColor = hoverColor
+    ? `rgb(${Math.floor(hoverColor[0] * 0.3)}, ${Math.floor(hoverColor[1] * 0.3)}, ${Math.floor(hoverColor[2] * 0.3)})`
+    : "transparent";
+
   return (
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={styles.revealCard}
+      style={{
+        backgroundColor: hovered ? bgColor : "transparent",
+        transition: "background-color 0.3s ease",
+      }}
     >
       {/* Corner Icons */}
       <CornerIcon className={styles.cornerTopLeft} />
@@ -136,6 +146,7 @@ export default function Collaborators() {
               title={collab.name}
               description={collab.role}
               icon={<Icon>{collab.initials}</Icon>}
+              hoverColor={collab.colors[0]}
             >
               <CanvasRevealEffect
                 animationSpeed={3}

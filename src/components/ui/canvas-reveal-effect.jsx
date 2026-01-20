@@ -1,6 +1,6 @@
 "use client";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import React, { useMemo, useRef } from "react";
+import React, { useMemo, useRef, useState, useEffect } from "react";
 import * as THREE from "three";
 
 export const CanvasRevealEffect = ({
@@ -279,6 +279,16 @@ const ShaderMaterial = ({ source, uniforms, maxFps = 60 }) => {
 };
 
 const Shader = ({ source, uniforms, maxFps = 60 }) => {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
+
   return (
     <Canvas
       style={{
@@ -287,6 +297,8 @@ const Shader = ({ source, uniforms, maxFps = 60 }) => {
         height: "100%",
         width: "100%",
       }}
+      gl={{ antialias: false }}
+      dpr={1}
     >
       <ShaderMaterial source={source} uniforms={uniforms} maxFps={maxFps} />
     </Canvas>

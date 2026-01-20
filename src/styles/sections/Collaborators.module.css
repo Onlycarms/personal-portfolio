@@ -100,7 +100,7 @@
 }
 
 .canvasContainer {
-  background-color: rgba(15, 23, 42, 1);
+  background-color: transparent;
 }
 
 @media (max-width: 1200px) {
