@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeader } from "../ui";
 import { CanvasRevealEffect } from "../ui/canvas-reveal-effect";
-import styles from "./Collaborators.module.css";
+import styles from "@/styles/sections/Collaborators.module.css";
 
 const collaborators = [
   {

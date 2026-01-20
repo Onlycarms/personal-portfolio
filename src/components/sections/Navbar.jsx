@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import styles from "./Navbar.module.css";
+import styles from "@/styles/sections/Navbar.module.css";
 
 const navLinks = [
   { href: "#home", label: "Home" },

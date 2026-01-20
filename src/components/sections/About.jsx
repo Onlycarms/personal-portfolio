@@ -1,5 +1,5 @@
 import { SectionHeader } from "../ui";
-import styles from "./About.module.css";
+import styles from "@/styles/sections/About.module.css";
 
 const stats = [
   { number: "3+", label: "Years Experience" },

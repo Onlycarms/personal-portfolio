@@ -1,5 +1,5 @@
 import { Button } from "../ui";
-import styles from "./Hero.module.css";
+import styles from "@/styles/sections/Hero.module.css";
 
 export default function Hero() {
   return (

@@ -1,5 +1,5 @@
 import { SectionHeader } from "../ui";
-import styles from "./Experience.module.css";
+import styles from "@/styles/sections/Experience.module.css";
 
 const timeline = [
   {

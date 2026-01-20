@@ -1,4 +1,4 @@
-import styles from './SectionHeader.module.css';
+import styles from "@/styles/ui/SectionHeader.module.css";
 
 export default function SectionHeader({ tag, title }) {
   return (
