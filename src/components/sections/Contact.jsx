@@ -104,6 +104,10 @@ export default function Contact() {
             </Button>
           </form>
         </div>
+
+        <div className={styles.contactBottom}>
+          <p>&copy; 2026 Marc Joseph Carmona. All rights reserved.</p>
+        </div>
       </div>
     </section>
   );
