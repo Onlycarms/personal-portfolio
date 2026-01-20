@@ -4,12 +4,12 @@ import { useState, useEffect, useRef } from "react";
 import styles from "@/styles/sections/Navbar.module.css";
 
 const navLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#collaborators", label: "Collaborators" },
-  { href: "#contact", label: "Contact" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "collaborators", label: "Collaborators" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -37,8 +37,23 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleLinkClick = () => {
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
     setIsOpen(false);
+
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      // Clean the URL without showing the hash
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  };
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    setIsOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.history.replaceState(null, "", window.location.pathname);
   };
 
   return (
@@ -46,13 +61,16 @@ export default function Navbar() {
       className={`${styles.navbar} ${scrolled ? styles.scrolled : ""} ${hidden ? styles.hidden : ""}`}
     >
       <div className={styles.navContainer}>
-        <a href="#" className={styles.navLogo}>
+        <a href="/" onClick={handleLogoClick} className={styles.navLogo}>
           MJC
         </a>
         <ul className={`${styles.navMenu} ${isOpen ? styles.active : ""}`}>
           {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={handleLinkClick}>
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                onClick={(e) => handleNavClick(e, link.id)}
+              >
                 {link.label}
               </a>
             </li>
