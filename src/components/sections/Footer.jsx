@@ -1,4 +1,5 @@
 import styles from "@/styles/sections/Footer.module.css";
+import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 
 export default function Footer() {
   return (
@@ -12,7 +13,9 @@ export default function Footer() {
 
       <div className={styles.footerContent}>
         {/* Large "marc" text */}
-        <h2 className={styles.footerName}>marc</h2>
+        <div className={styles.footerNameContainer}>
+          <TextHoverEffect text="MARC" />
+        </div>
       </div>
     </footer>
   );
