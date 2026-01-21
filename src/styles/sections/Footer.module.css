@@ -118,7 +118,9 @@
 
 .socialIcons a {
   color: inherit;
-  transition: color 0.2s;
+  transition:
+    color 0.2s,
+    transform 0.2s ease-out; /* Add transform transition */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,6 +128,7 @@
 
 .socialIcons a:hover {
   color: #fff;
+  transform: scale(1.1); /* Add scale effect */
 }
 
 @media (max-width: 768px) {

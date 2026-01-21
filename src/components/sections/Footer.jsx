@@ -96,7 +96,7 @@ export default function Footer() {
 
         {/* Large "marc" text */}
         <div className={styles.footerNameContainer}>
-          <TextHoverEffect text="MARC" />
+          <TextHoverEffect text="MARC" duration={0.5} />
         </div>
       </div>
     </footer>
