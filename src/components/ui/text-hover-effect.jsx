@@ -95,7 +95,7 @@ export const TextHoverEffect = ({ text = "ACET", duration }) => {
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
-        strokeWidth="0.5"
+        strokeWidth="0.15"
         className={`${styles.textCommon} ${styles.textStroke}`}
         style={{ opacity: 0.5 }}
       >
