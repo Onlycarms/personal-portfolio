@@ -1,8 +1,8 @@
 import '@/styles/globals.css';
 
 export const metadata = {
-  title: 'Marc Joseph Carmona | Portfolio',
-  description: 'Marc Joseph Carmona - Front End Developer, UI/UX Designer, and AI Trainer Portfolio',
+  title: 'Marc Carmona | Portfolio',
+  description: 'Marc Joseph Carmona - Front End Developer and UI/UX Designer Portfolio',
 };
 
 export default function RootLayout({ children }) {

@@ -1,56 +1,77 @@
-/* ===== CSS VARIABLES ===== */
-:root {
-    --primary: #6366f1;
-    --primary-dark: #4f46e5;
-    --primary-light: #818cf8;
-    --secondary: #0ea5e9;
-    --accent: #f472b6;
-    --dark: #0f172a;
-    --gray-800: #1f2937;
-    --gray-700: #374151;
-    --gray-600: #4b5563;
-    --gray-500: #6b7280;
-    --gray-400: #9ca3af;
-    --gray-300: #d1d5db;
-    --white: #ffffff;
-    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-    --gradient-secondary: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
-    --font-primary: 'Outfit', sans-serif;
-    --font-secondary: 'Inter', sans-serif;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --radius-full: 9999px;
-    --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
-    --transition-normal: 0.3s ease;
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #60a5fa;
+  --color-secondary: #e0f2fe;
+  --color-accent: #3b82f6;
+  --color-dark: #0f172a;
+  
+  --font-primary: 'Outfit', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
 }
 
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { font-family: var(--font-secondary); background: var(--dark); color: var(--gray-300); line-height: 1.6; overflow-x: hidden; }
-h1, h2, h3, h4 { font-family: var(--font-primary); font-weight: 700; color: var(--white); line-height: 1.2; }
-a { text-decoration: none; color: inherit; transition: var(--transition-normal); }
-ul { list-style: none; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@layer base {
+  :root {
+    --background: #f8fafc; /* very light gray, almost white */
+    --foreground: #0f172a; /* slate 900 for text */
+  }
 
-/* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; font-family: var(--font-primary); font-size: 1rem; font-weight: 600; border-radius: var(--radius-full); cursor: pointer; border: none; transition: var(--transition-normal); }
-.btn-primary { background: var(--gradient-primary); color: var(--white); box-shadow: var(--shadow-glow); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(99, 102, 241, 0.5); }
-.btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--gray-600); }
-.btn-secondary:hover { border-color: var(--primary); color: var(--primary-light); }
-.btn-full { width: 100%; }
+  html {
+    scroll-behavior: smooth;
+  }
 
-/* Sections */
-section { padding: 100px 0; }
-.section-header { text-align: center; margin-bottom: 60px; }
-.section-tag { display: inline-block; padding: 8px 20px; background: rgba(99, 102, 241, 0.15); border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; color: var(--primary-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
-.section-title { font-size: clamp(2rem, 5vw, 3rem); }
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-secondary antialiased overflow-x-hidden;
+  }
 
-/* Image Placeholder */
-.image-placeholder { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 100%); border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--gray-500); border: 1px solid var(--gray-700); }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-primary font-bold text-dark tracking-tight;
+  }
+}
 
-/* Responsive */
-@media (max-width: 768px) {
-    section { padding: 60px 0; }
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-8 py-3.5 font-primary text-base font-semibold rounded-full cursor-pointer transition-all duration-300 border-none outline-none;
+  }
+  .btn-primary {
+    @apply bg-primary text-white shadow-lg shadow-primary/30 hover:-translate-y-1 hover:shadow-primary/50;
+  }
+  .btn-secondary {
+    @apply bg-white text-primary border-2 border-primary hover:bg-primary/5 hover:border-primary-dark;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white shadow-xl rounded-2xl;
+  }
+  
+  .blue-gradient-bg {
+    @apply bg-gradient-to-br from-primary to-accent;
+  }
+  
+  .section-padding {
+    @apply py-20 md:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl mb-12;
+  }
+}
+
+/* Utilities for the dotted noise background */
+.bg-dots {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
