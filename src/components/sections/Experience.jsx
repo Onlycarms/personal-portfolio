@@ -15,7 +15,7 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="section-padding bg-gray-50 border-t border-gray-100">
+    <section id="experience" className="section-padding bg-transparent border-t border-gray-100">
       <div className="container-custom">
         <div className="text-center mb-16">
           <p className="text-sm uppercase tracking-wider font-semibold text-primary mb-2">Background</p>

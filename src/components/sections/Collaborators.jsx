@@ -95,7 +95,7 @@ const Card = ({ title, icon, children, description }) => {
 
 export default function Collaborators() {
   return (
-    <section id="collaborators" className="section-padding bg-white">
+    <section id="collaborators" className="section-padding bg-transparent">
       <div className="container-custom">
         <div className="text-center mb-16">
           <p className="text-sm uppercase tracking-wider font-semibold text-primary mb-2">Connections</p>

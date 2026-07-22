@@ -32,10 +32,10 @@ export default function Footer() {
                   Anything in Mind?
                 </h2>
                 <div className="flex items-center gap-4 md:gap-6">
-                  <span className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight font-primary group-hover:text-primary-light transition-colors duration-300 tracking-tight uppercase">
+                  <span className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight font-primary group-hover:text-primary transition-colors duration-300 tracking-tight uppercase">
                     Let&apos;s Talk
                   </span>
-                  <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white flex items-center justify-center text-dark shadow-xl shadow-white/10 group-hover:bg-primary group-hover:text-white group-hover:shadow-primary/40 group-hover:scale-110 transition-all duration-300 relative mt-2 md:mt-0">
+                  <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/20 group-hover:bg-primary-dark group-hover:scale-110 transition-all duration-300 relative mt-2 md:mt-0">
                     {/* Subtle continuous pulse behind the button */}
                     <div className="absolute inset-0 rounded-full bg-primary/30 animate-ping opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     

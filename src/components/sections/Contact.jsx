@@ -1,6 +1,6 @@
 export default function Contact() {
   return (
-    <section id="contact" className="section-padding bg-white relative overflow-hidden border-b border-gray-100">
+    <section id="contact" className="section-padding bg-transparent relative overflow-hidden border-b border-gray-100">
       
       {/* Decorative scribbles - SVG placeholders */}
       <div className="absolute top-20 left-10 text-gray-200 hidden lg:block -z-10">

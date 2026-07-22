@@ -34,13 +34,19 @@ export default function Navbar() {
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
       window.history.replaceState(null, "", window.location.pathname);
+    } else {
+      window.location.href = `/#${id}`;
     }
   };
 
   const handleLogoClick = (e) => {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    window.history.replaceState(null, "", window.location.pathname);
+    if (window.location.pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", window.location.pathname);
+    } else {
+      window.location.href = "/";
+    }
   };
 
   return (
