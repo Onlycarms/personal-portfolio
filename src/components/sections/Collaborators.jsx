@@ -2,41 +2,35 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SectionHeader } from "../ui";
 import { CanvasRevealEffect } from "../ui/canvas-reveal-effect";
-import styles from "@/styles/sections/Collaborators.module.css";
 
 const collaborators = [
   {
     initials: "DB",
     name: "Dhennis Sewel Bagtas",
-    role: "AI Trainer | Full-Stack Developer",
-    colors: [[59, 130, 246]],
-    bgClass: "bg-blue-900",
+    role: "Full-Stack Developer",
+    colors: [[59, 130, 246]], // Blue
   },
   {
     initials: "CL",
     name: "Charles Ivan Lunita",
-    role: "AI Trainer | Full-Stack Developer",
+    role: "Full-Stack Developer",
     colors: [
       [236, 72, 153],
       [232, 121, 249],
-    ],
-    bgClass: "bg-pink-900",
+    ], // Pink
   },
   {
     initials: "NG",
     name: "Nathaniel Garcia",
-    role: "AI Trainer | Full-Stack Developer",
-    colors: [[34, 197, 94]],
-    bgClass: "bg-emerald-900",
+    role: "Full-Stack Developer",
+    colors: [[34, 197, 94]], // Green
   },
   {
     initials: "MJ",
     name: "Marc Joseph Carmona",
-    role: "AI Trainer | Front-End Developer | UI/UX Designer",
-    colors: [[14, 165, 233]],
-    bgClass: "bg-sky-900",
+    role: "Front-End Developer",
+    colors: [[14, 165, 233]], // Sky
   },
 ];
 
@@ -49,41 +43,25 @@ const CornerIcon = ({ className }) => {
       strokeWidth="1.5"
       stroke="currentColor"
       className={className}
-      style={{
-        position: "absolute",
-        height: "1.5rem",
-        width: "1.5rem",
-        color: "rgba(255, 255, 255, 0.3)",
-      }}
     >
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m6-6H6" />
     </svg>
   );
 };
 
-const Card = ({ title, icon, children, description, hoverColor }) => {
+const Card = ({ title, icon, children, description }) => {
   const [hovered, setHovered] = useState(false);
-
-  // Convert RGB array to darker CSS color for background (30% brightness)
-  const bgColor = hoverColor
-    ? `rgb(${Math.floor(hoverColor[0] * 0.3)}, ${Math.floor(hoverColor[1] * 0.3)}, ${Math.floor(hoverColor[2] * 0.3)})`
-    : "transparent";
 
   return (
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={styles.revealCard}
-      style={{
-        backgroundColor: hovered ? bgColor : "transparent",
-        transition: "background-color 0.3s ease",
-      }}
+      className="border border-gray-200 bg-white group/canvas-card flex items-center justify-center min-h-[20rem] max-w-sm w-full mx-auto p-4 relative overflow-hidden rounded-3xl transition-shadow hover:shadow-2xl"
     >
-      {/* Corner Icons */}
-      <CornerIcon className={styles.cornerTopLeft} />
-      <CornerIcon className={styles.cornerTopRight} />
-      <CornerIcon className={styles.cornerBottomLeft} />
-      <CornerIcon className={styles.cornerBottomRight} />
+      <CornerIcon className="absolute h-6 w-6 -top-3 -left-3 text-gray-300 group-hover/canvas-card:text-gray-400 transition-colors" />
+      <CornerIcon className="absolute h-6 w-6 -bottom-3 -left-3 text-gray-300 group-hover/canvas-card:text-gray-400 transition-colors" />
+      <CornerIcon className="absolute h-6 w-6 -top-3 -right-3 text-gray-300 group-hover/canvas-card:text-gray-400 transition-colors" />
+      <CornerIcon className="absolute h-6 w-6 -bottom-3 -right-3 text-gray-300 group-hover/canvas-card:text-gray-400 transition-colors" />
 
       <AnimatePresence>
         {hovered && (
@@ -91,38 +69,23 @@ const Card = ({ title, icon, children, description, hoverColor }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className={styles.revealOverlay}
+            className="absolute inset-0 w-full h-full"
           >
             {children}
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className={styles.revealContent}>
-        <div
-          className={styles.revealIcon}
-          style={{
-            transform: hovered ? "scale(1.1)" : "scale(1)",
-            opacity: hovered ? 0 : 1,
-          }}
-        >
-          {icon}
+      <div className="relative z-20 flex flex-col items-center justify-center w-full">
+        <div className="text-center group-hover/canvas-card:-translate-y-4 group-hover/canvas-card:opacity-0 transition duration-300 w-full mx-auto flex items-center justify-center">
+          <span className="text-4xl font-bold text-gray-300">{icon}</span>
         </div>
-        <h3
-          className={styles.revealTitle}
-          style={{
-            opacity: hovered ? 1 : 0,
-            transform: hovered ? "translateY(-0.5rem)" : "translateY(0)",
-          }}
-        >
+        
+        <h3 className="text-dark text-xl md:text-2xl font-bold text-center opacity-0 group-hover/canvas-card:opacity-100 relative z-10 text-black mt-4 font-primary transition duration-300">
           {title}
         </h3>
-        <p
-          className={styles.revealDescription}
-          style={{
-            opacity: hovered ? 1 : 0,
-          }}
-        >
+        
+        <p className="text-sm text-gray-600 text-center opacity-0 group-hover/canvas-card:opacity-100 relative z-10 mt-2 transition duration-300 font-medium">
           {description}
         </p>
       </div>
@@ -130,27 +93,26 @@ const Card = ({ title, icon, children, description, hoverColor }) => {
   );
 };
 
-const Icon = ({ children }) => {
-  return <span className={styles.iconText}>{children}</span>;
-};
-
 export default function Collaborators() {
   return (
-    <section id="collaborators" className={styles.collaborators}>
-      <div className="container">
-        <SectionHeader tag="Connections" title="Collaborators" />
-        <div className={styles.collaboratorsGrid}>
+    <section id="collaborators" className="section-padding bg-transparent">
+      <div className="container-custom">
+        <div className="text-center mb-16">
+          <p className="text-sm uppercase tracking-wider font-semibold text-primary mb-2">Connections</p>
+          <h2 className="section-title mb-0">Collaborators</h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {collaborators.map((collab) => (
             <Card
               key={collab.name}
               title={collab.name}
               description={collab.role}
-              icon={<Icon>{collab.initials}</Icon>}
-              hoverColor={collab.colors[0]}
+              icon={collab.initials}
             >
               <CanvasRevealEffect
                 animationSpeed={3}
-                containerClassName={styles.canvasContainer}
+                containerClassName="bg-blue-50"
                 colors={collab.colors}
                 dotSize={2}
               />

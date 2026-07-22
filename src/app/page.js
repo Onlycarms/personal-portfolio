@@ -4,9 +4,6 @@ import {
   About,
   Projects,
   Experience,
-  Collaborators,
-  Testimonials,
-  Contact,
   Footer,
 } from '@/components/sections';
 
@@ -14,16 +11,15 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Collaborators />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
+      <div className="w-full pl-0 md:pl-20 pb-16 md:pb-0 transition-all duration-300 flex flex-col min-h-screen">
+        <main className="flex-1">
+          <Hero />
+          <About />
+          <Projects />
+          <Experience />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }
