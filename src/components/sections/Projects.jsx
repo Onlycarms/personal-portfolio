@@ -13,13 +13,9 @@ const initialProjects = [
     description: "A dynamic 3D interactive website designed to revitalize their user experience.",
     longDescription: "Built the official web platform for Alternatives Food Corp, a dynamic 3D interactive website designed to revitalize their digital user experience and showcase their premier product offerings. Built with Next.js App Router, Tailwind CSS, Framer Motion, and Three.js 3D web graphics for an engaging enterprise web experience.",
     techStack: ["Next.js 15", "React 19", "Three.js", "Tailwind CSS", "Framer Motion"],
-    iconBg: "bg-slate-900 text-white",
+    iconBg: "bg-transparent",
     iconSvg: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </svg>
+      <img src="/afc-logo.svg" alt="AFC Logo" className="w-full h-full object-contain" />
     ),
     projectUrl: "#",
   },
@@ -30,14 +26,9 @@ const initialProjects = [
     description: "A modernized internal ticketing solution that simplifies issue resolution and boosts operational efficiency.",
     longDescription: "A modernized internal ticketing solution engineered for Alternatives Food Corp. Built to streamline internal issue resolution, track IT & operational tickets, auto-assign support queues, and boost cross-departmental efficiency with real-time status updates.",
     techStack: ["Next.js 15", "TypeScript", "Prisma ORM", "PostgreSQL", "Tailwind CSS"],
-    iconBg: "bg-blue-600 text-white",
+    iconBg: "bg-transparent",
     iconSvg: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15 5v2" />
-        <path d="M15 11v2" />
-        <path d="M15 17v2" />
-        <path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z" />
-      </svg>
+      <img src="/afc-logo.svg" alt="AFC Logo" className="w-full h-full object-contain" />
     ),
     projectUrl: "#",
   },
@@ -48,13 +39,9 @@ const initialProjects = [
     description: "A seamless, user-centric platform designed to simplify the digital ordering process and enhance accessibility.",
     longDescription: "A seamless, user-centric digital ordering platform created for live showcase at WOFEX 2026. Designed to simplify product browsing, real-time cart customization, and instant order placement for trade exhibition visitors and B2B buyers.",
     techStack: ["React 19", "Next.js", "Tailwind CSS", "Framer Motion", "REST API"],
-    iconBg: "bg-emerald-600 text-white",
+    iconBg: "bg-transparent",
     iconSvg: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <line x1="12" y1="17" x2="12" y2="21" />
-      </svg>
+      <img src="/afc-logo.svg" alt="AFC Logo" className="w-full h-full object-contain" />
     ),
     projectUrl: "#",
   }
@@ -221,7 +208,7 @@ export default function Projects() {
 
                   {/* Header: App Icon & Title */}
                   <div className="flex items-center space-x-4 mb-4">
-                    <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${project.iconBg} flex items-center justify-center p-3 shadow-md shrink-0`}>
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
                       {project.iconSvg}
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold font-mono text-gray-900 leading-tight">

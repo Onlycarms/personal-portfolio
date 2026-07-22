@@ -106,7 +106,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                   {/* Mockup UI Bar */}
                   <div className="flex items-center justify-between border-b border-gray-800 pb-4 mb-6">
                     <div className="flex items-center space-x-3">
-                      <div className={`w-8 h-8 rounded-lg ${project.iconBg || "bg-primary text-white"} flex items-center justify-center text-white text-xs font-bold`}>
+                      <div className="w-8 h-8 flex items-center justify-center text-white text-xs font-bold shrink-0">
                         {project.iconSvg || "P"}
                       </div>
                       <div>
@@ -125,7 +125,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
 
                   {/* Simulated Main Body Preview */}
                   <div className="flex-1 flex flex-col justify-center items-center text-center p-8 bg-[#1a1a1e] rounded-xl border border-gray-800/80 space-y-4 my-auto">
-                    <div className="w-16 h-16 rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center text-2xl font-bold">
+                    <div className="w-16 h-16 flex items-center justify-center text-2xl font-bold p-1">
                       {project.iconSvg ? project.iconSvg : "⚡"}
                     </div>
                     <h4 className="text-white font-mono font-bold text-xl max-w-md">
@@ -221,18 +221,28 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
 
             {/* Bottom Full-Width Action Button ("VISIT LIVE SITE") */}
             <div className="pt-6 border-t border-gray-100 mt-6">
-              <a
-                href={project.projectUrl || "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-black text-white py-4 px-6 rounded-none sm:rounded-lg flex items-center justify-center space-x-2.5 hover:bg-neutral-800 transition-all shadow-md cursor-pointer font-mono font-bold text-sm tracking-wider uppercase text-center"
-              >
-                <span>VISIT LIVE SITE</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
+              {project.isUnderNDA ? (
+                <div className="w-full bg-gray-100 text-gray-500 py-3.5 px-6 rounded-lg flex items-center justify-center font-mono font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 select-none">
+                  <span>UNDER NDA</span>
+                </div>
+              ) : project.isCurrentlyViewing ? (
+                <div className="w-full bg-gray-100 text-gray-500 py-3.5 px-6 rounded-lg flex items-center justify-center font-mono font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 select-none">
+                  <span>CURRENTLY VIEWING</span>
+                </div>
+              ) : (
+                <a
+                  href={project.projectUrl || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-black text-white py-4 px-6 rounded-none sm:rounded-lg flex items-center justify-center space-x-2.5 hover:bg-neutral-800 transition-all shadow-md cursor-pointer font-mono font-bold text-sm tracking-wider uppercase text-center"
+                >
+                  <span>VISIT LIVE SITE</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
+              )}
             </div>
 
           </div>

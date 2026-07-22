@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Navbar, Footer } from "@/components/sections";
+import { Navbar, SimpleFooter } from "@/components/sections";
 import { ProjectDetailModal } from "@/components/ui/ProjectDetailModal";
 
 const featuredProjects = [
@@ -13,13 +13,9 @@ const featuredProjects = [
     description: "A dynamic 3D interactive website designed to revitalize their user experience.",
     longDescription: "Built the official web platform for Alternatives Food Corp, a dynamic 3D interactive website designed to revitalize their digital user experience and showcase their premier product offerings. Built with Next.js App Router, Tailwind CSS, Framer Motion, and Three.js 3D web graphics for an engaging enterprise web experience.",
     techStack: ["Next.js 15", "React 19", "Three.js", "Tailwind CSS", "Framer Motion"],
-    iconBg: "bg-slate-900 text-white",
+    iconBg: "bg-transparent",
     iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </svg>
+      <img src="/afc-logo.svg" alt="AFC Logo" className="w-full h-full object-contain" />
     ),
     projectUrl: "#",
     featuredIn: ["3D Web Showcase", "Corporate Design PH"],
@@ -31,14 +27,9 @@ const featuredProjects = [
     description: "A modernized internal ticketing solution that simplifies issue resolution and boosts operational efficiency.",
     longDescription: "A modernized internal ticketing solution engineered for Alternatives Food Corp. Built to streamline internal issue resolution, track IT & operational tickets, auto-assign support queues, and boost cross-departmental efficiency with real-time status updates.",
     techStack: ["Next.js 15", "TypeScript", "Prisma ORM", "PostgreSQL", "Tailwind CSS"],
-    iconBg: "bg-blue-600 text-white",
+    iconBg: "bg-transparent",
     iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15 5v2" />
-        <path d="M15 11v2" />
-        <path d="M15 17v2" />
-        <path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z" />
-      </svg>
+      <img src="/afc-logo.svg" alt="AFC Logo" className="w-full h-full object-contain" />
     ),
     projectUrl: "#",
     featuredIn: ["Enterprise System", "Operational Excellence"],
@@ -50,13 +41,9 @@ const featuredProjects = [
     description: "A seamless, user-centric platform designed to simplify the digital ordering process and enhance accessibility.",
     longDescription: "A seamless, user-centric digital ordering platform created for live showcase at WOFEX 2026. Designed to simplify product browsing, real-time cart customization, and instant order placement for trade exhibition visitors and B2B buyers.",
     techStack: ["React 19", "Next.js", "Tailwind CSS", "Framer Motion", "REST API"],
-    iconBg: "bg-emerald-600 text-white",
+    iconBg: "bg-transparent",
     iconSvg: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <line x1="12" y1="17" x2="12" y2="21" />
-      </svg>
+      <img src="/afc-logo.svg" alt="AFC Logo" className="w-full h-full object-contain" />
     ),
     projectUrl: "#",
     featuredIn: ["WOFEX 2026 Expo", "Digital Ordering Tech"],
@@ -65,143 +52,95 @@ const featuredProjects = [
 
 const otherProjects = [
   {
-    id: "seam",
-    title: "Seam",
-    tag: "GENERATIVE AI",
-    category: "GENERATIVE AI",
-    description: "An AI-native platform for spiritual exploration and learning.",
-    longDescription: "Seam is an AI-native digital platform built for spiritual exploration, personalized learning pathways, and interactive AI mentoring. Features real-time streaming AI responses, knowledge mapping, and custom contextual embeddings.",
-    techStack: ["React 19", "Next.js", "OpenAI API", "Tailwind CSS"],
+    id: "jobpinas",
+    title: "Jobpinas",
+    tag: "INTERNSHIP PROJECT",
+    category: "INTERNSHIP PROJECT",
+    description: "Job Matching Platform · Front-end Developer",
+    longDescription: "Jobpinas is a job matching platform developed during internship, focusing on front-end development, responsive UI, and streamlined candidate workflows.",
+    techStack: ["React.js", "Tailwind CSS"],
     projectUrl: "#",
   },
   {
-    id: "tunai",
-    title: "Tunai",
-    tag: "GENERATIVE AI",
-    category: "GENERATIVE AI",
-    description: "An AI-powered social media fact-checker.",
-    longDescription: "Tunai uses generative AI models and cross-reference search APIs to detect misinformation, fact-check social media claims in real time, and generate confidence scores with verified source citations.",
-    techStack: ["Next.js App Router", "Python", "FastAPI", "Tailwind CSS"],
+    id: "bellsoft-design",
+    title: "Bellsoft Design",
+    tag: "FIGMA PROTOTYPE",
+    category: "FIGMA PROTOTYPE",
+    description: "Company Website Design · UI/UX Designer",
+    longDescription: "Company website UI/UX design and interactive high-fidelity prototype crafted in Figma for Bellsoft Design.",
+    techStack: ["Figma"],
     projectUrl: "#",
   },
   {
-    id: "booqed",
-    title: "BOOQED",
-    tag: "PLATFORM",
-    category: "PLATFORM",
-    description: "A leading workspace booking platform based in Singapore.",
-    longDescription: "A multi-tenant workspace booking platform enabling users to search, reserve, and manage flexible office spaces, meeting rooms, and co-working desks across Singapore and Southeast Asia.",
-    techStack: ["React", "Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    id: "metacom-assessment",
+    title: "Metacom Assessment",
+    tag: "INTERNSHIP TASK",
+    category: "INTERNSHIP TASK",
+    description: "Assessment Platform · UI/UX Designer, Front-end Developer",
+    longDescription: "An assessment and evaluation platform designed and built during internship for Metacom candidate assessments.",
+    techStack: ["React.js", "Tailwind CSS"],
+    projectUrl: null,
+    isUnderNDA: true,
+  },
+  {
+    id: "maverick-racing",
+    title: "Maverick Racing",
+    tag: "E-COMMERCE PROJECT",
+    category: "E-COMMERCE PROJECT",
+    description: "Transaction Processing System · UI/UX Design, Front-end Developer",
+    longDescription: "An e-commerce transaction processing platform for racing gear and checkout workflow optimization.",
+    techStack: ["Next.js", "Tailwind CSS"],
     projectUrl: "#",
   },
   {
-    id: "codecred",
-    title: "CodeCred",
-    tag: "PLATFORM",
-    category: "PLATFORM",
-    description: "Online certifications for programmers — verifiable, skills-based credentials.",
-    longDescription: "CodeCred provides digital verifiable certificates for software engineers through automated code evaluation, real-world scenario testing, and tamper-proof blockchain-verified credentials.",
-    techStack: ["Next.js 15", "TypeScript", "Prisma", "Docker", "Tailwind CSS"],
+    id: "e-silangan",
+    title: "E-Silangan",
+    tag: "CAPSTONE PROJECT",
+    category: "CAPSTONE PROJECT",
+    description: "Patient Management System · UI/UX Design, Front-end Developer",
+    longDescription: "Healthcare capstone project focusing on patient management, medical records, and appointment tracking prototyped in FlutterFlow.",
+    techStack: ["FlutterFlow"],
     projectUrl: "#",
   },
   {
-    id: "capstone-gen",
-    title: "Capstone Generator",
-    tag: "GENERATIVE AI",
-    category: "GENERATIVE AI",
-    description: "An online capstone project generator for IT & CS students.",
-    longDescription: "An AI tool designed to assist IT and CS students in generating novel capstone project concepts, complete with system architectures, database schemas, and scope definitions.",
-    techStack: ["React 19", "OpenAI API", "Tailwind CSS"],
+    id: "gellines-restaurant",
+    title: "Gelline's Restaurant",
+    tag: "SIA PROJECT",
+    category: "SIA PROJECT",
+    description: "Online Ordering System · UI/UX Design, Full-stack Developer",
+    longDescription: "An online ordering platform created as a Systems Integration & Architecture (SIA) project, handling online menus, order queues, and customer management.",
+    techStack: ["Next.js", "Tailwind CSS"],
     projectUrl: "#",
   },
   {
-    id: "resume-builder",
-    title: "Resume Builder",
-    tag: "WEB APP",
-    category: "WEB APP",
-    description: "A Harvard-style, ATS-friendly resume builder.",
-    longDescription: "A clean, privacy-focused resume builder producing Harvard-aligned typography and ATS-friendly PDF outputs with real-time live preview and modular section drag-and-drop customization.",
-    techStack: ["React", "Next.js", "Tailwind CSS", "jspdf"],
+    id: "garage-music-studio",
+    title: "Garage Music Studio",
+    tag: "SIA PROJECT",
+    category: "SIA PROJECT",
+    description: "Music Studio Booking Platform · UI/UX Design, Front-end Developer",
+    longDescription: "A studio reservation platform for music practice rooms, equipment rental scheduling, and booking management.",
+    techStack: ["Next.js", "Tailwind CSS"],
     projectUrl: "#",
   },
   {
-    id: "packback",
-    title: "PackBack",
-    tag: "EDTECH · AI",
-    category: "EDTECH · AI",
-    description: "Student instructional AI.",
-    longDescription: "An EdTech AI system built to guide students through inquiry-based learning, fostering critical thinking, question generation, and instant formative feedback.",
-    techStack: ["React", "Next.js", "Python", "Tailwind CSS"],
-    projectUrl: "#",
+    id: "interactive-portfolio",
+    title: "Interactive Portfolio",
+    tag: "SAMPLE",
+    category: "SAMPLE",
+    description: "Sample Portfolio · Front-end Developer",
+    longDescription: "An interactive portfolio application demonstrating front-end animations, interactive web layouts, and modern Next.js design elements.",
+    techStack: ["Next.js", "Tailwind CSS"],
+    projectUrl: null,
+    isCurrentlyViewing: true,
   },
   {
-    id: "cambridge-sa",
-    title: "Cambridge South Africa",
-    tag: "EDTECH · AI",
-    category: "EDTECH · AI",
-    description: "An AI teacher assistant for Foundation Phase classrooms.",
-    longDescription: "AI teaching assistant software customized for early childhood education classrooms, supporting lesson plan generation, automated grading rubrics, and multilingual learning exercises.",
-    techStack: ["React 19", "Next.js", "Tailwind CSS"],
-    projectUrl: "#",
-  },
-  {
-    id: "maldives-edu",
-    title: "Maldives International Education",
-    tag: "EDTECH · AI",
-    category: "EDTECH · AI",
-    description: "AI-powered lesson planning for educators.",
-    longDescription: "An AI lesson planner and curriculum alignment engine built for educators, allowing rapid creation of structured syllabus modules adhering to international accreditation standards.",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    projectUrl: "#",
-  },
-  {
-    id: "seanogy",
-    title: "SEANOGY",
-    tag: "PLATFORM",
-    category: "PLATFORM",
-    description: "An energy management and sustainability platform.",
-    longDescription: "Enterprise sustainability analytics platform tracking commercial building energy consumption, carbon footprint metrics, and predictive maintenance schedules.",
-    techStack: ["Next.js 15", "Recharts", "Tailwind CSS"],
-    projectUrl: "#",
-  },
-  {
-    id: "petrogreen",
-    title: "Petrogreen Energy",
-    tag: "ENTERPRISE",
-    category: "ENTERPRISE",
-    description: "A central power-plant monitoring system.",
-    longDescription: "Centralized industrial dashboard monitoring power-plant generation output, turbine diagnostics, grid distribution telemetry, and real-time operational alerts.",
-    techStack: ["React 19", "Next.js", "Tailwind CSS", "WebSockets"],
-    projectUrl: "#",
-  },
-  {
-    id: "dost-fnri",
-    title: "DOST-FNRI",
-    tag: "GOVERNMENT",
-    category: "GOVERNMENT",
-    description: "A nutritional database and calorie counter.",
-    longDescription: "Official food composition database and dietary assessment web application built for DOST-FNRI, enabling users to log meals, track micronutrients, and access verified Philippine nutritional data.",
-    techStack: ["React", "Next.js", "Tailwind CSS", "REST API"],
-    projectUrl: "#",
-  },
-  {
-    id: "interlace",
-    title: "Interlace",
-    tag: "WEB APP",
-    category: "WEB APP",
-    description: "A site for an architecture & design studio.",
-    longDescription: "Portfolio and architectural project showcase website for an interdisciplinary design studio, highlighting spatial photography, project blueprints, and client case studies.",
-    techStack: ["Next.js", "Framer Motion", "Tailwind CSS"],
-    projectUrl: "#",
-  },
-  {
-    id: "uapsa",
-    title: "UAPSA",
-    tag: "WEB APP",
-    category: "WEB APP",
-    description: "Event management platform and landing page.",
-    longDescription: "Official convention landing page and attendee registration platform for UAPSA, featuring delegate registration, schedule timelines, and speaker bios.",
-    techStack: ["React 19", "Next.js", "Tailwind CSS"],
+    id: "personal-portfolio",
+    title: "Personal Portfolio",
+    tag: "CURRENTLY USING",
+    category: "CURRENTLY USING",
+    description: "Personal Portfolio · Front-end Developer",
+    longDescription: "Personal portfolio website built with Next.js App Router and Tailwind CSS, showcasing professional experience and featured project case studies.",
+    techStack: ["Next.js", "Tailwind CSS"],
     projectUrl: "#",
   },
 ];
@@ -272,7 +211,7 @@ export default function ProjectsPage() {
 
                   {/* Header: App Icon & Title */}
                   <div className="flex items-center space-x-3.5 mb-3">
-                    <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl ${project.iconBg} flex items-center justify-center p-2.5 shadow-sm shrink-0`}>
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
                       {project.iconSvg}
                     </div>
                     <h2 className="text-xl sm:text-2xl font-bold font-mono text-gray-900 leading-tight">
@@ -339,12 +278,18 @@ export default function ProjectsPage() {
                     </p>
                   </div>
 
-                  {/* Right Column: External Arrow */}
-                  <div className="mt-2 sm:mt-0 flex items-center justify-end text-gray-400 group-hover:text-primary group-hover:translate-x-1 transition-all">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg>
+                  {/* Right Column: External Arrow or Custom Action Tag */}
+                  <div className="mt-2 sm:mt-0 flex items-center justify-end text-gray-400 group-hover:text-primary shrink-0">
+                    {item.isUnderNDA ? (
+                      <span className="text-xs font-mono italic text-gray-400 font-medium">Under NDA</span>
+                    ) : item.isCurrentlyViewing ? (
+                      <span className="text-xs font-mono italic text-gray-400 font-medium">Currently Viewing</span>
+                    ) : (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    )}
                   </div>
                 </div>
               ))}
@@ -353,7 +298,7 @@ export default function ProjectsPage() {
           </div>
         </main>
 
-        <Footer />
+        <SimpleFooter />
       </div>
 
       {/* Project Detail Modal */}
