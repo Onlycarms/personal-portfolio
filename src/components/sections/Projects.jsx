@@ -136,7 +136,7 @@ export default function Projects() {
 
   return (
     <>
-      <section id="projects" className="section-padding bg-transparent border-t border-gray-100 overflow-hidden relative">
+      <section id="projects" className="section-padding bg-transparent overflow-hidden relative">
         {/* Decorative bottom-left ambient blue blush */}
         <div className="absolute bottom-24 left-24 md:left-36 w-80 h-80 bg-blue-500/08 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
