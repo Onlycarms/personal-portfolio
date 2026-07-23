@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { CometCard } from "@/components/ui";
 import {
   SiGithub,
   SiNextdotjs,
@@ -30,23 +32,23 @@ const FlutterFlowIcon = ({ size = 25 }) => (
 );
 
 const techItems = [
-  { Icon: SiGithub, color: "#181717", name: "GitHub" },
-  { Icon: SiNextdotjs, color: "#000000", name: "Next.js" },
-  { Icon: SiReact, color: "#0088CC", name: "React.js" },
-  { Icon: SiTailwindcss, color: "#06B6D4", name: "Tailwind CSS" },
-  { Icon: SiJavascript, color: "#D69E2E", name: "JavaScript" },
-  { Icon: SiTypescript, color: "#3178C6", name: "TypeScript" },
-  { Icon: SiPhp, color: "#777BB4", name: "PHP" },
-  { Icon: SiHtml5, color: "#E34F26", name: "HTML5" },
-  { Icon: FaCss3Alt, color: "#1572B6", name: "CSS3" },
-  { Icon: SiFlutter, color: "#02569B", name: "Flutter" },
-  { Icon: FaJava, color: "#ED8B00", name: "Java" },
-  { Icon: AntigravityIcon, color: undefined, name: "Antigravity" },
-  { Icon: VscVscode, color: "#007ACC", name: "VS Code" },
-  { Icon: FlutterFlowIcon, color: undefined, name: "FlutterFlow" },
-  { Icon: SiFigma, color: "#F24E1E", name: "Figma" },
-  { Icon: SiVercel, color: "#000000", name: "Vercel" },
-  { Icon: SiHostinger, color: "#673AB7", name: "Hostinger" },
+  { name: "Github", Icon: SiGithub, color: "#181717" },
+  { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+  { name: "React.js", Icon: SiReact, color: "#61DAFB" },
+  { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
+  { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
+  { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
+  { name: "PHP", Icon: SiPhp, color: "#777BB4" },
+  { name: "HTML5", Icon: SiHtml5, color: "#E34F26" },
+  { name: "CSS3", Icon: FaCss3Alt, color: "#1572B6" },
+  { name: "Flutter", Icon: SiFlutter, color: "#02569B" },
+  { name: "Java", Icon: FaJava, color: "#007396" },
+  { name: "Antigravity", Icon: AntigravityIcon, color: "#2563EB" },
+  { name: "VS Code", Icon: VscVscode, color: "#007ACC" },
+  { name: "FlutterFlow", Icon: FlutterFlowIcon, color: "#4F46E5" },
+  { name: "Figma", Icon: SiFigma, color: "#F24E1E" },
+  { name: "Vercel", Icon: SiVercel, color: "#000000" },
+  { name: "Hostinger", Icon: SiHostinger, color: "#673DE6" },
 ];
 
 export default function Hero() {
@@ -61,32 +63,37 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen pt-16 pb-16 md:pt-24 overflow-hidden flex flex-col">
+    <section id="home" className="relative min-h-screen pt-16 pb-16 md:pt-24 overflow-hidden flex flex-col justify-between">
 
       {/* Decorative background shapes with ultra-subtle blue blush glow */}
       <div className="absolute top-10 right-0 w-[600px] h-[600px] bg-gradient-to-br from-blue-400/10 to-primary/08 rounded-full blur-3xl -z-10"></div>
       <div className="absolute bottom-20 left-16 md:left-24 w-96 h-96 bg-blue-500/08 rounded-full blur-3xl -z-10"></div>
       
-      <div className="container-custom flex-1 flex flex-col">
-        <div className="flex flex-col items-start text-left w-full">
+      <div className="container-custom flex-1 flex flex-col justify-between pt-4">
+        
+        {/* Full-Width Main Header (1 Column) */}
+        <div className="w-full text-left mb-6 md:mb-10">
+          <h1 className="text-[3.5rem] md:text-[5rem] lg:text-[6rem] leading-[1.05] font-extrabold text-dark tracking-tighter lg:whitespace-nowrap">
+            Front-End Web Developer <br />
+            <span className="text-primary relative inline-block">
+              UI/UX Designer
+              {/* Decorative plus sign */}
+              <span className="absolute -top-4 -right-2 text-4xl text-primary font-normal">+</span>
+            </span>
+          </h1>
+        </div>
+
+        {/* 2-Column Section Below Header: Greetings Left | CometCard Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full my-auto pb-6">
           
-          {/* Text Content */}
-          <div className="flex flex-col items-start text-left w-full">
-            <h1 className="text-[3.5rem] md:text-[5rem] lg:text-[6rem] leading-[1.05] font-extrabold text-dark mb-4 tracking-tighter lg:whitespace-nowrap">
-              Front-End Web Developer <br />
-              <span className="text-primary relative inline-block">
-                UI/UX Designer
-                {/* Decorative plus sign */}
-                <span className="absolute -top-4 -right-2 text-4xl text-primary font-normal">+</span>
-              </span>
-            </h1>
-            
-            <div className="mt-8 mb-6">
-              <p className="text-sm uppercase tracking-wider font-semibold text-gray-500 mb-2">Hi, I&apos;m</p>
+          {/* Left Column (Greetings & Buttons) */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left w-full">
+            <div className="mb-4">
+              <p className="text-sm uppercase tracking-wider font-semibold text-gray-500 mb-1">Hi, I&apos;m</p>
               <h2 className="text-3xl md:text-4xl font-bold text-dark">Marc Carmona</h2>
             </div>
             
-            <p className="text-gray-600 text-lg max-w-lg mb-10 leading-relaxed">
+            <p className="text-gray-600 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
               I&apos;m a Front End Developer and UI/UX Designer with a passion for creating beautiful, functional, and user-centered digital experiences.
             </p>
             
@@ -105,7 +112,23 @@ export default function Hero() {
               </div>
             </div>
           </div>
-          
+
+          {/* Right Column (CometCard Showcase) */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end w-full">
+            <CometCard containerClassName="w-full max-w-[260px] sm:max-w-[300px]">
+              <div className="relative w-full rounded-2xl overflow-hidden aspect-square bg-white p-6 sm:p-7 flex items-center justify-center">
+                <Image
+                  src="/MC-logo.webp"
+                  alt="Marc Carmona Logo"
+                  width={205}
+                  height={205}
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            </CometCard>
+          </div>
+
         </div>
 
         {/* Interactive Stats Section below Hero */}
