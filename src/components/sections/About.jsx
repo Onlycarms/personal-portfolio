@@ -74,12 +74,22 @@ export default function About() {
         </div>
       </div>
 
-      {/* Row 2: Dark Core Principles Section (Accordion Left 50% | Title Right 50%) */}
-      <div className="w-full bg-black text-white py-16 md:py-24">
-        <div className="container-custom grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
+      {/* Row 2: Dark Core Principles Section (Title Left | Accordion Right) */}
+      <div className="w-full bg-black text-white py-16 md:py-24 relative overflow-hidden">
+        {/* Minimalist background dotted matrix overlay with slanting bottom-left fade */}
+        <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_100%_at_0%_100%,#000_25%,transparent_85%)]" />
+
+        <div className="container-custom relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           
-          {/* Swapped: Accordion List on Left */}
-          <div className="order-2 md:order-1">
+          {/* Left Column: CORE PRINCIPLES Title */}
+          <div className="md:col-span-5 text-left">
+            <h3 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
+              CORE<br />PRINCIPLES
+            </h3>
+          </div>
+
+          {/* Right Column: Accordion List */}
+          <div className="md:col-span-7">
             <div className="divide-y divide-neutral-800/60 border-t border-b border-neutral-800/80">
               {principles.map((item, index) => {
                 const isOpen = openIndex === index;
@@ -123,16 +133,8 @@ export default function About() {
             </div>
           </div>
 
-          {/* Swapped: CORE PRINCIPLES Title on Right (Right Aligned) */}
-          <div className="order-1 md:order-2 text-left md:text-right">
-            <h3 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
-              CORE<br />PRINCIPLES
-            </h3>
-          </div>
-
         </div>
       </div>
-
     </section>
   );
 }
