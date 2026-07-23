@@ -5,6 +5,7 @@ import {
   Hero,
   About,
   Projects,
+  TechStack,
   Experience,
   Footer,
 } from '@/components/sections';
@@ -20,6 +21,7 @@ export default function Home() {
           <Hero />
           <About />
           <Projects />
+          <TechStack />
           <Experience />
         </main>
         <Footer />
