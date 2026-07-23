@@ -33,16 +33,20 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="w-full relative">
-      <div className="grid grid-cols-1 md:grid-cols-2 w-full min-h-[600px]">
-        
-        {/* Left Column: Light Workflow Section */}
-        <div className="bg-transparent p-8 sm:p-12 md:p-16 lg:p-20 xl:p-24 flex flex-col justify-center">
-          <div className="max-w-xl">
-            <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-black font-primary uppercase mb-8 leading-[0.95]">
+    <section id="about" className="w-full flex flex-col">
+      
+      {/* Row 1: Light Workflow Section (Title Left 50% | Description Right 50%) */}
+      <div className="w-full bg-transparent py-16 md:py-24">
+        <div className="container-custom grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
+          
+          <div>
+            <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-black font-primary uppercase leading-[0.95]">
               THE<br />WORKFLOW
             </h2>
-            <p className="text-gray-800 text-base sm:text-lg leading-relaxed font-normal">
+          </div>
+
+          <div>
+            <p className="text-gray-800 text-base sm:text-lg lg:text-xl leading-relaxed font-normal text-justify">
               Development is no longer just written; it is composed. As a{" "}
               <span className="text-primary font-bold">
                 Front-End Developer and UI/UX Designer
@@ -55,27 +59,32 @@ export default function About() {
               tasks and dedicate my energy to what truly matters: 
               crafting clear, accessible, and engaging interfaces. 
               This approach allows me to seamlessly transform 
-              complex requirements into fast web pages with
-              Next.js, React.js and Tailwind CSS, and
-              smooth mobile applications with Flutter.
+              complex requirements into fast web pages with{" "}
+              <span className="text-primary font-bold">
+                Next.js, React.js and Tailwind CSS
+              </span>
+              , and smooth mobile applications with{" "}
+              <span className="text-primary font-bold">
+                Flutter
+              </span>
+              .
             </p>
           </div>
+
         </div>
+      </div>
 
-        {/* Right Column: Dark Core Principles Section (Accordion Dropdown) */}
-        <div className="bg-black text-white p-8 sm:p-12 md:p-16 lg:p-20 xl:p-24 flex flex-col justify-center">
-          <div className="max-w-xl">
-            <h3 className="text-xl sm:text-2xl font-bold tracking-wider text-white uppercase mb-4 font-primary">
-              CORE PRINCIPLES
-            </h3>
-            
-            <div className="w-full border-b border-neutral-800 mb-6" />
-
-            <div className="divide-y divide-neutral-800/60">
+      {/* Row 2: Dark Core Principles Section (Accordion Left 50% | Title Right 50%) */}
+      <div className="w-full bg-black text-white py-16 md:py-24">
+        <div className="container-custom grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
+          
+          {/* Swapped: Accordion List on Left */}
+          <div className="order-2 md:order-1">
+            <div className="divide-y divide-neutral-800/60 border-t border-b border-neutral-800/80">
               {principles.map((item, index) => {
                 const isOpen = openIndex === index;
                 return (
-                  <div key={item.number} className="py-4 first:pt-0 last:pb-0">
+                  <div key={item.number} className="py-4 first:pt-4 last:pb-4">
                     <button
                       onClick={() => toggleAccordion(index)}
                       className="w-full flex items-center justify-between text-left group focus:outline-none py-2 cursor-pointer"
@@ -112,11 +121,18 @@ export default function About() {
                 );
               })}
             </div>
-
           </div>
-        </div>
 
+          {/* Swapped: CORE PRINCIPLES Title on Right (Right Aligned) */}
+          <div className="order-1 md:order-2 text-left md:text-right">
+            <h3 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
+              CORE<br />PRINCIPLES
+            </h3>
+          </div>
+
+        </div>
       </div>
+
     </section>
   );
 }
