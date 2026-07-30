@@ -37,13 +37,13 @@ export default function About() {
       
       {/* Row 1: Light Workflow Section (Title Left 50% | Description Right 50%) */}
       <div className="w-full bg-transparent py-16 md:py-24">
-        <div className="container-custom grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
-          
-          <div>
-            <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-black font-primary uppercase leading-[0.95]">
-              THE<br />WORKFLOW
-            </h2>
-          </div>
+        <div className="container-custom">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
+            <div>
+              <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-black font-primary uppercase leading-[0.95]">
+                THE<br />WORKFLOW
+              </h2>
+            </div>
 
           <div>
             <p className="text-gray-800 text-base sm:text-lg lg:text-xl leading-relaxed font-normal text-justify">
@@ -73,13 +73,15 @@ export default function About() {
 
         </div>
       </div>
+      </div>
 
       {/* Row 2: Dark Core Principles Section (Title Left | Accordion Right) */}
       <div className="w-full bg-black text-white py-16 md:py-24 relative overflow-hidden">
         {/* Minimalist background dotted matrix overlay with slanting bottom-left fade */}
         <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_100%_at_0%_100%,#000_25%,transparent_85%)]" />
 
-        <div className="container-custom relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+        <div className="container-custom relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           
           {/* Left Column: CORE PRINCIPLES Title */}
           <div className="md:col-span-5 text-left">
@@ -134,6 +136,7 @@ export default function About() {
           </div>
 
         </div>
+      </div>
       </div>
     </section>
   );
