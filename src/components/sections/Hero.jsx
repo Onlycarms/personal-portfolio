@@ -69,12 +69,12 @@ export default function Hero() {
       <div className="absolute top-10 right-0 w-[600px] h-[600px] bg-gradient-to-br from-blue-400/10 to-primary/08 rounded-full blur-3xl -z-10"></div>
       <div className="absolute bottom-20 left-16 md:left-24 w-96 h-96 bg-blue-500/08 rounded-full blur-3xl -z-10"></div>
       
-      <div className="container-custom flex-1 flex flex-col justify-between pt-4">
+      <div className="container-custom w-full flex-1 flex flex-col justify-between pt-4">
         
         {/* Full-Width Main Header (1 Column) */}
         <div className="w-full text-left mb-6 md:mb-10">
-          <h1 className="text-[3.5rem] md:text-[5rem] lg:text-[6rem] leading-[1.05] font-extrabold text-dark tracking-tighter lg:whitespace-nowrap">
-            Front-End Web Developer <br />
+          <h1 className="text-[3.5rem] md:text-[5rem] lg:text-[6.5rem] leading-[1.05] font-extrabold text-dark tracking-tighter">
+            Web Developer <br />
             <span className="text-primary relative inline-block">
               UI/UX Designer
               {/* Decorative plus sign */}

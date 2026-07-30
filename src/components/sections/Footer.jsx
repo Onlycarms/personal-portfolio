@@ -20,7 +20,7 @@ export default function Footer() {
 
         <div className={styles.footerContent}>
           {/* CTA & Copyright Section */}
-          <div className="w-full max-w-[1200px] mx-auto px-8 mb-12 mt-16 relative z-20 flex flex-col md:flex-row justify-between items-end gap-12">
+          <div className="container-custom w-full mb-12 mt-16 relative z-20 flex flex-col md:flex-row justify-between items-end gap-12">
             
             {/* Left Column: CTA & Socials */}
             <div className="flex flex-col items-start text-left w-full md:w-auto">
