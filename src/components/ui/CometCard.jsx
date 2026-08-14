@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useAnimationFrame } from "framer-motion";
 
 export const CometCard = ({
@@ -10,6 +10,7 @@ export const CometCard = ({
 }) => {
   const ref = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
+  const isVisibleRef = useRef(true);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -20,9 +21,21 @@ export const CometCard = ({
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["14deg", "-14deg"]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-14deg", "14deg"]);
 
+  // Only animate when the card is visible in the viewport
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { isVisibleRef.current = entry.isIntersecting; },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Continuous auto-tilting synchronized with the orbiting comet light beam (5s rotation)
   useAnimationFrame((time) => {
-    if (!isHovered) {
+    if (!isHovered && isVisibleRef.current) {
       // 5 seconds per full 360deg rotation cycle (matches comet beam rotation speed)
       const angle = (time / 5000) * Math.PI * 2;
       // Calculate normalized circular orbital coordinates (-0.45 to 0.45 range)
