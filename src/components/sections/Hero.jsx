@@ -94,7 +94,7 @@ export default function Hero() {
             </div>
             
             <p className="text-gray-600 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
-              I&apos;m a Front End Developer and UI/UX Designer with a passion for creating beautiful, functional, and user-centered digital experiences.
+              I&apos;m a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
             </p>
             
             <div className="flex flex-wrap items-center gap-6">
