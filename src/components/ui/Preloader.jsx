@@ -3,11 +3,16 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// Track preloader state across client-side navigation within the same session
+let hasLoadedOnce = false;
+
 export function Preloader() {
   const [progress, setProgress] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !hasLoadedOnce);
 
   useEffect(() => {
+    if (!isLoading) return;
+
     // Lock body scroll during preloader display
     document.body.style.overflow = "hidden";
 
@@ -21,6 +26,7 @@ export function Preloader() {
         if (next >= 100) {
           clearInterval(timer);
           setTimeout(() => {
+            hasLoadedOnce = true;
             setIsLoading(false);
             document.body.style.overflow = "unset";
           }, 200);
@@ -34,7 +40,9 @@ export function Preloader() {
       clearInterval(timer);
       document.body.style.overflow = "unset";
     };
-  }, []);
+  }, [isLoading]);
+
+  if (!isLoading) return null;
 
   return (
     <AnimatePresence mode="wait">
