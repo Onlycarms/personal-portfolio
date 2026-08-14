@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ProjectDetailModal } from "@/components/ui/ProjectDetailModal";
 
@@ -15,18 +16,18 @@ const projectsList = [
     longDescription: "Built the official web platform for Alternatives Food Corp, a dynamic 3D interactive website designed to revitalize their digital user experience and showcase their premier product offerings. Built with Next.js App Router, Tailwind CSS, Framer Motion, and Three.js 3D web graphics for an engaging enterprise web experience.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: "/3d-project/partners.png",
+    image: "/3d-project/partners.webp",
     images: [
-      { title: "Landing Hero Page", src: "/3d-project/landing.png" },
-      { title: "About Us", src: "/3d-project/about.png" },
-      { title: "Company Profile", src: "/3d-project/about2.png" },
-      { title: "Core Values", src: "/3d-project/core.png" },
-      { title: "Partners", src: "/3d-project/partners.png" },
-      { title: "Global Network Map", src: "/3d-project/map.png" },
-      { title: "Career Opportunities", src: "/3d-project/career.png" },
-      { title: "Job Listings", src: "/3d-project/jobs.png" },
-      { title: "FAQs", src: "/3d-project/faqs.png" },
-      { title: "Footer Section", src: "/3d-project/footer.png" },
+      { title: "Landing Hero Page", src: "/3d-project/landing.webp" },
+      { title: "About Us", src: "/3d-project/about.webp" },
+      { title: "Company Profile", src: "/3d-project/about2.webp" },
+      { title: "Core Values", src: "/3d-project/core.webp" },
+      { title: "Partners", src: "/3d-project/partners.webp" },
+      { title: "Global Network Map", src: "/3d-project/map.webp" },
+      { title: "Career Opportunities", src: "/3d-project/career.webp" },
+      { title: "Job Listings", src: "/3d-project/jobs.webp" },
+      { title: "FAQs", src: "/3d-project/faqs.webp" },
+      { title: "Footer Section", src: "/3d-project/footer.webp" },
     ],
   },
   {
@@ -39,16 +40,16 @@ const projectsList = [
     longDescription: "A modernized internal ticketing solution engineered for Alternatives Food Corp. Built to streamline internal issue resolution, track IT & operational tickets, auto-assign support queues, and boost cross-departmental efficiency with real-time status updates.",
     techStack: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     projectUrl: "#",
-    image: "/ticketing-project/history.png",
+    image: "/ticketing-project/history.webp",
     images: [
-      { title: "Ticketing Dashboard", src: "/ticketing-project/home.png" },
-      { title: "Create Ticket", src: "/ticketing-project/addticket.png" },
-      { title: "Support Agents Queue", src: "/ticketing-project/agents.png" },
-      { title: "Ticket History", src: "/ticketing-project/history.png" },
-      { title: "User Management", src: "/ticketing-project/adduser.png" },
-      { title: "Agent Profile", src: "/ticketing-project/profile.png" },
-      { title: "System Settings", src: "/ticketing-project/settings.png" },
-      { title: "Secure Login", src: "/ticketing-project/login.png" },
+      { title: "Ticketing Dashboard", src: "/ticketing-project/home.webp" },
+      { title: "Create Ticket", src: "/ticketing-project/addticket.webp" },
+      { title: "Support Agents Queue", src: "/ticketing-project/agents.webp" },
+      { title: "Ticket History", src: "/ticketing-project/history.webp" },
+      { title: "User Management", src: "/ticketing-project/adduser.webp" },
+      { title: "Agent Profile", src: "/ticketing-project/profile.webp" },
+      { title: "System Settings", src: "/ticketing-project/settings.webp" },
+      { title: "Secure Login", src: "/ticketing-project/login.webp" },
     ],
   },
   {
@@ -61,18 +62,18 @@ const projectsList = [
     longDescription: "A seamless, user-centric digital ordering platform created for live showcase at WOFEX 2026. Designed to simplify product browsing, real-time cart customization, and instant order placement for trade exhibition visitors and B2B buyers.",
     techStack: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     projectUrl: "#",
-    image: "/kiosk-project/Admin1.png",
+    image: "/kiosk-project/Admin1.webp",
     images: [
-      { title: "Customer Kiosk Menu", src: "/kiosk-project/Customer1.png" },
-      { title: "Kiosk Cart & Checkout", src: "/kiosk-project/Customer2.png" },
-      { title: "Order Confirmation", src: "/kiosk-project/Customer3.png" },
-      { title: "Cashier Order Queue", src: "/kiosk-project/Cashier1.png" },
-      { title: "Cashier Payment Terminal", src: "/kiosk-project/Cashier2.png" },
-      { title: "Admin Analytics", src: "/kiosk-project/Admin1.png" },
-      { title: "Admin Inventory Management", src: "/kiosk-project/Admin2.png" },
-      { title: "Admin Menu Customizer", src: "/kiosk-project/Admin3.png" },
-      { title: "Admin Sales Reports", src: "/kiosk-project/Admin4.png" },
-      { title: "Admin Settings", src: "/kiosk-project/Admin5.png" },
+      { title: "Customer Kiosk Menu", src: "/kiosk-project/Customer1.webp" },
+      { title: "Kiosk Cart & Checkout", src: "/kiosk-project/Customer2.webp" },
+      { title: "Order Confirmation", src: "/kiosk-project/Customer3.webp" },
+      { title: "Cashier Order Queue", src: "/kiosk-project/Cashier1.webp" },
+      { title: "Cashier Payment Terminal", src: "/kiosk-project/Cashier2.webp" },
+      { title: "Admin Analytics", src: "/kiosk-project/Admin1.webp" },
+      { title: "Admin Inventory Management", src: "/kiosk-project/Admin2.webp" },
+      { title: "Admin Menu Customizer", src: "/kiosk-project/Admin3.webp" },
+      { title: "Admin Sales Reports", src: "/kiosk-project/Admin4.webp" },
+      { title: "Admin Settings", src: "/kiosk-project/Admin5.webp" },
     ],
   },
   {
@@ -85,13 +86,13 @@ const projectsList = [
     longDescription: "Jobpinas is a job matching platform developed during internship, focusing on front-end development, responsive UI, and streamlined candidate workflows.",
     techStack: ["REACT", "TAILWIND", "LARAVEL"],
     projectUrl: "https://jobpinas.com/",
-    image: "/jobpinas-project/job-search.png",
+    image: "/jobpinas-project/job-search.webp",
     images: [
-      { title: "Landing Page", src: "/jobpinas-project/landing.png" },
-      { title: "Job Search", src: "/jobpinas-project/job-search.png" },
-      { title: "KPI Admin Dashboard", src: "/jobpinas-project/kpi-admin.png" },
-      { title: "Authentication Login", src: "/jobpinas-project/login.png" },
-      { title: "Support Admin Panel", src: "/jobpinas-project/support-admin.png" },
+      { title: "Landing Page", src: "/jobpinas-project/landing.webp" },
+      { title: "Job Search", src: "/jobpinas-project/job-search.webp" },
+      { title: "KPI Admin Dashboard", src: "/jobpinas-project/kpi-admin.webp" },
+      { title: "Authentication Login", src: "/jobpinas-project/login.webp" },
+      { title: "Support Admin Panel", src: "/jobpinas-project/support-admin.webp" },
     ],
   },
   {
@@ -104,11 +105,11 @@ const projectsList = [
     longDescription: "Company website UI/UX design and interactive high-fidelity prototype crafted in Figma for Bellsoft Design.",
     techStack: ["FIGMA", "UI/UX", "PROTOTYPE"],
     projectUrl: "https://www.figma.com/design/n8EU03Kg7f2iOPwyIc7jDo/Bellsoft-Global-Design?node-id=261-38&p=f",
-    image: "/bellsoft-project/Hero-section.png",
+    image: "/bellsoft-project/Hero-section.webp",
     images: [
-      { title: "Hero Section", src: "/bellsoft-project/Hero-section.png" },
-      { title: "Figma Structure 1", src: "/bellsoft-project/figma-structure-1.png" },
-      { title: "Figma Structure 2", src: "/bellsoft-project/figma-structure-2.png" },
+      { title: "Hero Section", src: "/bellsoft-project/Hero-section.webp" },
+      { title: "Figma Structure 1", src: "/bellsoft-project/figma-structure-1.webp" },
+      { title: "Figma Structure 2", src: "/bellsoft-project/figma-structure-2.webp" },
     ],
   },
   {
@@ -121,13 +122,13 @@ const projectsList = [
     longDescription: "An e-commerce transaction processing platform for racing gear and checkout workflow optimization.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: "/mavs-project/landing.png",
+    image: "/mavs-project/landing.webp",
     images: [
-      { title: "Landing Page", src: "/mavs-project/landing.png" },
-      { title: "Product Detail 1", src: "/mavs-project/detail1.png" },
-      { title: "Product Detail 2", src: "/mavs-project/detail2.png" },
-      { title: "Product Detail 3", src: "/mavs-project/detail3.png" },
-      { title: "Product Detail 4", src: "/mavs-project/detail4.png" },
+      { title: "Landing Page", src: "/mavs-project/landing.webp" },
+      { title: "Product Detail 1", src: "/mavs-project/detail1.webp" },
+      { title: "Product Detail 2", src: "/mavs-project/detail2.webp" },
+      { title: "Product Detail 3", src: "/mavs-project/detail3.webp" },
+      { title: "Product Detail 4", src: "/mavs-project/detail4.webp" },
     ],
   },
   {
@@ -140,17 +141,17 @@ const projectsList = [
     longDescription: "Healthcare capstone project focusing on patient management, medical records, and appointment tracking prototyped in FlutterFlow.",
     techStack: ["FLUTTERFLOW", "UI/UX"],
     projectUrl: "#",
-    image: "/silangan-project/analytics.png",
+    image: "/silangan-project/analytics.webp",
     images: [
-      { title: "Dashboard Home", src: "/silangan-project/home.png" },
-      { title: "Patient Records List", src: "/silangan-project/patient-list.png" },
-      { title: "Patient Medical Profile", src: "/silangan-project/patient-profile.png" },
-      { title: "Appointment Schedule", src: "/silangan-project/sched.png" },
-      { title: "Internal Consultation Chat", src: "/silangan-project/chat.png" },
-      { title: "Healthcare Analytics", src: "/silangan-project/analytics.png" },
-      { title: "Medical Reports", src: "/silangan-project/reports.png" },
-      { title: "Dark Mode Theme", src: "/silangan-project/darkmode.png" },
-      { title: "System Authentication Login", src: "/silangan-project/login.png" },
+      { title: "Dashboard Home", src: "/silangan-project/home.webp" },
+      { title: "Patient Records List", src: "/silangan-project/patient-list.webp" },
+      { title: "Patient Medical Profile", src: "/silangan-project/patient-profile.webp" },
+      { title: "Appointment Schedule", src: "/silangan-project/sched.webp" },
+      { title: "Internal Consultation Chat", src: "/silangan-project/chat.webp" },
+      { title: "Healthcare Analytics", src: "/silangan-project/analytics.webp" },
+      { title: "Medical Reports", src: "/silangan-project/reports.webp" },
+      { title: "Dark Mode Theme", src: "/silangan-project/darkmode.webp" },
+      { title: "System Authentication Login", src: "/silangan-project/login.webp" },
     ],
   },
   {
@@ -163,16 +164,16 @@ const projectsList = [
     longDescription: "An online ordering platform created as a Systems Integration & Architecture (SIA) project, handling online menus, order queues, and customer management.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: "/gellines-project/menu.png",
+    image: "/gellines-project/menu.webp",
     images: [
-      { title: "Home Page", src: "/gellines-project/home.png" },
-      { title: "Menu Showcase", src: "/gellines-project/menu.png" },
-      { title: "Cart & Checkout", src: "/gellines-project/cart.png" },
-      { title: "Table Reservation", src: "/gellines-project/reserve.png" },
-      { title: "Order History", src: "/gellines-project/history.png" },
-      { title: "User Profile", src: "/gellines-project/profile.png" },
-      { title: "Customer Login", src: "/gellines-project/login.png" },
-      { title: "Customer Signup", src: "/gellines-project/signup.png" },
+      { title: "Home Page", src: "/gellines-project/home.webp" },
+      { title: "Menu Showcase", src: "/gellines-project/menu.webp" },
+      { title: "Cart & Checkout", src: "/gellines-project/cart.webp" },
+      { title: "Table Reservation", src: "/gellines-project/reserve.webp" },
+      { title: "Order History", src: "/gellines-project/history.webp" },
+      { title: "User Profile", src: "/gellines-project/profile.webp" },
+      { title: "Customer Login", src: "/gellines-project/login.webp" },
+      { title: "Customer Signup", src: "/gellines-project/signup.webp" },
     ],
   },
   {
@@ -185,16 +186,16 @@ const projectsList = [
     longDescription: "A studio reservation platform for music practice rooms, equipment rental scheduling, and booking management.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: "/garage-project/audiometry.png",
+    image: "/garage-project/audiometry.webp",
     images: [
-      { title: "Landing Page", src: "/garage-project/landing.png" },
-      { title: "About Studio", src: "/garage-project/about.png" },
-      { title: "Instrument Rental", src: "/garage-project/instrument.png" },
-      { title: "Services & Offers", src: "/garage-project/offer.png" },
-      { title: "Audiometry Testing", src: "/garage-project/audiometry.png" },
-      { title: "Customer Feedback", src: "/garage-project/feedback.png" },
-      { title: "User Profile", src: "/garage-project/profile.png" },
-      { title: "Account Login", src: "/garage-project/login.png" },
+      { title: "Landing Page", src: "/garage-project/landing.webp" },
+      { title: "About Studio", src: "/garage-project/about.webp" },
+      { title: "Instrument Rental", src: "/garage-project/instrument.webp" },
+      { title: "Services & Offers", src: "/garage-project/offer.webp" },
+      { title: "Audiometry Testing", src: "/garage-project/audiometry.webp" },
+      { title: "Customer Feedback", src: "/garage-project/feedback.webp" },
+      { title: "User Profile", src: "/garage-project/profile.webp" },
+      { title: "Account Login", src: "/garage-project/login.webp" },
     ],
   },
 ];
@@ -286,10 +287,13 @@ export default function Projects() {
                   {project.image ? (
                     <>
                       {/* Preview Image: Fills 100% Width & Height */}
-                      <img
+                      <Image
                         src={project.image}
                         alt={project.title}
-                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 42vw"
+                        loading="lazy"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
 
                       {/* Overlay: Default Subtle Grey -> Hover Slight Primary Blue Tint */}

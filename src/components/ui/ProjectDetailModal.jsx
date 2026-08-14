@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function ProjectDetailModal({ project, isOpen, onClose }) {
@@ -95,11 +96,16 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
 
                     if (imageSrc) {
                       return (
-                        <img
-                          src={imageSrc}
-                          alt={currentSlide?.title || project.title}
-                          className="w-full h-full object-contain rounded-md"
-                        />
+                        <div className="relative w-full h-full">
+                          <Image
+                            src={imageSrc}
+                            alt={currentSlide?.title || project.title}
+                            fill
+                            sizes="73vw"
+                            loading="lazy"
+                            className="object-contain rounded-md"
+                          />
+                        </div>
                       );
                     }
 
