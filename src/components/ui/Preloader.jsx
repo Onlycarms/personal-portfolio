@@ -42,8 +42,6 @@ export function Preloader() {
     };
   }, [isLoading]);
 
-  if (!isLoading) return null;
-
   return (
     <AnimatePresence mode="wait">
       {isLoading && (
