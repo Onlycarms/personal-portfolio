@@ -22,7 +22,7 @@ export default function Home() {
           <About />
           <Projects />
           <TechStack />
-          <Experience />
+          {/* <Experience /> */}
         </main>
         <Footer />
       </div>
