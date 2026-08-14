@@ -144,10 +144,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
             
             <div>
               {/* Header: Close Button at Top Right */}
-              <div className="flex items-start justify-between mb-8">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-primary bg-blue-50 px-3 py-1 rounded-lg border border-blue-100">
-                  {project.tag || "FEATURED PROJECT"}
-                </span>
+              <div className="flex items-center justify-end mb-8">
 
                 {/* Styled Close Button [X] */}
                 <button

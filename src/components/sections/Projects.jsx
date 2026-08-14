@@ -13,9 +13,21 @@ const projectsList = [
     title: "ALTERNATIVES FOOD CORP",
     description: "A dynamic 3D interactive website designed to revitalize their user experience.",
     longDescription: "Built the official web platform for Alternatives Food Corp, a dynamic 3D interactive website designed to revitalize their digital user experience and showcase their premier product offerings. Built with Next.js App Router, Tailwind CSS, Framer Motion, and Three.js 3D web graphics for an engaging enterprise web experience.",
-    techStack: ["NEXT.JS", "REACT", "THREE.JS", "TAILWIND"],
+    techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: null,
+    image: "/3d-project/partners.png",
+    images: [
+      { title: "Landing Hero Page", src: "/3d-project/landing.png" },
+      { title: "About Us", src: "/3d-project/about.png" },
+      { title: "Company Profile", src: "/3d-project/about2.png" },
+      { title: "Core Values", src: "/3d-project/core.png" },
+      { title: "Partners", src: "/3d-project/partners.png" },
+      { title: "Global Network Map", src: "/3d-project/map.png" },
+      { title: "Career Opportunities", src: "/3d-project/career.png" },
+      { title: "Job Listings", src: "/3d-project/jobs.png" },
+      { title: "FAQs", src: "/3d-project/faqs.png" },
+      { title: "Footer Section", src: "/3d-project/footer.png" },
+    ],
   },
   {
     id: "afc-ticketing",
@@ -25,9 +37,19 @@ const projectsList = [
     title: "AFC TICKETING SYSTEM",
     description: "A modernized internal ticketing solution that simplifies issue resolution and boosts operational efficiency.",
     longDescription: "A modernized internal ticketing solution engineered for Alternatives Food Corp. Built to streamline internal issue resolution, track IT & operational tickets, auto-assign support queues, and boost cross-departmental efficiency with real-time status updates.",
-    techStack: ["NEXT.JS", "TYPESCRIPT", "POSTGRESQL", "TAILWIND"],
+    techStack: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     projectUrl: "#",
-    image: null,
+    image: "/ticketing-project/history.png",
+    images: [
+      { title: "Ticketing Dashboard", src: "/ticketing-project/home.png" },
+      { title: "Create Ticket", src: "/ticketing-project/addticket.png" },
+      { title: "Support Agents Queue", src: "/ticketing-project/agents.png" },
+      { title: "Ticket History", src: "/ticketing-project/history.png" },
+      { title: "User Management", src: "/ticketing-project/adduser.png" },
+      { title: "Agent Profile", src: "/ticketing-project/profile.png" },
+      { title: "System Settings", src: "/ticketing-project/settings.png" },
+      { title: "Secure Login", src: "/ticketing-project/login.png" },
+    ],
   },
   {
     id: "afc-ordering",
@@ -37,9 +59,21 @@ const projectsList = [
     title: "ALTERNATIVES DIGITAL ORDERING",
     description: "A seamless, user-centric platform designed to simplify the digital ordering process and enhance accessibility.",
     longDescription: "A seamless, user-centric digital ordering platform created for live showcase at WOFEX 2026. Designed to simplify product browsing, real-time cart customization, and instant order placement for trade exhibition visitors and B2B buyers.",
-    techStack: ["REACT", "NEXT.JS", "TAILWIND", "REST API"],
+    techStack: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     projectUrl: "#",
-    image: null,
+    image: "/kiosk-project/Admin1.png",
+    images: [
+      { title: "Customer Kiosk Menu", src: "/kiosk-project/Customer1.png" },
+      { title: "Kiosk Cart & Checkout", src: "/kiosk-project/Customer2.png" },
+      { title: "Order Confirmation", src: "/kiosk-project/Customer3.png" },
+      { title: "Cashier Order Queue", src: "/kiosk-project/Cashier1.png" },
+      { title: "Cashier Payment Terminal", src: "/kiosk-project/Cashier2.png" },
+      { title: "Admin Analytics", src: "/kiosk-project/Admin1.png" },
+      { title: "Admin Inventory Management", src: "/kiosk-project/Admin2.png" },
+      { title: "Admin Menu Customizer", src: "/kiosk-project/Admin3.png" },
+      { title: "Admin Sales Reports", src: "/kiosk-project/Admin4.png" },
+      { title: "Admin Settings", src: "/kiosk-project/Admin5.png" },
+    ],
   },
   {
     id: "jobpinas",
@@ -51,7 +85,7 @@ const projectsList = [
     longDescription: "Jobpinas is a job matching platform developed during internship, focusing on front-end development, responsive UI, and streamlined candidate workflows.",
     techStack: ["REACT", "TAILWIND", "LARAVEL"],
     projectUrl: "https://jobpinas.com/",
-    image: "/jobpinas-project/landing.png",
+    image: "/jobpinas-project/job-search.png",
     images: [
       { title: "Landing Page", src: "/jobpinas-project/landing.png" },
       { title: "Job Search", src: "/jobpinas-project/job-search.png" },
@@ -87,7 +121,14 @@ const projectsList = [
     longDescription: "An e-commerce transaction processing platform for racing gear and checkout workflow optimization.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: null,
+    image: "/mavs-project/landing.png",
+    images: [
+      { title: "Landing Page", src: "/mavs-project/landing.png" },
+      { title: "Product Detail 1", src: "/mavs-project/detail1.png" },
+      { title: "Product Detail 2", src: "/mavs-project/detail2.png" },
+      { title: "Product Detail 3", src: "/mavs-project/detail3.png" },
+      { title: "Product Detail 4", src: "/mavs-project/detail4.png" },
+    ],
   },
   {
     id: "e-silangan",
@@ -99,7 +140,18 @@ const projectsList = [
     longDescription: "Healthcare capstone project focusing on patient management, medical records, and appointment tracking prototyped in FlutterFlow.",
     techStack: ["FLUTTERFLOW", "UI/UX"],
     projectUrl: "#",
-    image: null,
+    image: "/silangan-project/analytics.png",
+    images: [
+      { title: "Dashboard Home", src: "/silangan-project/home.png" },
+      { title: "Patient Records List", src: "/silangan-project/patient-list.png" },
+      { title: "Patient Medical Profile", src: "/silangan-project/patient-profile.png" },
+      { title: "Appointment Schedule", src: "/silangan-project/sched.png" },
+      { title: "Internal Consultation Chat", src: "/silangan-project/chat.png" },
+      { title: "Healthcare Analytics", src: "/silangan-project/analytics.png" },
+      { title: "Medical Reports", src: "/silangan-project/reports.png" },
+      { title: "Dark Mode Theme", src: "/silangan-project/darkmode.png" },
+      { title: "System Authentication Login", src: "/silangan-project/login.png" },
+    ],
   },
   {
     id: "gellines-restaurant",
@@ -111,7 +163,17 @@ const projectsList = [
     longDescription: "An online ordering platform created as a Systems Integration & Architecture (SIA) project, handling online menus, order queues, and customer management.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: null,
+    image: "/gellines-project/menu.png",
+    images: [
+      { title: "Home Page", src: "/gellines-project/home.png" },
+      { title: "Menu Showcase", src: "/gellines-project/menu.png" },
+      { title: "Cart & Checkout", src: "/gellines-project/cart.png" },
+      { title: "Table Reservation", src: "/gellines-project/reserve.png" },
+      { title: "Order History", src: "/gellines-project/history.png" },
+      { title: "User Profile", src: "/gellines-project/profile.png" },
+      { title: "Customer Login", src: "/gellines-project/login.png" },
+      { title: "Customer Signup", src: "/gellines-project/signup.png" },
+    ],
   },
   {
     id: "garage-music-studio",
@@ -123,7 +185,17 @@ const projectsList = [
     longDescription: "A studio reservation platform for music practice rooms, equipment rental scheduling, and booking management.",
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
-    image: null,
+    image: "/garage-project/audiometry.png",
+    images: [
+      { title: "Landing Page", src: "/garage-project/landing.png" },
+      { title: "About Studio", src: "/garage-project/about.png" },
+      { title: "Instrument Rental", src: "/garage-project/instrument.png" },
+      { title: "Services & Offers", src: "/garage-project/offer.png" },
+      { title: "Audiometry Testing", src: "/garage-project/audiometry.png" },
+      { title: "Customer Feedback", src: "/garage-project/feedback.png" },
+      { title: "User Profile", src: "/garage-project/profile.png" },
+      { title: "Account Login", src: "/garage-project/login.png" },
+    ],
   },
 ];
 
@@ -151,8 +223,8 @@ export default function Projects() {
             </h2>
           </div>
 
-          {/* Project Items Rows List */}
-          <div className="divide-y divide-black/80 border-t border-black">
+          {/* Project Items Rows List (Stacked Border-to-Border Layout) */}
+          <div className="border-t border-b border-black">
             {projectsList.map((project) => (
               <motion.div
                 key={project.id}
@@ -161,10 +233,10 @@ export default function Projects() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
                 onClick={() => handleOpenModal(project)}
-                className="py-10 md:py-14 flex flex-col md:flex-row items-stretch justify-between gap-8 group cursor-pointer"
+                className="border-b last:border-b-0 border-black flex flex-col md:flex-row items-stretch justify-between group cursor-pointer overflow-hidden min-h-[300px] md:min-h-[360px]"
               >
-                {/* Left Side: Content Area */}
-                <div className="w-full md:w-[56%] flex flex-col justify-between pr-0 md:pr-4">
+                {/* Left Side: Content Area (Aligned Flush Left with Headline) */}
+                <div className="w-full md:w-[56%] lg:w-[58%] py-6 sm:py-10 md:py-12 lg:py-14 pr-6 sm:pr-10 md:pr-12 lg:pr-14 pl-0 flex flex-col justify-between border-b md:border-b-0 md:border-r border-black">
                   <div>
                     {/* Index Number & Category */}
                     <p className="font-primary text-xs sm:text-sm font-bold tracking-widest text-black uppercase mb-3">
@@ -172,13 +244,13 @@ export default function Projects() {
                     </p>
 
                     {/* Bold Uppercase Project Title */}
-                    <h3 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-primary tracking-tight text-black uppercase mb-6 sm:mb-8 leading-none group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold font-primary tracking-tight text-black uppercase mb-6 sm:mb-8 leading-none group-hover:text-blue-600 transition-colors">
                       {project.title}
                     </h3>
                   </div>
 
                   {/* Bottom Area: Tech Pills & View Details Link */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-6 mt-auto">
                     {/* Outline Tech Stack Pills */}
                     <div className="flex flex-wrap items-center gap-2">
                       {project.techStack.map((tech, idx) => (
@@ -209,14 +281,27 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Right Side: Preview Image Container Slot */}
-                <div className="w-full md:w-[44%] bg-transparent border border-black/20 rounded-lg overflow-hidden min-h-[220px] sm:min-h-[260px] md:min-h-[300px] flex items-center justify-center relative group-hover:border-black/50 transition-colors">
+                {/* Right Side: Preview Image Container (Flush, Full Height, No Spaces) */}
+                <div className="w-full md:w-[44%] lg:w-[42%] bg-gray-200 relative min-h-[240px] md:min-h-full flex items-center justify-center overflow-hidden">
                   {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-top"
-                    />
+                    <>
+                      {/* Preview Image: Fills 100% Width & Height */}
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+
+                      {/* Overlay: Default Subtle Grey -> Hover Slight Primary Blue Tint */}
+                      <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-blue-600/40 group-hover:backdrop-blur-[1.5px] transition-all duration-300 z-10" />
+
+                      {/* Centered "VIEW PROJECT" White Outline Button on Hover */}
+                      <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+                        <span className="border-2 border-white text-white font-primary font-bold text-xs sm:text-sm tracking-widest px-6 py-3 uppercase opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-300 shadow-xl bg-black/10 backdrop-blur-xs">
+                          VIEW PROJECT
+                        </span>
+                      </div>
+                    </>
                   ) : (
                     /* Image Placeholder Slot for User to provide later */
                     <div className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 text-gray-400 font-primary text-xs text-center border-2 border-dashed border-gray-300/80 rounded m-4 bg-transparent">
