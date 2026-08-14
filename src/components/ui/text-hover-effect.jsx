@@ -1,25 +1,24 @@
 "use client";
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import styles from "@/styles/ui/TextHoverEffect.module.css";
 
 export const TextHoverEffect = ({ text = "ACET", duration }) => {
   const svgRef = useRef(null);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
   const [maskPosition, setMaskPosition] = useState({ cx: "50%", cy: "50%" });
 
-  useEffect(() => {
-    if (svgRef.current && cursor.x !== null && cursor.y !== null) {
+  const handleMouseMove = (e) => {
+    if (svgRef.current) {
       const svgRect = svgRef.current.getBoundingClientRect();
-      const cxPercentage = ((cursor.x - svgRect.left) / svgRect.width) * 100;
-      const cyPercentage = ((cursor.y - svgRect.top) / svgRect.height) * 100;
+      const cxPercentage = ((e.clientX - svgRect.left) / svgRect.width) * 100;
+      const cyPercentage = ((e.clientY - svgRect.top) / svgRect.height) * 100;
       setMaskPosition({
         cx: `${cxPercentage}%`,
         cy: `${cyPercentage}%`,
       });
     }
-  }, [cursor]);
+  };
 
   return (
     <svg
@@ -30,16 +29,17 @@ export const TextHoverEffect = ({ text = "ACET", duration }) => {
       xmlns="http://www.w3.org/2000/svg"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onMouseMove={(e) => setCursor({ x: e.clientX, y: e.clientY })}
+      onMouseMove={handleMouseMove}
       className={styles.svg}
     >
       <defs>
         <linearGradient
           id="textGradient"
           gradientUnits="userSpaceOnUse"
-          cx="50%"
-          cy="50%"
-          r="25%"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="0%"
         >
           {hovered && (
             <>
@@ -104,3 +104,4 @@ export const TextHoverEffect = ({ text = "ACET", duration }) => {
     </svg>
   );
 };
+

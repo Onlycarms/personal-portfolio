@@ -49,14 +49,15 @@ export default function TechStack() {
       <div className="relative w-full overflow-hidden py-4">
         
         {/* Left Fade Mask */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-44 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-44 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/80 to-transparent dark:from-[#090d16] dark:via-[#090d16]/80 z-10 pointer-events-none" />
 
         {/* Right Fade Mask */}
-        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-44 bg-gradient-to-l from-[#f8fafc] via-[#f8fafc]/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-44 bg-gradient-to-l from-[#f8fafc] via-[#f8fafc]/80 to-transparent dark:from-[#090d16] dark:via-[#090d16]/80 z-10 pointer-events-none" />
 
         {/* Infinite Scrolling Track */}
         <motion.div
-          className="flex items-center gap-5 sm:gap-7 md:gap-8 w-max py-3"
+          className="flex items-center gap-5 sm:gap-7 md:gap-8 w-max py-3 pointer-events-none select-none"
+          data-no-sound="true"
           animate={{ x: ["0%", "-33.333%"] }}
           transition={{
             duration: 25,
@@ -64,25 +65,30 @@ export default function TechStack() {
             repeat: Infinity,
           }}
         >
-          {marqueeItems.map((item, index) => (
-            <div
-              key={`${item.name}-${index}`}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/65 backdrop-blur-2xl border border-white/90 shadow-[inset_0_1.5px_2.5px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(0,0,0,0.06),0_10px_24px_-4px_rgba(0,0,0,0.08)] flex items-center justify-center shrink-0 select-none"
-              title={item.name}
-            >
-              {item.isCustomSvg ? (
-                <Image
-                  src={item.svgPath}
-                  alt={item.name}
-                  width={26}
-                  height={26}
-                  className="object-contain"
-                />
-              ) : (
-                <item.icon size={26} style={{ color: item.color }} />
-              )}
-            </div>
-          ))}
+          {marqueeItems.map((item, index) => {
+            const isDarkIcon = item.color === "#000000" || item.color === "#181717";
+            return (
+              <div
+                key={`${item.name}-${index}`}
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/65 dark:bg-slate-800/80 backdrop-blur-2xl border border-white/90 dark:border-slate-700/80 shadow-[inset_0_1.5px_2.5px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(0,0,0,0.06),0_10px_24px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_24px_-4px_rgba(0,0,0,0.4)] flex items-center justify-center shrink-0 select-none"
+                title={item.name}
+              >
+                {item.isCustomSvg ? (
+                  <Image
+                    src={item.svgPath}
+                    alt={item.name}
+                    width={26}
+                    height={26}
+                    className="object-contain dark:brightness-125"
+                  />
+                ) : (
+                  <span className={isDarkIcon ? "text-black dark:text-white" : ""}>
+                    <item.icon size={26} style={isDarkIcon ? undefined : { color: item.color }} />
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </motion.div>
 
       </div>
