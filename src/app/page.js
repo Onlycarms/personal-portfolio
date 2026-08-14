@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <Preloader />
       <Navbar />
-      <div className="w-full pl-0 md:pl-20 pb-16 md:pb-0 transition-all duration-300 flex flex-col min-h-screen">
+      <div className="w-full pl-0 md:pl-60 pb-16 md:pb-0 transition-all duration-300 flex flex-col min-h-screen">
         <main className="flex-1">
           <Hero />
           <About />

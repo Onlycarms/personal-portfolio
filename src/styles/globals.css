@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #2563eb;
   --color-primary-dark: #1d4ed8;
@@ -19,6 +21,13 @@
   :root {
     --background: #f8fafc; /* very light gray, almost white */
     --foreground: #0f172a; /* slate 900 for text */
+    --dot-color: rgba(15, 23, 42, 0.16);
+  }
+
+  .dark {
+    --background: #090d16; /* modern deep dark slate */
+    --foreground: #f8fafc; /* light text */
+    --dot-color: rgba(255, 255, 255, 0.12);
   }
 
   html {
@@ -26,15 +35,20 @@
   }
 
   * {
-    @apply border-gray-200;
+    @apply border-gray-200 dark:border-slate-800;
   }
   
   body {
-    @apply bg-[var(--background)] text-[var(--foreground)] font-secondary antialiased overflow-x-hidden;
+    @apply bg-[var(--background)] text-[var(--foreground)] font-secondary antialiased overflow-x-hidden transition-colors duration-300;
+  }
+
+  .dark body {
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-primary font-bold text-dark tracking-tight;
+    @apply font-primary font-bold text-dark dark:text-white tracking-tight;
   }
 }
 
