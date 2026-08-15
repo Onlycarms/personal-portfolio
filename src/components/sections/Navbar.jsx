@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { playHoverSound, playClickSound } from "@/lib/sound";
 
 const navLinks = [
@@ -29,6 +30,8 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [activeSection, setActiveSection] = useState("");
   const [themeMode, setThemeMode] = useState("system"); // 'system' | 'light' | 'dark'
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -116,16 +119,28 @@ export default function Navbar() {
 
   const handleNavClick = (e, id) => {
     e.preventDefault();
-    setActiveSection(id);
     if (soundEnabled) {
       playClickSound();
     }
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      window.history.replaceState(null, "", window.location.pathname);
+
+    if (id === "projects") {
+      if (pathname !== "/projects") {
+        router.push("/projects");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (pathname === "/") {
+      setActiveSection(id);
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        window.history.replaceState(null, "", window.location.pathname);
+      }
     } else {
-      window.location.href = `/#${id}`;
+      router.push(`/#${id}`);
     }
   };
 
@@ -135,11 +150,11 @@ export default function Navbar() {
     if (soundEnabled) {
       playClickSound();
     }
-    if (window.location.pathname === "/") {
+    if (pathname === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       window.history.replaceState(null, "", window.location.pathname);
     } else {
-      window.location.href = "/";
+      router.push("/");
     }
   };
 
@@ -166,15 +181,15 @@ export default function Navbar() {
         <div className="flex flex-col w-full mt-7">
           <ul className="flex flex-col space-y-1 w-full">
             {navLinks.map((link) => {
-              const isSelected = activeSection === link.id;
+              const isSelected = pathname === "/projects" ? link.id === "projects" : activeSection === link.id;
               return (
                 <li key={link.id} className="w-full">
                   <a
-                    href={`#${link.id}`}
+                    href={link.id === "projects" ? "/projects" : `/#${link.id}`}
                     onClick={(e) => handleNavClick(e, link.id)}
                     className={`flex items-center gap-2.5 px-3 py-2 rounded-xl font-primary text-sm transition-all duration-200 group select-none ${
                       isSelected
-                        ? "text-primary font-bold"
+                        ? "text-primary font-bold bg-primary/10 dark:bg-primary/20"
                         : "text-gray-600 dark:text-slate-300 hover:text-dark dark:hover:text-white font-medium hover:bg-gray-100/50 dark:hover:bg-slate-800/50"
                     }`}
                   >
@@ -222,11 +237,11 @@ export default function Navbar() {
       {/* Mobile: Navigation Icons with Labels */}
       <ul className="flex md:hidden flex-row items-center justify-around w-full">
         {navLinks.map((link) => {
-          const isSelected = activeSection === link.id;
+          const isSelected = pathname === "/projects" ? link.id === "projects" : activeSection === link.id;
           return (
             <li key={link.id}>
               <a
-                href={`#${link.id}`}
+                href={link.id === "projects" ? "/projects" : `/#${link.id}`}
                 onClick={(e) => handleNavClick(e, link.id)}
                 className={`flex flex-col items-center justify-center py-1 px-3 rounded-lg transition-colors ${
                   isSelected ? "text-primary font-bold" : "text-gray-500 dark:text-slate-400 hover:text-dark dark:hover:text-white"
