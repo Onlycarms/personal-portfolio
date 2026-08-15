@@ -4,7 +4,7 @@
 
 **Front-End Developer · UI/UX Designer**
 
-A modern, animated personal portfolio built with **Next.js 16**, **Tailwind CSS 4**, and **Framer Motion** — designed to showcase my projects, design philosophy, and tech stack.
+A modern, animated personal portfolio built with **Next.js 16** and **Tailwind CSS 4** — designed to showcase my projects, design philosophy, and tech stack.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
