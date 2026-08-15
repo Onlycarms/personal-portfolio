@@ -77,51 +77,6 @@ Subtle tsparticles background for visual depth
 </tr>
 </table>
 
----
-
-## 🛠️ Tech Stack
-
-<table>
-<tr>
-<th align="left">Category</th>
-<th align="left">Technologies</th>
-</tr>
-<tr>
-<td><strong>Framework</strong></td>
-<td>Next.js 16 (App Router, Turbopack)</td>
-</tr>
-<tr>
-<td><strong>UI Library</strong></td>
-<td>React 19</td>
-</tr>
-<tr>
-<td><strong>Styling</strong></td>
-<td>Tailwind CSS 4</td>
-</tr>
-<tr>
-<td><strong>Animations</strong></td>
-<td>Framer Motion 12</td>
-</tr>
-<tr>
-<td><strong>3D Graphics</strong></td>
-<td>Three.js, React Three Fiber</td>
-</tr>
-<tr>
-<td><strong>Particles</strong></td>
-<td>tsparticles</td>
-</tr>
-<tr>
-<td><strong>Icons</strong></td>
-<td>react-icons (Si, Fa, Vsc)</td>
-</tr>
-<tr>
-<td><strong>Deployment</strong></td>
-<td>Vercel</td>
-</tr>
-</table>
-
----
-
 ## 📂 Project Structure
 
 ```
