@@ -2,56 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  SiGithub,
-  SiNextdotjs,
-  SiReact,
-  SiTailwindcss,
-  SiJavascript,
-  SiTypescript,
-  SiPhp,
-  SiHtml5,
-  SiFlutter,
-  SiFigma,
-  SiVercel,
-  SiHostinger,
-} from "react-icons/si";
-import { FaJava, FaCss3Alt } from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
-
-// Official Antigravity Rainbow Arch Logo
-const AntigravityIcon = ({ size = 25 }) => (
-  <img src="/antigravity-logo.svg" alt="Antigravity" width={size} height={size} className="w-[25px] h-[25px] object-contain" />
-);
-
-// Official FlutterFlow Icon
-const FlutterFlowIcon = ({ size = 25 }) => (
-  <img src="/flutterflow-logo.svg" alt="FlutterFlow" width={size} height={size} className="w-[25px] h-[25px] object-contain" />
-);
-
-const techItems = [
-  { name: "Github", Icon: SiGithub, color: "#181717" },
-  { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
-  { name: "React.js", Icon: SiReact, color: "#61DAFB" },
-  { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
-  { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
-  { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
-  { name: "PHP", Icon: SiPhp, color: "#777BB4" },
-  { name: "HTML5", Icon: SiHtml5, color: "#E34F26" },
-  { name: "CSS3", Icon: FaCss3Alt, color: "#1572B6" },
-  { name: "Flutter", Icon: SiFlutter, color: "#02569B" },
-  { name: "Java", Icon: FaJava, color: "#007396" },
-  { name: "Antigravity", Icon: AntigravityIcon, color: "#2563EB" },
-  { name: "VS Code", Icon: VscVscode, color: "#007ACC" },
-  { name: "FlutterFlow", Icon: FlutterFlowIcon, color: "#4F46E5" },
-  { name: "Figma", Icon: SiFigma, color: "#F24E1E" },
-  { name: "Vercel", Icon: SiVercel, color: "#000000" },
-  { name: "Hostinger", Icon: SiHostinger, color: "#673DE6" },
-];
+import { featuredTechStack, categorizedTechStack } from "@/data/techStack";
 
 export default function Hero() {
   const [isTechHovered, setIsTechHovered] = useState(false);
-  const [activeIconIndex, setActiveIconIndex] = useState(null);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -81,12 +35,12 @@ export default function Hero() {
             <h2 className="text-3xl md:text-4xl font-bold text-dark dark:text-white">Marc Carmona</h2>
           </div>
           
-          <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
+          <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed font-secondary">
             I&apos;m a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
           </p>
           
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#contact" className="btn btn-primary rounded-full px-8 py-4 shadow-lg shadow-primary/30">
+            <a href="#contact" className="btn btn-primary rounded-full px-8 py-4 shadow-lg shadow-primary/30 font-primary">
               Let&apos;s Talk
             </a>
             {/* Social Links */}
@@ -121,91 +75,80 @@ export default function Hero() {
             href="/experience"
             className="text-center md:text-left group cursor-pointer select-none block"
           >
-            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2">
+            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2 font-primary">
               &lt;1
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors">
+            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors font-secondary">
               Year Experience
             </p>
           </Link>
 
-          {/* Stat 2: 8+ Projects Completed (Routes to /projects) */}
+          {/* Stat 2: 5+ Projects Completed (Routes to /projects) */}
           <Link 
             href="/projects"
             className="text-center md:text-left group cursor-pointer select-none block"
           >
-            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2">
-              8+
+            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2 font-primary">
+              5+
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors">
+            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors font-secondary">
               Projects Completed
             </p>
           </Link>
 
-          {/* Stat 3: Tech Stacks */}
-          <Link
-            href="/tech-stack"
+          {/* Stat 3: 15+ Tech Stacks (Scrolls down to tech-stack section) */}
+          <div
+            onClick={() => scrollToSection("tech-stack")}
             onMouseEnter={() => setIsTechHovered(true)}
-            onMouseLeave={() => {
-              setIsTechHovered(false);
-              setActiveIconIndex(null);
-            }}
+            onMouseLeave={() => setIsTechHovered(false)}
             className="text-center md:text-left col-span-2 md:col-span-1 group cursor-pointer select-none relative block"
           >
             {isTechHovered && (
               <div
-                className="absolute bottom-full mb-4 left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 z-50 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-3 sm:p-4 rounded-xl shadow-xl pointer-events-auto"
+                className="absolute bottom-full mb-4 left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 z-50 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-3 sm:p-4 rounded-xl shadow-xl pointer-events-auto min-w-[260px] sm:min-w-[300px]"
               >
                 {/* Decorative pointer arrow */}
                 <div className="absolute -bottom-2 left-1/2 md:left-11 -translate-x-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-r border-b border-gray-200 dark:border-slate-800 rotate-45"></div>
 
-                <div className="text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1 flex items-center justify-between border-b border-gray-100 dark:border-slate-800 pb-1.5 whitespace-nowrap">
-                  <span>TECH STACK SHOWCASE</span>
-                  <span className="text-primary font-bold ml-4">{techItems.length} TOOLS</span>
+                <div className="text-[10px] font-primary font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2.5 px-0.5 flex items-center justify-between border-b border-gray-100 dark:border-slate-800 pb-1.5 whitespace-nowrap">
+                  <span>TECH STACK</span>
+                  <Link
+                    href="/tech-stack"
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-primary font-bold ml-4 hover:underline"
+                  >
+                    VIEW ALL ↗
+                  </Link>
                 </div>
 
-                {/* Overlapping Avatar Stack Row */}
-                <div className="flex flex-row items-center justify-center md:justify-start pl-2 pr-3 py-1">
-                  {techItems.map((tech, idx) => {
-                    const Icon = tech.Icon;
-                    return (
-                      <div
-                        key={idx}
-                        onMouseEnter={() => setActiveIconIndex(idx)}
-                        onMouseLeave={() => setActiveIconIndex(null)}
-                        className="relative -mr-3.5 group/avatar cursor-pointer"
-                        style={{ zIndex: activeIconIndex === idx ? 50 : techItems.length - idx }}
-                        title={tech.name}
-                      >
-                        {/* Tooltip Overhead */}
-                        {activeIconIndex === idx && (
-                          <div
-                            className="absolute -top-10 left-1/2 -translate-x-1/2 z-50 bg-black text-white text-[10px] font-mono px-2.5 py-1 rounded-md whitespace-nowrap border border-gray-700 shadow-xl font-bold"
-                          >
-                            {tech.name}
-                          </div>
-                        )}
-
-                        {/* Overlapping Circle */}
-                        <div
-                          className="w-10 h-10 rounded-full bg-[#f8fafc] dark:bg-slate-800 border border-gray-200/90 dark:border-slate-700/80 shadow-xs flex items-center justify-center transition-all hover:scale-110 hover:bg-white dark:hover:bg-slate-700 hover:shadow-md"
-                        >
-                          <Icon size={25} color={tech.color} />
-                        </div>
-                      </div>
-                    );
-                  })}
+                {/* Text Badges / Pills list like in Tech Stack section */}
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-[280px] sm:max-w-[320px] py-1">
+                  {featuredTechStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-800/80 font-secondary text-xs font-medium text-gray-700 dark:text-gray-300 shadow-xs"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  <Link
+                    href="/tech-stack"
+                    onClick={(e) => e.stopPropagation()}
+                    className="px-2.5 py-1 rounded-md border border-dashed border-gray-300 dark:border-slate-700 bg-transparent font-secondary text-xs font-medium text-gray-400 dark:text-gray-500 hover:text-primary hover:border-primary transition-colors"
+                  >
+                    + more
+                  </Link>
                 </div>
               </div>
             )}
 
-            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2">
-              {techItems.length}+
+            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2 font-primary">
+              15+
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors flex items-center justify-center md:justify-start gap-1">
+            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors flex items-center justify-center md:justify-start gap-1 font-secondary">
               <span>Tech Stacks</span>
             </p>
-          </Link>
+          </div>
 
         </div>
       </div>
