@@ -1,40 +1,67 @@
-export default function Experience() {
-  const timeline = [
-    {
-      date: "2023 - Present",
-      title: "Front End Developer",
-      description:
-        "Building responsive and interactive web applications using modern frameworks. Creating seamless user experiences with clean, maintainable code.",
-    },
-    {
-      date: "2022 - Present",
-      title: "UI/UX Designer",
-      description:
-        "Designing intuitive user interfaces and conducting user research. Creating wireframes, prototypes, and high-fidelity designs.",
-    },
-  ];
+"use client";
 
+import Link from "next/link";
+import { homeExperiences } from "@/data/experience";
+
+export default function Experience() {
   return (
-    <section id="experience" className="section-padding bg-transparent">
+    <section id="experience" className="w-full pt-16 pb-8 md:pt-20 md:pb-12 bg-transparent select-none">
       <div className="container-custom">
-        <div className="text-center mb-16">
-          <p className="text-sm uppercase tracking-wider font-semibold text-primary mb-2">Background</p>
-          <h2 className="section-title mb-0 font-primary font-bold text-dark dark:text-white">Experience & Skills</h2>
+        
+        {/* Header: 03 — EXPERIENCE left | FULL HISTORY right */}
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
+          <span className="font-primary text-xs sm:text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">
+            03 &mdash; EXPERIENCE
+          </span>
+
+          <Link
+            href="/experience"
+            className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-wider text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase group"
+          >
+            <span>FULL HISTORY</span>
+            <svg 
+              width="13" 
+              height="13" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2.5" 
+              strokeLinecap="round" 
+              strokeLinejoin="round" 
+              className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+            >
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-8">
-          {timeline.map((item, index) => (
-            <div key={index} className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-800 hover:shadow-md transition-shadow">
-              <span className="inline-block py-1 px-3 rounded-full bg-blue-50 dark:bg-blue-950/60 text-primary text-xs font-bold mb-4">
-                {item.date}
+        {/* Experience Rows List (matching reference image) */}
+        <div className="border-t border-gray-200 dark:border-slate-800">
+          {homeExperiences.map((item) => (
+            <Link
+              key={item.id}
+              href="/experience"
+              className="border-b border-gray-200 dark:border-slate-800 py-4 sm:py-5 flex items-center justify-between gap-4 group cursor-pointer transition-colors block"
+            >
+              {/* Year */}
+              <span className="font-secondary text-xs sm:text-sm text-gray-400 dark:text-gray-500 font-medium w-14 sm:w-20 shrink-0">
+                {item.year}
               </span>
-              <h3 className="text-2xl font-bold text-dark dark:text-white mb-3">{item.title}</h3>
-              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
+
+              {/* Role Title */}
+              <h3 className="font-primary font-bold text-sm sm:text-base md:text-lg text-dark dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex-1">
+                {item.role}
+              </h3>
+
+              {/* Company / Organization */}
+              <span className="font-secondary text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-right shrink-0">
+                {item.company}
+              </span>
+            </Link>
           ))}
         </div>
+
       </div>
     </section>
   );

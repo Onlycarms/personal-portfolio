@@ -1,71 +1,60 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-
-// WebP Illustrated Logos from user folder
-const techStack = [
-  { name: "React", image: "/tech-stack logo/React.webp" },
-  { name: "Next.js", image: "/tech-stack logo/Next.js.webp" },
-  { name: "Tailwind CSS", image: "/tech-stack logo/Tailwind.webp" },
-  { name: "JavaScript", image: "/tech-stack logo/JavaScript.webp" },
-  { name: "TypeScript", image: "/tech-stack logo/Typesript.webp" },
-  { name: "HTML", image: "/tech-stack logo/HTML.webp" },
-  { name: "CSS", image: "/tech-stack logo/CSS.webp" },
-  { name: "Flutter", image: "/tech-stack logo/Flutter.webp" },
-  { name: "FlutterFlow", image: "/tech-stack logo/Flutterflow.webp" },
-  { name: "PHP", image: "/tech-stack logo/PHP.webp" },
-  { name: "Java", image: "/tech-stack logo/Java.webp" },
-  { name: "Figma", image: "/tech-stack logo/Figma.webp" },
-  { name: "VS Code", image: "/tech-stack logo/VS code.webp" },
-  { name: "GitHub", image: "/tech-stack logo/Github.webp" },
-  { name: "Vercel", image: "/tech-stack logo/Vercel.webp" },
-  { name: "Hostinger", image: "/tech-stack logo/Hostinger.webp" },
-  { name: "Antigravity", image: "/tech-stack logo/Antigravity.webp" }
-];
+import Link from "next/link";
+import { featuredTechStack } from "@/data/techStack";
 
 export default function TechStack() {
-  // Duplicate array 3 times for completely seamless infinite loop without gaps
-  const marqueeItems = [...techStack, ...techStack, ...techStack];
-
   return (
-    <section id="tech-stack" className="w-full py-8 md:py-14 bg-transparent overflow-hidden">
-      {/* Carousel Track with Left and Right Fade Masks */}
-      <div className="relative w-full overflow-hidden py-2">
+    <section id="tech-stack" className="w-full py-12 md:py-16 bg-transparent select-none">
+      <div className="container-custom">
         
-        {/* Left Fade Mask */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/80 to-transparent dark:from-[#090d16] dark:via-[#090d16]/80 z-20 pointer-events-none" />
+        {/* Header: STACK left | VIEW ALL right (no top border) */}
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
+          <span className="font-primary text-xs sm:text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">
+            STACK
+          </span>
 
-        {/* Right Fade Mask */}
-        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-l from-[#f8fafc] via-[#f8fafc]/80 to-transparent dark:from-[#090d16] dark:via-[#090d16]/80 z-20 pointer-events-none" />
-
-        {/* Infinite Scrolling Track */}
-        <motion.div
-          className="flex items-center gap-4 sm:gap-6 md:gap-7 w-max py-2 pointer-events-none select-none"
-          data-no-sound="true"
-          animate={{ x: ["0%", "-33.333%"] }}
-          transition={{
-            duration: 28,
-            ease: "linear",
-            repeat: Infinity,
-          }}
-        >
-          {marqueeItems.map((item, index) => (
-            <div
-              key={`${item.name}-${index}`}
-              className="bg-white rounded-sm px-4 py-2 sm:px-5 sm:py-2.5 h-[50px] sm:h-[54px] min-w-[76px] sm:min-w-[88px] shadow-sm border border-gray-100/90 flex items-center justify-center shrink-0 select-none"
-              title={item.name}
+          <Link
+            href="/tech-stack"
+            className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-wider text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase group"
+          >
+            <span>VIEW ALL</span>
+            <svg 
+              width="13" 
+              height="13" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2.5" 
+              strokeLinecap="round" 
+              strokeLinejoin="round" 
+              className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             >
-              <Image
-                src={item.image}
-                alt={item.name}
-                width={120}
-                height={50}
-                className="h-full w-auto max-h-[34px] sm:max-h-[40px] object-contain shrink-0"
-              />
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+        </div>
+
+        {/* Tech Stack Pills List using portfolio fonts (Outfit / Inter) */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          {featuredTechStack.map((tech) => (
+            <div
+              key={tech}
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 font-secondary text-sm font-medium text-gray-800 dark:text-gray-200 shadow-xs hover:border-blue-500 dark:hover:border-blue-400 transition-all cursor-default"
+            >
+              {tech}
             </div>
           ))}
-        </motion.div>
+
+          {/* "+ more" dashed pill linking to full tech stack */}
+          <Link
+            href="/tech-stack"
+            className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg border border-dashed border-gray-300 dark:border-slate-700 bg-transparent font-secondary text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500 dark:hover:border-blue-400 transition-all cursor-pointer inline-flex items-center"
+          >
+            + more
+          </Link>
+        </div>
 
       </div>
     </section>
