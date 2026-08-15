@@ -6,27 +6,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { playHoverSound, playClickSound } from "@/lib/sound";
 
 const navLinks = [
-  { 
-    id: "about", 
-    label: "About",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-    )
-  },
-  { 
-    id: "projects", 
-    label: "Projects",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-    )
-  },
-  { 
-    id: "contact", 
-    label: "Contact",
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-    )
-  },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "tech-stack", label: "Tech Stack" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -132,6 +115,24 @@ export default function Navbar() {
       return;
     }
 
+    if (id === "experience") {
+      if (pathname !== "/experience") {
+        router.push("/experience");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (id === "tech-stack") {
+      if (pathname !== "/tech-stack") {
+        router.push("/tech-stack");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
     if (pathname === "/") {
       setActiveSection(id);
       const element = document.getElementById(id);
@@ -177,34 +178,48 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Top/Middle Desktop: Navigation Links with Labels & Selected Arrow */}
-        <div className="flex flex-col w-full mt-7">
-          <ul className="flex flex-col space-y-1 w-full">
+        {/* Top/Middle Desktop: Clean Text Navigation Links Aligned With Name */}
+        <div className="flex flex-col w-full mt-7 px-2">
+          <ul className="flex flex-col space-y-3 w-full">
             {navLinks.map((link) => {
-              const isSelected = pathname === "/projects" ? link.id === "projects" : activeSection === link.id;
+              const isSelected =
+                (pathname === "/projects" && link.id === "projects") ||
+                (pathname === "/experience" && link.id === "experience") ||
+                (pathname === "/tech-stack" && link.id === "tech-stack") ||
+                (pathname === "/" && activeSection === link.id);
+
+              const href =
+                link.id === "projects"
+                  ? "/projects"
+                  : link.id === "experience"
+                  ? "/experience"
+                  : link.id === "tech-stack"
+                  ? "/tech-stack"
+                  : `/#${link.id}`;
+
               return (
                 <li key={link.id} className="w-full">
                   <a
-                    href={link.id === "projects" ? "/projects" : `/#${link.id}`}
+                    href={href}
                     onClick={(e) => handleNavClick(e, link.id)}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl font-primary text-sm transition-all duration-200 group select-none ${
+                    className={`inline-flex items-center gap-2 font-primary text-sm tracking-wide transition-all duration-200 select-none py-1 group ${
                       isSelected
-                        ? "text-primary font-bold bg-primary/10 dark:bg-primary/20"
-                        : "text-gray-600 dark:text-slate-300 hover:text-dark dark:hover:text-white font-medium hover:bg-gray-100/50 dark:hover:bg-slate-800/50"
+                        ? "text-primary font-bold"
+                        : "text-gray-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary font-medium"
                     }`}
                   >
-                    {/* Left Arrow Indicator (shown only when selected) */}
+                    {/* Left Arrow Indicator (shown when selected) */}
                     <span
                       className={`shrink-0 transition-all duration-200 flex items-center ${
                         isSelected
-                          ? "opacity-100 translate-x-0 text-primary w-4"
+                          ? "opacity-100 translate-x-0 text-primary w-3.5"
                           : "opacity-0 -translate-x-1.5 text-transparent w-0 overflow-hidden"
                       }`}
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="14"
+                        width="13"
+                        height="13"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -216,16 +231,7 @@ export default function Navbar() {
                       </svg>
                     </span>
 
-                    <div
-                      className={`transition-colors duration-200 ${
-                        isSelected
-                          ? "text-primary"
-                          : "text-gray-500 dark:text-slate-400 group-hover:text-dark dark:group-hover:text-white"
-                      }`}
-                    >
-                      {link.icon}
-                    </div>
-                    <span className="tracking-wide">{link.label}</span>
+                    <span>{link.label}</span>
                   </a>
                 </li>
               );
@@ -234,21 +240,34 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile: Navigation Icons with Labels */}
-      <ul className="flex md:hidden flex-row items-center justify-around w-full">
+      {/* Mobile: Navigation Text Labels */}
+      <ul className="flex md:hidden flex-row items-center justify-around w-full px-2">
         {navLinks.map((link) => {
-          const isSelected = pathname === "/projects" ? link.id === "projects" : activeSection === link.id;
+          const isSelected =
+            (pathname === "/projects" && link.id === "projects") ||
+            (pathname === "/experience" && link.id === "experience") ||
+            (pathname === "/tech-stack" && link.id === "tech-stack") ||
+            (pathname === "/" && activeSection === link.id);
+
+          const href =
+            link.id === "projects"
+              ? "/projects"
+              : link.id === "experience"
+              ? "/experience"
+              : link.id === "tech-stack"
+              ? "/tech-stack"
+              : `/#${link.id}`;
+
           return (
             <li key={link.id}>
               <a
-                href={link.id === "projects" ? "/projects" : `/#${link.id}`}
+                href={href}
                 onClick={(e) => handleNavClick(e, link.id)}
-                className={`flex flex-col items-center justify-center py-1 px-3 rounded-lg transition-colors ${
-                  isSelected ? "text-primary font-bold" : "text-gray-500 dark:text-slate-400 hover:text-dark dark:hover:text-white"
+                className={`flex items-center justify-center py-2 px-2 rounded-lg font-primary text-xs transition-colors ${
+                  isSelected ? "text-primary font-bold" : "text-gray-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary font-medium"
                 }`}
               >
-                <div className="mb-0.5">{link.icon}</div>
-                <span className="text-[10px] font-medium tracking-tight">{link.label}</span>
+                <span>{link.label}</span>
               </a>
             </li>
           );

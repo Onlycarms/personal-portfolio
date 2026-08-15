@@ -21,8 +21,8 @@ export default function Home() {
           <Hero />
           <About />
           <Projects />
+          <Experience />
           <TechStack />
-          {/* <Experience /> */}
         </main>
         <Footer />
       </div>

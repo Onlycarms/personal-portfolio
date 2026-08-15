@@ -116,10 +116,10 @@ export default function Hero() {
         {/* Interactive Stats Section below Hero (Full Width Row) */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-auto pt-12 border-t border-gray-200 dark:border-slate-800 w-full relative">
           
-          {/* Stat 1: <1 Year Experience */}
-          <div 
-            onClick={() => scrollToSection("about")}
-            className="text-center md:text-left group cursor-pointer select-none"
+          {/* Stat 1: <1 Year Experience (Routes to /experience) */}
+          <Link 
+            href="/experience"
+            className="text-center md:text-left group cursor-pointer select-none block"
           >
             <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2">
               &lt;1
@@ -127,7 +127,7 @@ export default function Hero() {
             <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors">
               Year Experience
             </p>
-          </div>
+          </Link>
 
           {/* Stat 2: 8+ Projects Completed (Routes to /projects) */}
           <Link 
@@ -143,13 +143,14 @@ export default function Hero() {
           </Link>
 
           {/* Stat 3: Tech Stacks */}
-          <div 
+          <Link
+            href="/tech-stack"
             onMouseEnter={() => setIsTechHovered(true)}
             onMouseLeave={() => {
               setIsTechHovered(false);
               setActiveIconIndex(null);
             }}
-            className="text-center md:text-left col-span-2 md:col-span-1 group cursor-default select-none relative"
+            className="text-center md:text-left col-span-2 md:col-span-1 group cursor-pointer select-none relative block"
           >
             {isTechHovered && (
               <div
@@ -204,7 +205,7 @@ export default function Hero() {
             <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors flex items-center justify-center md:justify-start gap-1">
               <span>Tech Stacks</span>
             </p>
-          </div>
+          </Link>
 
         </div>
       </div>

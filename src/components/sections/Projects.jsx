@@ -35,10 +35,13 @@ export default function Projects() {
             {/* Headline Link to All Projects */}
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 font-primary text-sm sm:text-base font-bold tracking-wider text-black dark:text-white hover:text-primary dark:hover:text-primary transition-colors uppercase group shrink-0 pb-1"
+              className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-widest text-black dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase group shrink-0 pb-1"
             >
               <span>All Projects</span>
-              <span className="transform group-hover:translate-x-1.5 transition-transform duration-200">➔</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
             </Link>
           </div>
 
