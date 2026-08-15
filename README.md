@@ -9,9 +9,8 @@ A modern, animated personal portfolio built with **Next.js 16**, **Tailwind CSS 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-FF0050?style=for-the-badge&logo=framer)](https://www.framer.com/motion/)
 
-[**View Live →**](#) · [**LinkedIn**](https://www.linkedin.com/in/marc-joseph-carmona)
+[ View Live → ](https://marccarmona.vercel.app/) · [ LinkedIn ](https://www.linkedin.com/in/marc-joseph-carmona)
 
 </div>
 
@@ -146,50 +145,6 @@ src/
 │       └── ...               # Additional UI primitives
 └── styles/                   # Global styles
 ```
-
----
-
-## 🚀 Getting Started
-
-<table>
-<tr>
-<td>
-
-### Prerequisites
-
-- **Node.js** 18.17 or later
-- **npm** 9+
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Onlycarms/carmona-portfolio.git
-
-# Navigate to the project
-cd carmona-portfolio
-
-# Install dependencies
-npm install
-
-# Start the development server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-### Build for Production
-
-```bash
-npm run build
-npm start
-```
-
-</td>
-</tr>
-</table>
-
----
 
 ## 📋 Featured Projects
 
