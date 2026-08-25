@@ -36,11 +36,11 @@ export default function About() {
     <section id="about" className="w-full flex flex-col">
       
       {/* Row 1: Light Workflow Section (Title Left 50% | Description Right 50%) */}
-      <div className="w-full bg-transparent py-16 md:py-24">
+      <div className="w-full bg-transparent py-8 sm:py-12 md:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
             <div>
-              <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-black dark:text-white font-primary uppercase leading-[0.95]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-black dark:text-white font-primary uppercase leading-[0.95]">
                 THE<br />WORKFLOW
               </h2>
             </div>
@@ -85,7 +85,7 @@ export default function About() {
           
             {/* Left Column: CORE PRINCIPLES Title */}
             <div>
-              <h3 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
+              <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
                 CORE<br />PRINCIPLES
               </h3>
             </div>
