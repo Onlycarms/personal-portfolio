@@ -21,9 +21,9 @@ export default function Hero() {
         
         {/* Full-Width Main Header (1 Column) */}
         <div className="w-full text-left mb-6 md:mb-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] xl:text-[4.5rem] 2xl:text-[5.25rem] leading-[1.08] font-extrabold text-dark dark:text-white tracking-tight">
-            Building modern digital products <br className="hidden sm:inline" />
-            that turn ideas into <span className="text-primary">reality</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.75rem] 2xl:text-[6.75rem] leading-[1.03] font-extrabold tracking-tighter">
+            <span className="text-dark dark:text-white block">Crafting clean designs</span>
+            <span className="text-primary block">Building seamless apps</span>
           </h1>
         </div>
 
