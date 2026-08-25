@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  min-height: 400px;
+  min-height: auto;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -73,12 +73,18 @@
 }
 
 .footerNameContainer {
-  width: 100%;
-  height: clamp(8rem, 30vw, 30rem); /* Increased size for "Enlarge the text" */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
+  display: none;
+}
+
+@media (min-width: 1536px) {
+  .footerNameContainer {
+    width: 100%;
+    height: clamp(8rem, 30vw, 30rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
 }
 
 .footerTop {

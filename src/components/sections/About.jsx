@@ -36,17 +36,17 @@ export default function About() {
     <section id="about" className="w-full flex flex-col">
       
       {/* Row 1: Light Workflow Section (Title Left 50% | Description Right 50%) */}
-      <div className="w-full bg-transparent py-8 sm:py-12 md:py-24">
+      <div className="w-full bg-transparent py-8 sm:py-12 md:py-16 xl:py-24">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-10 xl:gap-16 items-start">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-black dark:text-white font-primary uppercase leading-[0.95]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-black dark:text-white font-primary uppercase leading-[0.95]">
                 THE<br />WORKFLOW
               </h2>
             </div>
 
             <div>
-              <p className="text-gray-800 dark:text-gray-300 text-base sm:text-lg lg:text-xl leading-relaxed font-normal">
+              <p className="text-gray-800 dark:text-gray-300 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
                 Development is no longer just written; it is composed. As a{" "}
                 <span className="text-primary font-bold">
                   Front-End Developer and UI/UX Designer
@@ -76,16 +76,16 @@ export default function About() {
       </div>
 
       {/* Row 2: Dark Core Principles Section (Title Left 50% | Accordion Right 50%) */}
-      <div className="w-full bg-black text-white py-16 md:py-24 relative overflow-hidden">
+      <div className="w-full bg-black text-white py-14 sm:py-16 md:py-20 xl:py-24 relative overflow-hidden">
         {/* Minimalist background dotted matrix overlay with slanting bottom-left fade */}
         <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_100%_at_0%_100%,#000_25%,transparent_85%)]" />
 
         <div className="container-custom relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-10 xl:gap-16 items-start">
           
             {/* Left Column: CORE PRINCIPLES Title */}
             <div>
-              <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
+              <h3 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
                 CORE<br />PRINCIPLES
               </h3>
             </div>

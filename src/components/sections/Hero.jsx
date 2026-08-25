@@ -15,22 +15,22 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-0 md:min-h-screen pt-4 pb-8 md:pt-24 md:pb-16 overflow-hidden flex flex-col md:justify-between">
+    <section id="home" className="relative min-h-0 xl:min-h-screen pt-4 sm:pt-6 md:pt-8 lg:pt-12 pb-6 md:pb-10 xl:pt-20 xl:pb-16 overflow-hidden flex flex-col xl:justify-between">
       
-      <div className="container-custom w-full flex-1 flex flex-col md:justify-between pt-2 md:pt-4 gap-8 md:gap-0">
+      <div className="container-custom w-full flex-1 flex flex-col xl:justify-between pt-2 md:pt-4 gap-6 sm:gap-8 xl:gap-0">
         
         {/* Full-Width Main Header (1 Column) */}
-        <div className="w-full text-left mb-4 md:mb-10">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.75rem] 2xl:text-[6.75rem] leading-[1.05] font-extrabold tracking-tight">
+        <div className="w-full text-left mb-3 sm:mb-4 md:mb-6 xl:mb-10">
+          <h1 className="text-3xl sm:text-4xl md:text-[2.6rem] lg:text-[3.85rem] xl:text-[5rem] 2xl:text-[6.25rem] leading-[1.06] font-extrabold tracking-tight">
             <span className="text-dark dark:text-white block">Crafting clean designs</span>
             <span className="text-primary block">Building seamless apps</span>
           </h1>
         </div>
 
         {/* Greetings, Description, and Actions */}
-        <div className="flex flex-col items-start text-left w-full my-0 md:my-auto pb-2 md:pb-6">
+        <div className="flex flex-col items-start text-left w-full my-0 xl:my-auto pb-2 xl:pb-6">
           
-          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mb-6 sm:mb-8 leading-relaxed font-secondary">
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mb-5 sm:mb-6 md:mb-8 leading-relaxed font-secondary">
             Hi, I&apos;m Marc Carmona, a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
           </p>
           
@@ -63,7 +63,7 @@ export default function Hero() {
         </div>
 
         {/* Interactive Stats Section below Hero (Always 3 Columns) */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 mt-4 md:mt-auto pt-6 md:pt-12 border-t border-gray-200 dark:border-slate-800 w-full relative">
+        <div className="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 mt-4 sm:mt-6 md:mt-8 xl:mt-auto pt-5 sm:pt-6 md:pt-8 xl:pt-12 border-t border-gray-200 dark:border-slate-800 w-full relative">
           
           {/* Stat 1: <1 Year Experience (Routes to /experience) */}
           <Link 

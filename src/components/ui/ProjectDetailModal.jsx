@@ -47,14 +47,14 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="relative w-full h-full bg-[#f8fafc] dark:bg-slate-950 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden"
+          className="relative w-full h-full bg-[#f8fafc] dark:bg-slate-950 flex flex-col xl:flex-row overflow-y-auto xl:overflow-hidden"
         >
-          {/* Details Panel: ORDER 1 on mobile (comes first), ORDER 2 on desktop (right panel) */}
-          <div className="w-full md:w-[30%] lg:w-[27%] order-1 md:order-2 flex-shrink-0 bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 flex flex-col justify-between md:h-full md:overflow-y-auto relative z-20 border-b md:border-b-0 md:border-l border-gray-200 dark:border-slate-800">
+          {/* Details Panel: ORDER 1 on mobile & tablet portrait (comes first), ORDER 2 on desktop (right panel) */}
+          <div className="w-full xl:w-[28%] order-1 xl:order-2 flex-shrink-0 bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 flex flex-col justify-between xl:h-full xl:overflow-y-auto relative z-20 border-b xl:border-b-0 xl:border-l border-gray-200 dark:border-slate-800">
               
               <div>
                 {/* Header: Close Button at Top Right */}
-                <div className="flex items-center justify-end mb-6 md:mb-8">
+                <div className="flex items-center justify-end mb-6 xl:mb-8">
                   {/* Styled Close Button [X] */}
                   <button
                     onClick={onClose}
@@ -69,18 +69,18 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                 </div>
 
                 {/* Title */}
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-primary text-gray-900 dark:text-white tracking-tight uppercase leading-tight mb-4 md:mb-6">
+                <h2 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold font-primary text-gray-900 dark:text-white tracking-tight uppercase leading-tight mb-4 xl:mb-6">
                   {project.title}
                 </h2>
 
                 {/* Description Paragraph */}
-                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed font-secondary mb-6 md:mb-8">
+                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed font-secondary mb-6 xl:mb-8">
                   {project.longDescription || project.description}
                 </p>
 
                 {/* Tech Stack List */}
                 {project.techStack && (
-                  <div className="mb-6 md:mb-8">
+                  <div className="mb-6 xl:mb-8">
                     <h4 className="text-xs font-primary uppercase font-bold tracking-wider text-gray-400 dark:text-gray-400 mb-3">
                       TECH STACK & ARCHITECTURE
                     </h4>
@@ -99,7 +99,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
               </div>
 
               {/* Action Button ("VISIT LIVE SITE") */}
-              <div className="pt-4 md:pt-6 border-t border-gray-100 dark:border-slate-800 mt-4 md:mt-6 pb-2 md:pb-0">
+              <div className="pt-4 xl:pt-6 border-t border-gray-100 dark:border-slate-800 mt-4 xl:mt-6 pb-2 xl:pb-0">
                 {project.isUnderNDA ? (
                   <div className="w-full bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 py-3.5 px-6 rounded-lg flex items-center justify-center font-primary font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 dark:border-slate-700 select-none">
                     <span>UNDER NDA</span>
@@ -126,8 +126,8 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
 
             </div>
 
-            {/* Left Area: Clean Image Showcase Panel - ORDER 2 on mobile (comes after details), ORDER 1 on desktop (left panel) */}
-            <div className="w-full md:w-[70%] lg:w-[73%] order-2 md:order-1 flex-1 min-h-[360px] sm:min-h-[440px] md:min-h-full md:h-full bg-[#f8fafc] dark:bg-slate-950 relative flex flex-col items-center justify-between p-4 sm:p-8 select-none">
+            {/* Left Area: Clean Image Showcase Panel - ORDER 2 on mobile/tablet (comes after details), ORDER 1 on desktop (left panel) */}
+            <div className="w-full xl:w-[72%] order-2 xl:order-1 flex-1 min-h-[360px] sm:min-h-[440px] md:min-h-[480px] xl:min-h-full xl:h-full bg-[#f8fafc] dark:bg-slate-950 relative flex flex-col items-center justify-between p-4 sm:p-8 select-none">
               
               {/* Central Display Area with Hover Navigation Arrows */}
               <div className="w-full flex-1 flex items-center justify-center relative my-2 px-2 sm:px-4 group min-h-[280px] sm:min-h-[340px]">

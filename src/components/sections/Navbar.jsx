@@ -433,7 +433,7 @@ export default function Navbar() {
       {/* ========================================================================= */}
       {/* Desktop Sidenav (Visible on md and above) */}
       {/* ========================================================================= */}
-      <nav className="hidden md:flex fixed top-0 bottom-0 left-0 w-60 h-screen border-r border-gray-200 dark:border-slate-800/80 flex-col justify-between py-6 px-5 overflow-y-auto bg-[#f8fafc]/95 dark:bg-[#090d16]/95 backdrop-blur-md z-50 transition-colors">
+      <nav className="hidden md:flex fixed top-0 bottom-0 left-0 md:w-56 lg:w-60 h-screen border-r border-gray-200 dark:border-slate-800/80 flex-col justify-between py-6 px-4 lg:px-5 overflow-y-auto bg-[#f8fafc]/95 dark:bg-[#090d16]/95 backdrop-blur-md z-50 transition-colors">
         
         {/* Top Section: Name + Navigation Links */}
         <div className="flex flex-col items-start w-full">
