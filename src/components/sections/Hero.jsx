@@ -21,22 +21,17 @@ export default function Hero() {
         
         {/* Full-Width Main Header (1 Column) */}
         <div className="w-full text-left mb-6 md:mb-10">
-          <h1 className="text-[3.5rem] md:text-[5rem] lg:text-[6.5rem] leading-[1.05] font-extrabold text-dark dark:text-white tracking-tighter">
-            Mobile & Web Developer <br />
-            <span className="text-primary">
-              UI/UX Designer
-            </span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] xl:text-[4.5rem] 2xl:text-[5.25rem] leading-[1.08] font-extrabold text-dark dark:text-white tracking-tight">
+            Building modern digital products <br className="hidden sm:inline" />
+            that turn ideas into <span className="text-primary">reality</span>
           </h1>
         </div>
 
         {/* Greetings, Description, and Actions */}
         <div className="flex flex-col items-start text-left w-full my-auto pb-6">
-          <div className="mb-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-dark dark:text-white">Marc Carmona</h2>
-          </div>
           
           <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed font-secondary">
-            I&apos;m a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
+            Hi, I&apos;m Marc Carmona, a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
           </p>
           
           <div className="flex flex-wrap items-center gap-6">

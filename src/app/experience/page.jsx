@@ -9,13 +9,13 @@ export default function ExperiencePage() {
       <Navbar />
       <div className="w-full pl-0 md:pl-60 pb-16 md:pb-0 transition-all duration-300 flex flex-col min-h-screen">
         <main className="flex-1 pt-12 md:pt-16">
-          <section className="section-padding !pt-6 !pb-20 bg-transparent relative select-none">
-            <div className="container-custom max-w-4xl">
+          <section className="section-padding !pt-6 !pb-12 bg-transparent relative select-none">
+            <div className="container-custom">
               
               {/* Page Header */}
-              <div className="mb-14 md:mb-18">
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-primary text-dark dark:text-white tracking-tight mb-4">
-                  Experience
+              <div className="mb-10 md:mb-16">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-primary text-dark dark:text-white tracking-tight mb-3">
+                  EXPERIENCE
                 </h1>
                 <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl font-secondary leading-relaxed">
                   Building across front-end engineering and UI/UX design &mdash; from enterprise solutions and 3D web platforms to production-ready applications.

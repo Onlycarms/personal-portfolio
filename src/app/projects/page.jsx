@@ -29,7 +29,7 @@ export default function ProjectsPage() {
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-primary text-dark dark:text-white tracking-tight mb-3">
                   PROJECTS
                 </h1>
-                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl font-sans leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl font-secondary leading-relaxed">
                   Bringing ideas to life &mdash; A showcase of the UI/UX and front-end work I&apos;ve built during my academic journey and professional internships.
                 </p>
               </div>

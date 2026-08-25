@@ -69,6 +69,24 @@ export default function Navbar() {
     };
   }, []);
 
+  // Sync active section when navigating to /#contact
+  useEffect(() => {
+    if (pathname === "/") {
+      if (typeof window !== "undefined" && window.location.hash === "#contact") {
+        setActiveSection("contact");
+        const timer = setTimeout(() => {
+          const el = document.getElementById("contact");
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 150);
+        return () => clearTimeout(timer);
+      }
+    } else {
+      setActiveSection("");
+    }
+  }, [pathname]);
+
   const applyTheme = (mode) => {
     if (mode === "dark") {
       document.documentElement.classList.add("dark");
@@ -107,6 +125,7 @@ export default function Navbar() {
     }
 
     if (id === "projects") {
+      setActiveSection("");
       if (pathname !== "/projects") {
         router.push("/projects");
       } else {
@@ -116,6 +135,7 @@ export default function Navbar() {
     }
 
     if (id === "experience") {
+      setActiveSection("");
       if (pathname !== "/experience") {
         router.push("/experience");
       } else {
@@ -125,10 +145,24 @@ export default function Navbar() {
     }
 
     if (id === "tech-stack") {
+      setActiveSection("");
       if (pathname !== "/tech-stack") {
         router.push("/tech-stack");
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (id === "contact") {
+      setActiveSection("contact");
+      if (pathname === "/") {
+        const element = document.getElementById("contact");
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        router.push("/#contact");
       }
       return;
     }
@@ -138,7 +172,6 @@ export default function Navbar() {
       const element = document.getElementById(id);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
-        window.history.replaceState(null, "", window.location.pathname);
       }
     } else {
       router.push(`/#${id}`);
@@ -202,34 +235,30 @@ export default function Navbar() {
                   <a
                     href={href}
                     onClick={(e) => handleNavClick(e, link.id)}
-                    className={`inline-flex items-center gap-2 font-primary text-sm tracking-wide transition-all duration-200 select-none py-1 group ${
+                    className={`inline-flex items-center font-primary text-sm tracking-wide transition-all duration-200 select-none py-1 group ${
                       isSelected
-                        ? "text-primary font-bold"
+                        ? "text-primary font-bold gap-2"
                         : "text-gray-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary font-medium"
                     }`}
                   >
-                    {/* Left Arrow Indicator (shown when selected) */}
-                    <span
-                      className={`shrink-0 transition-all duration-200 flex items-center ${
-                        isSelected
-                          ? "opacity-100 translate-x-0 text-primary w-3.5"
-                          : "opacity-0 -translate-x-1.5 text-transparent w-0 overflow-hidden"
-                      }`}
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M5 12h14m-7-7 7 7-7 7" />
-                      </svg>
-                    </span>
+                    {/* Left Arrow Indicator (aligned flush with name when active) */}
+                    {isSelected && (
+                      <span className="shrink-0 flex items-center text-primary">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg>
+                      </span>
+                    )}
 
                     <span>{link.label}</span>
                   </a>
@@ -367,21 +396,21 @@ export default function Navbar() {
         </div>
 
         {/* Reach me text */}
-        <p className="text-[11px] text-gray-500 dark:text-slate-400 font-normal leading-relaxed mt-3">
+        <p className="text-[11px] font-primary text-gray-500 dark:text-slate-400 font-normal leading-relaxed mt-3">
           For work, collabs & everything else, reach me at
         </p>
 
         {/* Email Mailto */}
         <a 
-          href="mailto:carmonamarcjoseph@gmail.com"
+          href="mailto:carmonamj0323@gmail.com"
           onClick={() => soundEnabled && playClickSound()}
-          className="text-xs font-mono text-dark dark:text-slate-200 hover:text-primary dark:hover:text-primary transition-colors flex items-center gap-1.5 mt-1.5 font-medium group select-all"
+          className="text-xs font-primary text-dark dark:text-slate-200 hover:text-primary dark:hover:text-primary transition-colors flex items-center gap-1.5 mt-1.5 font-medium group select-all"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-500 dark:text-slate-400 group-hover:text-primary transition-colors shrink-0">
             <rect width="20" height="16" x="2" y="4" rx="2" />
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
           </svg>
-          <span className="truncate">carmonamarcjoseph@gmail.com</span>
+          <span className="truncate">carmonaMJ0323@gmail.com</span>
         </a>
       </div>
       
