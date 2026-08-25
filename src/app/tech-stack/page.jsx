@@ -9,13 +9,13 @@ export default function TechStackPage() {
       <Navbar />
       <div className="w-full pl-0 md:pl-60 pb-16 md:pb-0 transition-all duration-300 flex flex-col min-h-screen">
         <main className="flex-1 pt-12 md:pt-16">
-          <section className="section-padding !pt-6 !pb-20 bg-transparent relative select-none">
-            <div className="container-custom">
+          <section className="section-padding !pt-6 !pb-12 bg-transparent relative select-none">
+            <div className="container-custom !px-7 sm:!px-11 md:!px-14 lg:!px-18 xl:!px-22 translate-x-[4px]">
               
               {/* Page Header */}
-              <div className="mb-12 md:mb-16">
+              <div className="mb-10 md:mb-16">
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-primary text-dark dark:text-white tracking-tight mb-3">
-                  Tech Stack
+                  TECH STACK
                 </h1>
                 <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl font-secondary leading-relaxed">
                   The tools, frameworks, and platforms I reach for &mdash; across the front end, back end, infrastructure, and AI.
