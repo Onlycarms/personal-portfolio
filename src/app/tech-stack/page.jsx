@@ -7,7 +7,7 @@ export default function TechStackPage() {
   return (
     <>
       <Navbar />
-      <div className="w-full pt-16 md:pt-0 pl-0 md:pl-60 pb-0 transition-all duration-300 flex flex-col min-h-screen">
+      <div className="w-full pt-16 md:pt-0 pl-0 md:pl-56 lg:pl-60 pb-0 transition-all duration-300 flex flex-col min-h-screen">
         <main className="flex-1 pt-6 md:pt-16">
           <section className="section-padding !pt-6 !pb-12 bg-transparent relative select-none">
             <div className="container-custom !px-7 sm:!px-11 md:!px-14 lg:!px-18 xl:!px-22 translate-x-[4px]">

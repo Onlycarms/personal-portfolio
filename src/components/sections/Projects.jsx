@@ -55,10 +55,10 @@ export default function Projects() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
                 onClick={() => handleOpenModal(project)}
-                className="border-b last:border-b-0 border-black dark:border-slate-800 flex flex-col md:flex-row items-stretch justify-between group cursor-pointer overflow-hidden min-h-[300px] md:min-h-[360px]"
+                className="border-b last:border-b-0 border-black dark:border-slate-800 flex flex-col xl:flex-row items-stretch justify-between group cursor-pointer overflow-hidden min-h-[300px] xl:min-h-[360px]"
               >
                 {/* Left Side: Content Area (Aligned Flush Left with Headline) */}
-                <div className="w-full md:w-[56%] lg:w-[58%] py-6 sm:py-10 md:py-12 lg:py-14 pr-6 sm:pr-10 md:pr-12 lg:pr-14 pl-0 flex flex-col justify-between border-b md:border-b-0 md:border-r border-black dark:border-slate-800">
+                <div className="w-full xl:w-[58%] py-6 sm:py-8 md:py-10 xl:py-14 pr-0 xl:pr-14 pl-0 flex flex-col justify-between border-b xl:border-b-0 xl:border-r border-black dark:border-slate-800">
                   <div>
                     {/* Index Number & Category */}
                     <p className="font-primary text-xs sm:text-sm font-bold tracking-widest text-black dark:text-slate-400 uppercase mb-3">
@@ -66,7 +66,7 @@ export default function Projects() {
                     </p>
 
                     {/* Bold Uppercase Project Title */}
-                    <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold font-primary tracking-tight text-black dark:text-white uppercase mb-4 sm:mb-6 md:mb-8 leading-tight sm:leading-none group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl font-extrabold font-primary tracking-tight text-black dark:text-white uppercase mb-4 sm:mb-6 leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {project.title}
                     </h3>
                   </div>
@@ -105,7 +105,7 @@ export default function Projects() {
                 </div>
 
                 {/* Right Side: Preview Image Container (Flush, Full Height, No Spaces) */}
-                <div className="w-full md:w-[44%] lg:w-[42%] bg-gray-200 dark:bg-slate-800 relative min-h-[240px] md:min-h-full flex items-center justify-center overflow-hidden">
+                <div className="w-full xl:w-[42%] bg-gray-200 dark:bg-slate-800 relative min-h-[240px] sm:min-h-[300px] md:min-h-[340px] xl:min-h-full flex items-center justify-center overflow-hidden">
                   {project.image ? (
                     <>
                       {/* Preview Image: Fills 100% Width & Height */}
