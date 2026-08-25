@@ -7,8 +7,8 @@ export default function ExperiencePage() {
   return (
     <>
       <Navbar />
-      <div className="w-full pl-0 md:pl-60 pb-16 md:pb-0 transition-all duration-300 flex flex-col min-h-screen">
-        <main className="flex-1 pt-12 md:pt-16">
+      <div className="w-full pt-16 md:pt-0 pl-0 md:pl-60 pb-0 transition-all duration-300 flex flex-col min-h-screen">
+        <main className="flex-1 pt-6 md:pt-16">
           <section className="section-padding !pt-6 !pb-12 bg-transparent relative select-none">
             <div className="container-custom">
               

@@ -66,7 +66,7 @@ export default function Projects() {
                     </p>
 
                     {/* Bold Uppercase Project Title */}
-                    <h3 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold font-primary tracking-tight text-black dark:text-white uppercase mb-6 sm:mb-8 leading-none group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold font-primary tracking-tight text-black dark:text-white uppercase mb-4 sm:mb-6 md:mb-8 leading-tight sm:leading-none group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {project.title}
                     </h3>
                   </div>

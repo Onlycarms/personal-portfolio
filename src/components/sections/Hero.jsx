@@ -15,31 +15,31 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen pt-16 pb-16 md:pt-24 overflow-hidden flex flex-col justify-between">
+    <section id="home" className="relative min-h-0 md:min-h-screen pt-4 pb-8 md:pt-24 md:pb-16 overflow-hidden flex flex-col md:justify-between">
       
-      <div className="container-custom w-full flex-1 flex flex-col justify-between pt-4">
+      <div className="container-custom w-full flex-1 flex flex-col md:justify-between pt-2 md:pt-4 gap-8 md:gap-0">
         
         {/* Full-Width Main Header (1 Column) */}
-        <div className="w-full text-left mb-6 md:mb-10">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.75rem] 2xl:text-[6.75rem] leading-[1.03] font-extrabold tracking-tighter">
+        <div className="w-full text-left mb-4 md:mb-10">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.75rem] 2xl:text-[6.75rem] leading-[1.05] font-extrabold tracking-tight">
             <span className="text-dark dark:text-white block">Crafting clean designs</span>
             <span className="text-primary block">Building seamless apps</span>
           </h1>
         </div>
 
         {/* Greetings, Description, and Actions */}
-        <div className="flex flex-col items-start text-left w-full my-auto pb-6">
+        <div className="flex flex-col items-start text-left w-full my-0 md:my-auto pb-2 md:pb-6">
           
-          <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed font-secondary">
+          <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mb-6 sm:mb-8 leading-relaxed font-secondary">
             Hi, I&apos;m Marc Carmona, a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
           </p>
           
-          <div className="flex flex-wrap items-center gap-6">
-            <a href="#contact" className="btn btn-primary rounded-full px-8 py-4 shadow-lg shadow-primary/30 font-primary">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <a href="#contact" className="btn btn-primary rounded-full px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base shadow-lg shadow-primary/30 font-primary">
               Let&apos;s Talk
             </a>
             {/* Social Links */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3 sm:space-x-4">
               <a 
                 href="https://github.com/Onlycarms" 
                 target="_blank" 
@@ -62,18 +62,18 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Interactive Stats Section below Hero (Full Width Row) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-auto pt-12 border-t border-gray-200 dark:border-slate-800 w-full relative">
+        {/* Interactive Stats Section below Hero (Always 3 Columns) */}
+        <div className="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 mt-4 md:mt-auto pt-6 md:pt-12 border-t border-gray-200 dark:border-slate-800 w-full relative">
           
           {/* Stat 1: <1 Year Experience (Routes to /experience) */}
           <Link 
             href="/experience"
-            className="text-center md:text-left group cursor-pointer select-none block"
+            className="text-left group cursor-pointer select-none block"
           >
-            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2 font-primary">
+            <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-1 sm:mb-2 font-primary">
               &lt;1
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors font-secondary">
+            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white text-[11px] sm:text-xs md:text-sm font-medium transition-colors font-secondary leading-tight">
               Year Experience
             </p>
           </Link>
@@ -81,12 +81,12 @@ export default function Hero() {
           {/* Stat 2: 5+ Projects Completed (Routes to /projects) */}
           <Link 
             href="/projects"
-            className="text-center md:text-left group cursor-pointer select-none block"
+            className="text-left group cursor-pointer select-none block"
           >
-            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2 font-primary">
+            <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-1 sm:mb-2 font-primary">
               5+
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors font-secondary">
+            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white text-[11px] sm:text-xs md:text-sm font-medium transition-colors font-secondary leading-tight">
               Projects Completed
             </p>
           </Link>
@@ -96,14 +96,14 @@ export default function Hero() {
             onClick={() => scrollToSection("tech-stack")}
             onMouseEnter={() => setIsTechHovered(true)}
             onMouseLeave={() => setIsTechHovered(false)}
-            className="text-center md:text-left col-span-2 md:col-span-1 group cursor-pointer select-none relative block"
+            className="text-left group cursor-pointer select-none relative block"
           >
             {isTechHovered && (
               <div
-                className="absolute bottom-full mb-4 left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 z-50 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-3 sm:p-4 rounded-xl shadow-xl pointer-events-auto min-w-[260px] sm:min-w-[300px]"
+                className="absolute bottom-full mb-4 right-0 sm:left-1/2 md:left-0 sm:-translate-x-1/2 md:translate-x-0 z-50 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 p-3 sm:p-4 rounded-xl shadow-xl pointer-events-auto min-w-[260px] sm:min-w-[300px]"
               >
                 {/* Decorative pointer arrow */}
-                <div className="absolute -bottom-2 left-1/2 md:left-11 -translate-x-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-r border-b border-gray-200 dark:border-slate-800 rotate-45"></div>
+                <div className="absolute -bottom-2 right-6 sm:left-1/2 md:left-11 sm:-translate-x-1/2 w-4 h-4 bg-white dark:bg-slate-900 border-r border-b border-gray-200 dark:border-slate-800 rotate-45"></div>
 
                 <div className="text-[10px] font-primary font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2.5 px-0.5 flex items-center justify-between border-b border-gray-100 dark:border-slate-800 pb-1.5 whitespace-nowrap">
                   <span>TECH STACK</span>
@@ -137,10 +137,10 @@ export default function Hero() {
               </div>
             )}
 
-            <h3 className="text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-2 font-primary">
+            <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold text-dark dark:text-white group-hover:text-primary transition-colors duration-300 mb-1 sm:mb-2 font-primary">
               15+
             </h3>
-            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white font-medium transition-colors flex items-center justify-center md:justify-start gap-1 font-secondary">
+            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white text-[11px] sm:text-xs md:text-sm font-medium transition-colors flex items-center justify-start gap-1 font-secondary leading-tight">
               <span>Tech Stacks</span>
             </p>
           </div>
