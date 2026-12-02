@@ -47,10 +47,10 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="relative w-full h-full bg-[#f8fafc] dark:bg-slate-950 flex flex-col xl:flex-row overflow-y-auto xl:overflow-hidden"
+          className="relative w-full h-full bg-[#f8fafc] flex flex-col xl:flex-row overflow-y-auto xl:overflow-hidden"
         >
           {/* Details Panel: ORDER 1 on mobile & tablet portrait (comes first), ORDER 2 on desktop (right panel) */}
-          <div className="w-full xl:w-[28%] order-1 xl:order-2 flex-shrink-0 bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 flex flex-col justify-between xl:h-full xl:overflow-y-auto relative z-20 border-b xl:border-b-0 xl:border-l border-gray-200 dark:border-slate-800">
+          <div className="w-full xl:w-[28%] order-1 xl:order-2 flex-shrink-0 bg-white p-6 sm:p-8 md:p-10 flex flex-col justify-between xl:h-full xl:overflow-y-auto relative z-20 border-b xl:border-b-0 xl:border-l border-gray-200">
               
               <div>
                 {/* Header: Close Button at Top Right */}
@@ -58,7 +58,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                   {/* Styled Close Button [X] */}
                   <button
                     onClick={onClose}
-                    className="w-10 h-10 rounded-full border border-gray-200 dark:border-slate-700 bg-gray-100/90 dark:bg-slate-800/90 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-sm ml-auto"
+                    className="w-10 h-10 rounded-full border border-gray-200 bg-gray-100/90 flex items-center justify-center text-gray-700 hover:text-black hover:bg-gray-200 transition-all cursor-pointer shadow-sm ml-auto"
                     aria-label="Close fullscreen modal"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -69,26 +69,26 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                 </div>
 
                 {/* Title */}
-                <h2 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold font-primary text-gray-900 dark:text-white tracking-tight uppercase leading-tight mb-4 xl:mb-6">
+                <h2 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold font-primary text-gray-900 tracking-tight uppercase leading-tight mb-4 xl:mb-6">
                   {project.title}
                 </h2>
 
                 {/* Description Paragraph */}
-                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed font-secondary mb-6 xl:mb-8">
+                <p className="text-gray-600 text-sm sm:text-base leading-relaxed font-secondary mb-6 xl:mb-8">
                   {project.longDescription || project.description}
                 </p>
 
                 {/* Tech Stack List */}
                 {project.techStack && (
                   <div className="mb-6 xl:mb-8">
-                    <h4 className="text-xs font-primary uppercase font-bold tracking-wider text-gray-400 dark:text-gray-400 mb-3">
+                    <h4 className="text-xs font-primary uppercase font-bold tracking-wider text-gray-400 mb-3">
                       TECH STACK & ARCHITECTURE
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.map((tech, idx) => (
                         <span
                           key={idx}
-                          className="bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 text-xs font-primary font-bold px-3 py-1 rounded-lg border border-gray-200 dark:border-slate-700 uppercase"
+                          className="bg-gray-100 text-gray-800 text-xs font-primary font-bold px-3 py-1 rounded-lg border border-gray-200 uppercase"
                         >
                           {tech}
                         </span>
@@ -99,13 +99,13 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
               </div>
 
               {/* Action Button ("VISIT LIVE SITE") */}
-              <div className="pt-4 xl:pt-6 border-t border-gray-100 dark:border-slate-800 mt-4 xl:mt-6 pb-2 xl:pb-0">
+              <div className="pt-4 xl:pt-6 border-t border-gray-100 mt-4 xl:mt-6 pb-2 xl:pb-0">
                 {project.isUnderNDA ? (
-                  <div className="w-full bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 py-3.5 px-6 rounded-lg flex items-center justify-center font-primary font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 dark:border-slate-700 select-none">
+                  <div className="w-full bg-gray-100 text-gray-500 py-3.5 px-6 rounded-lg flex items-center justify-center font-primary font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 select-none">
                     <span>UNDER NDA</span>
                   </div>
                 ) : project.isCurrentlyViewing ? (
-                  <div className="w-full bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 py-3.5 px-6 rounded-lg flex items-center justify-center font-primary font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 dark:border-slate-700 select-none">
+                  <div className="w-full bg-gray-100 text-gray-500 py-3.5 px-6 rounded-lg flex items-center justify-center font-primary font-bold text-xs sm:text-sm tracking-wider uppercase text-center italic border border-gray-200 select-none">
                     <span>CURRENTLY VIEWING</span>
                   </div>
                 ) : (
@@ -113,7 +113,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                     href={project.projectUrl || "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-black dark:bg-primary text-white py-3.5 sm:py-4 px-6 rounded-full flex items-center justify-center space-x-2.5 hover:bg-neutral-800 dark:hover:bg-primary-dark transition-all shadow-md cursor-pointer font-primary font-bold text-sm tracking-wider uppercase text-center"
+                    className="w-full bg-black text-white py-3.5 sm:py-4 px-6 rounded-full flex items-center justify-center space-x-2.5 hover:bg-neutral-800 transition-all shadow-md cursor-pointer font-primary font-bold text-sm tracking-wider uppercase text-center"
                   >
                     <span>VISIT LIVE SITE</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -127,7 +127,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
             </div>
 
             {/* Left Area: Clean Image Showcase Panel - ORDER 2 on mobile/tablet (comes after details), ORDER 1 on desktop (left panel) */}
-            <div className="w-full xl:w-[72%] order-2 xl:order-1 flex-1 min-h-[360px] sm:min-h-[440px] md:min-h-[480px] xl:min-h-full xl:h-full bg-[#f8fafc] dark:bg-slate-950 relative flex flex-col items-center justify-between p-4 sm:p-8 select-none">
+            <div className="w-full xl:w-[72%] order-2 xl:order-1 flex-1 min-h-[360px] sm:min-h-[440px] md:min-h-[480px] xl:min-h-full xl:h-full bg-[#f8fafc] relative flex flex-col items-center justify-between p-4 sm:p-8 select-none">
               
               {/* Central Display Area with Hover Navigation Arrows */}
               <div className="w-full flex-1 flex items-center justify-center relative my-2 px-2 sm:px-4 group min-h-[280px] sm:min-h-[340px]">
@@ -136,7 +136,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setActiveSlide((prev) => (prev > 0 ? prev - 1 : slides.length - 1))}
-                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-white hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-md border border-gray-200 dark:border-slate-700 outline-none"
+                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white text-gray-900 hover:bg-primary hover:text-white transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-md border border-gray-200 outline-none"
                   aria-label="Previous slide"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -148,7 +148,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setActiveSlide((prev) => (prev < slides.length - 1 ? prev + 1 : 0))}
-                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-white hover:bg-primary hover:text-white dark:hover:bg-primary transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-md border border-gray-200 dark:border-slate-700 outline-none"
+                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white text-gray-900 hover:bg-primary hover:text-white transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-md border border-gray-200 outline-none"
                   aria-label="Next slide"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -185,8 +185,8 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                       }
 
                       return (
-                        <div className="w-full h-full min-h-[200px] flex flex-col items-center justify-center p-8 text-center bg-gray-100 dark:bg-slate-900 rounded-xl">
-                          <p className="font-primary text-gray-500 dark:text-gray-400 font-bold">{currentSlide?.title || "Slide"}</p>
+                        <div className="w-full h-full min-h-[200px] flex flex-col items-center justify-center p-8 text-center bg-gray-100 rounded-xl">
+                          <p className="font-primary text-gray-500 font-bold">{currentSlide?.title || "Slide"}</p>
                         </div>
                       );
                     })()}
@@ -201,7 +201,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
                     key={idx}
                     onClick={() => setActiveSlide(idx)}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
-                      activeSlide === idx ? "w-6 bg-primary" : "w-2 bg-gray-300 dark:bg-slate-700 hover:bg-gray-400"
+                      activeSlide === idx ? "w-6 bg-primary" : "w-2 bg-gray-300 hover:bg-gray-400"
                     }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />

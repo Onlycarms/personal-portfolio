@@ -10,13 +10,13 @@ export default function TechStack() {
         
         {/* Header: STACK left | VIEW ALL right (no top border) */}
         <div className="flex items-center justify-between mb-6 sm:mb-8">
-          <span className="font-primary text-xs sm:text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">
+          <span className="font-primary text-xs sm:text-sm font-bold tracking-widest text-gray-500 uppercase">
             STACK
           </span>
 
           <Link
             href="/tech-stack"
-            className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-wider text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase group"
+            className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-wider text-gray-600 hover:text-blue-600 transition-colors uppercase group"
           >
             <span>VIEW ALL</span>
             <svg 
@@ -41,7 +41,7 @@ export default function TechStack() {
           {featuredTechStack.map((tech) => (
             <div
               key={tech}
-              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 font-secondary text-sm font-medium text-gray-800 dark:text-gray-200 shadow-xs hover:border-blue-500 dark:hover:border-blue-400 transition-all cursor-default"
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg border border-gray-200 bg-white font-secondary text-sm font-medium text-gray-800 shadow-xs hover:border-blue-500 transition-all cursor-default"
             >
               {tech}
             </div>
@@ -50,7 +50,7 @@ export default function TechStack() {
           {/* "+ more" dashed pill linking to full tech stack */}
           <Link
             href="/tech-stack"
-            className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg border border-dashed border-gray-300 dark:border-slate-700 bg-transparent font-secondary text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500 dark:hover:border-blue-400 transition-all cursor-pointer inline-flex items-center"
+            className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg border border-dashed border-gray-300 bg-transparent font-secondary text-sm font-medium text-gray-500 hover:text-blue-600 hover:border-blue-500 transition-all cursor-pointer inline-flex items-center"
           >
             + more
           </Link>

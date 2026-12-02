@@ -1,5 +1,4 @@
 import '@/styles/globals.css';
-import { SoundEngine } from '@/components/ui/SoundEngine';
 
 export const metadata = {
   title: 'Marc Carmona | Web Developer, Mobile Developer & UI/UX Designer',
@@ -20,9 +19,6 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body suppressHydrationWarning className="relative min-h-screen">
-        {/* Global Web Audio Engine for Hover and Click sounds */}
-        <SoundEngine />
-
         {/* Fixed Bryl Lim style top-right corner dot grid pattern */}
         <div 
           className="fixed top-0 right-0 w-[700px] h-[700px] pointer-events-none z-0 opacity-80"

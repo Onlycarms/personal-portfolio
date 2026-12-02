@@ -10,13 +10,13 @@ export default function Experience() {
         
         {/* Header: 03 — EXPERIENCE left | FULL HISTORY right */}
         <div className="flex items-center justify-between mb-6 sm:mb-8">
-          <span className="font-primary text-xs sm:text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">
+          <span className="font-primary text-xs sm:text-sm font-bold tracking-widest text-gray-500 uppercase">
             03 &mdash; EXPERIENCE
           </span>
 
           <Link
             href="/experience"
-            className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-wider text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors uppercase group"
+            className="inline-flex items-center gap-1.5 font-primary text-xs sm:text-sm font-bold tracking-wider text-gray-600 hover:text-blue-600 transition-colors uppercase group"
           >
             <span>FULL HISTORY</span>
             <svg 
@@ -37,25 +37,25 @@ export default function Experience() {
         </div>
 
         {/* Experience Rows List (matching reference image) */}
-        <div className="border-t border-gray-200 dark:border-slate-800">
+        <div className="border-t border-gray-200">
           {homeExperiences.map((item) => (
             <Link
               key={item.id}
               href="/experience"
-              className="border-b border-gray-200 dark:border-slate-800 py-4 sm:py-5 flex items-center justify-between gap-4 group cursor-pointer transition-colors block"
+              className="border-b border-gray-200 py-4 sm:py-5 flex items-center justify-between gap-4 group cursor-pointer transition-colors block"
             >
               {/* Year */}
-              <span className="font-secondary text-xs sm:text-sm text-gray-400 dark:text-gray-500 font-medium w-14 sm:w-20 shrink-0">
+              <span className="font-secondary text-xs sm:text-sm text-gray-400 font-medium w-14 sm:w-20 shrink-0">
                 {item.year}
               </span>
 
               {/* Role Title */}
-              <h3 className="font-primary font-bold text-sm sm:text-base md:text-lg text-dark dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex-1">
+              <h3 className="font-primary font-bold text-sm sm:text-base md:text-lg text-dark group-hover:text-blue-600 transition-colors flex-1">
                 {item.role}
               </h3>
 
               {/* Company / Organization */}
-              <span className="font-secondary text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-right shrink-0">
+              <span className="font-secondary text-xs sm:text-sm text-gray-500 text-right shrink-0">
                 {item.company}
               </span>
             </Link>

@@ -40,13 +40,13 @@ export default function About() {
         <div className="container-custom">
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-10 xl:gap-16 items-start">
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-black dark:text-white font-primary uppercase leading-[0.95]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-black font-primary uppercase leading-[0.95]">
                 THE<br />WORKFLOW
               </h2>
             </div>
 
             <div>
-              <p className="text-gray-800 dark:text-gray-300 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
+              <p className="text-gray-800 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
                 Development is no longer just written; it is composed. As a{" "}
                 <span className="text-primary font-bold">
                   Front-End Developer and UI/UX Designer
