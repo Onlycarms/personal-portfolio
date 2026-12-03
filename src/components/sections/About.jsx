@@ -62,7 +62,7 @@ export default function About() {
       </div>
 
       {/* Row 2: Dark Core Principles Section (Full-Width Header + 4-Card Bento Grid) */}
-      <div className="w-full bg-black text-white py-14 sm:py-16 md:py-20 xl:py-24 relative overflow-hidden">
+      <div data-theme="dark" className="w-full bg-black text-white py-14 sm:py-16 md:py-20 xl:py-24 relative overflow-hidden">
         {/* Minimalist background dotted matrix overlay with slanting bottom-left fade */}
         <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_100%_at_0%_100%,#000_25%,transparent_85%)]" />
 
@@ -84,13 +84,10 @@ export default function About() {
                 {/* Subtle ambient glow on hover */}
                 <div className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                {/* Card Top Bar: Number Pill & Accent Asterisk */}
-                <div className="relative z-10 flex items-center justify-between mb-6 sm:mb-8">
+                {/* Card Top Bar: Number Pill */}
+                <div className="relative z-10 flex items-center mb-6 sm:mb-8">
                   <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs sm:text-sm tracking-widest">
                     {item.number}
-                  </span>
-                  <span className="text-primary font-bold text-xl leading-none opacity-60 group-hover:opacity-100 transition-opacity select-none">
-                    *
                   </span>
                 </div>
 

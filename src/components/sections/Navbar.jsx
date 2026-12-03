@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,6 +14,8 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const logoRef = useRef(null);
+  const [isOverDark, setIsOverDark] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
@@ -21,6 +23,46 @@ export default function Navbar() {
   useEffect(() => {
     document.documentElement.classList.remove("dark");
   }, []);
+
+  // Switch brand text to white whenever it overlaps a dark section
+  useEffect(() => {
+    let rafId = null;
+
+    const checkDarkOverlap = () => {
+      if (!logoRef.current) return;
+      const logoRect = logoRef.current.getBoundingClientRect();
+      const logoCenterY = logoRect.top + logoRect.height / 2;
+      const darkSections = document.querySelectorAll('[data-theme="dark"]');
+
+      let overDark = false;
+      for (const section of darkSections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= logoCenterY && rect.bottom >= logoCenterY) {
+          overDark = true;
+          break;
+        }
+      }
+      setIsOverDark(overDark);
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        checkDarkOverlap();
+        rafId = null;
+      });
+    };
+
+    checkDarkOverlap();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [pathname]);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -60,15 +102,28 @@ export default function Navbar() {
         <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 h-20 md:h-24 lg:h-28 flex items-center justify-between">
           {/* Left: Brand Name */}
           <Link
+            ref={logoRef}
             href="/"
             onClick={handleLogoClick}
             className="pointer-events-auto group inline-flex items-center cursor-pointer select-none px-4 py-2.5 md:px-5 md:py-3"
           >
             <div className="text-lg md:text-xl lg:text-[1.35rem] font-primary font-extrabold tracking-wider flex items-center gap-1.5">
-              <span className="text-dark group-hover:text-gray-600 transition-colors duration-200">
+              <span
+                className={`transition-colors duration-300 ${
+                  isOverDark
+                    ? "text-white group-hover:text-neutral-300"
+                    : "text-dark group-hover:text-gray-600"
+                }`}
+              >
                 MARC
               </span>
-              <span className="text-primary group-hover:text-primary-dark transition-colors duration-200">
+              <span
+                className={`transition-colors duration-300 ${
+                  isOverDark
+                    ? "text-primary-light group-hover:text-white"
+                    : "text-primary group-hover:text-primary-dark"
+                }`}
+              >
                 CARMONA
               </span>
             </div>

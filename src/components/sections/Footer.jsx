@@ -10,7 +10,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer id="contact" className={styles.footer}>
+      <footer id="contact" data-theme="dark" className={styles.footer}>
         <div className={`${styles.footerBackground} hidden 2xl:block`}>
           {/* Gradient orbs */}
           <div className={styles.gradientOrb1}></div>
