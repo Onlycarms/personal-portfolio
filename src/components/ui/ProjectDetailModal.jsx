@@ -4,8 +4,32 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function ProjectDetailModal({ project, isOpen, onClose }) {
-  const [activeSlide, setActiveSlide] = useState(0);
+export function ProjectDetailModal({ project, isOpen, onClose, initialSlide = 0 }) {
+  const slideCount =
+    Array.isArray(project?.images) && project.images.length > 0
+      ? project.images.length
+      : 3;
+  const safeInitialSlide =
+    typeof initialSlide === "number" && initialSlide >= 0 && initialSlide < slideCount
+      ? initialSlide
+      : 0;
+  const modalKey = `${project?.id ?? "none"}:${safeInitialSlide}:${isOpen}`;
+
+  const [slideState, setSlideState] = useState({
+    key: modalKey,
+    index: safeInitialSlide,
+  });
+
+  const activeSlide =
+    slideState.key === modalKey ? slideState.index : safeInitialSlide;
+
+  const setActiveSlide = (updater) => {
+    setSlideState((prev) => {
+      const current = prev.key === modalKey ? prev.index : safeInitialSlide;
+      const next = typeof updater === "function" ? updater(current) : updater;
+      return { key: modalKey, index: next };
+    });
+  };
 
   // Close on Escape key press
   useEffect(() => {
@@ -21,13 +45,6 @@ export function ProjectDetailModal({ project, isOpen, onClose }) {
       document.body.style.overflow = "unset";
     };
   }, [isOpen, onClose]);
-
-  // Reset slide index when opening a new project
-  useEffect(() => {
-    if (project) {
-      setActiveSlide(0);
-    }
-  }, [project]);
 
   if (!isOpen || !project) return null;
 
