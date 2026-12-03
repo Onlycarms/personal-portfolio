@@ -195,6 +195,3 @@ export const allProjects = [
 
 // The 3 AFC projects for the Home page showcase
 export const afcProjects = allProjects.slice(0, 3);
-
-// The remaining projects for the separate All Projects page
-export const remainingProjects = allProjects.slice(3);

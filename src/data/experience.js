@@ -79,6 +79,3 @@ export const experiences = [
     ],
   },
 ];
-
-// Experiences displayed on the default/homepage section (excluding graduation milestone)
-export const homeExperiences = experiences.filter((exp) => exp.id !== "grad-nu");
