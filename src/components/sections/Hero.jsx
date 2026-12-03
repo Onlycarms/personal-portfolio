@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { featuredTechStack } from "@/data/techStack";
 
 export default function Hero() {
-  const router = useRouter();
   const [isTechHovered, setIsTechHovered] = useState(false);
 
   return (
@@ -86,12 +84,12 @@ export default function Hero() {
             </p>
           </Link>
 
-          {/* Stat 3: 15+ Tools & Technologies (Routes to /tech-stack) */}
+          {/* Stat 3: 15+ Tools & Technologies (Hover Popover) */}
           <div
-            onClick={() => router.push("/tech-stack")}
+            onClick={() => setIsTechHovered((prev) => !prev)}
             onMouseEnter={() => setIsTechHovered(true)}
             onMouseLeave={() => setIsTechHovered(false)}
-            className="text-left group cursor-pointer select-none relative block"
+            className="text-left group cursor-default select-none relative block"
           >
             {isTechHovered && (
               <div
@@ -100,18 +98,11 @@ export default function Hero() {
                 {/* Decorative pointer arrow */}
                 <div className="absolute -bottom-2 right-6 sm:left-1/2 md:left-11 sm:-translate-x-1/2 w-4 h-4 bg-white border-r border-b border-gray-200 rotate-45"></div>
 
-                <div className="text-[10px] font-primary font-bold uppercase tracking-widest text-gray-500 mb-2.5 px-0.5 flex items-center justify-between border-b border-gray-100 pb-1.5 whitespace-nowrap">
+                <div className="text-[10px] font-primary font-bold uppercase tracking-widest text-gray-500 mb-2.5 px-0.5 flex items-center border-b border-gray-100 pb-1.5 whitespace-nowrap">
                   <span>TECH STACK</span>
-                  <Link
-                    href="/tech-stack"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-primary font-bold ml-4 hover:underline"
-                  >
-                    VIEW ALL ↗
-                  </Link>
                 </div>
 
-                {/* Text Badges / Pills list like in Tech Stack section */}
+                {/* Text Badges / Pills list */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-[280px] sm:max-w-[320px] py-1">
                   {featuredTechStack.map((tech) => (
                     <span
@@ -121,13 +112,9 @@ export default function Hero() {
                       {tech}
                     </span>
                   ))}
-                  <Link
-                    href="/tech-stack"
-                    onClick={(e) => e.stopPropagation()}
-                    className="px-2.5 py-1 rounded-md border border-dashed border-gray-300 bg-transparent font-secondary text-xs font-medium text-gray-400 hover:text-primary hover:border-primary transition-colors"
-                  >
+                  <span className="px-2.5 py-1 rounded-md border border-dashed border-gray-300 bg-transparent font-secondary text-xs font-medium text-gray-400">
                     + more
-                  </Link>
+                  </span>
                 </div>
               </div>
             )}
