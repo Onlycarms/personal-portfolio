@@ -16,9 +16,9 @@ export default function Hero() {
         
         {/* Full-Width Main Header (1 Column) */}
         <div className="w-full text-left mb-3 sm:mb-4 md:mb-6 xl:mb-10">
-          <h1 className="text-3xl sm:text-4xl md:text-[2.6rem] lg:text-[3.85rem] xl:text-[5rem] 2xl:text-[6.25rem] leading-[1.06] font-extrabold tracking-tight">
-            <span className="text-dark block">Crafting clean designs</span>
-            <span className="text-primary block">Building seamless apps</span>
+          <h1 className="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[3.5rem] xl:text-[4.5rem] 2xl:text-[4.85rem] leading-[1.06] font-extrabold tracking-tight">
+            <span className="text-dark block">Designing in code</span>
+            <span className="text-primary block">Engineering seamless products</span>
           </h1>
         </div>
 
@@ -26,7 +26,7 @@ export default function Hero() {
         <div className="flex flex-col items-start text-left w-full my-0 xl:my-auto pb-2 xl:pb-6">
           
           <p className="text-gray-600 text-sm sm:text-base md:text-lg max-w-2xl mb-5 sm:mb-6 md:mb-8 leading-relaxed font-secondary">
-            Hi, I&apos;m Marc Carmona, a freelance front end developer and ui/ux designer with a passion for creating beautiful, functional, and user-centered digital experiences.
+            Hi, I&apos;m Marc Carmona, a UX &amp; Product Engineer specializing in code-first UI/UX. As an Interaction Architect and Rapid Prototyper, I turn user journeys directly into fast, production-ready digital products.
           </p>
           
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -86,7 +86,7 @@ export default function Hero() {
             </p>
           </Link>
 
-          {/* Stat 3: 15+ Tech Stacks (Routes to /tech-stack) */}
+          {/* Stat 3: 15+ Tools & Technologies (Routes to /tech-stack) */}
           <div
             onClick={() => router.push("/tech-stack")}
             onMouseEnter={() => setIsTechHovered(true)}
@@ -136,7 +136,7 @@ export default function Hero() {
               15+
             </h3>
             <p className="text-gray-500 group-hover:text-gray-900 text-[11px] sm:text-xs md:text-sm font-medium transition-colors flex items-center justify-start gap-1 font-secondary leading-tight">
-              <span>Tech Stacks</span>
+              <span>Tools &amp; Technologies</span>
             </p>
           </div>
 

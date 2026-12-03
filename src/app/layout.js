@@ -1,8 +1,8 @@
 import '@/styles/globals.css';
 
 export const metadata = {
-  title: 'Marc Carmona | Web Developer, Mobile Developer & UI/UX Designer',
-  description: 'Marc Joseph Carmona - Front End Developer and UI/UX Designer Portfolio',
+  title: 'Marc Carmona | UX & Product Engineer',
+  description: 'Marc Joseph Carmona — UX & Product Engineer, Interaction Architect & Rapid Prototyper specializing in code-first UI/UX with React, Next.js, Tailwind & AI-assisted workflows.',
   icons: {
     icon: '/MC-logo.webp',
     apple: '/MC-logo.webp',

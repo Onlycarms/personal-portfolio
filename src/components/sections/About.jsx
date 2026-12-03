@@ -5,23 +5,23 @@ import { useState } from "react";
 const principles = [
   {
     number: "01",
-    title: "USER-CENTRIC FOCUS",
-    description: "Prioritize the end-user's experience by focusing energy on creating intuitive, accessible, and visually engaging front-end designs before adding complex background logic."
+    title: "CODE-FIRST UX",
+    description: "Architect intuitive, accessible, and responsive user journeys directly in code—aligning visual craft, micro-interactions, and front-end state from day one."
   },
   {
     number: "02",
     title: "ACCOUNTABLE INNOVATION",
-    description: "Leverage modern tools as a catalyst to accelerate delivery and boost productivity, while always maintaining total ownership and a deep understanding of the foundational code."
+    description: "Leverage AI-assisted workflows as a catalyst to accelerate rapid prototyping and delivery, while always maintaining full ownership of the underlying architecture and application logic."
   },
   {
     number: "03",
-    title: "PRACTICAL IMPACT",
-    description: "Direct technical skills toward solving real-world problems, measuring a project's true value by its direct, positive impact on the people and businesses who use it daily."
+    title: "RAPID PROTOTYPING",
+    description: "Engineer functional prototypes and production-ready products that solve real-world bottlenecks, measuring every build's true value by its everyday impact on users and businesses."
   },
   {
     number: "04",
     title: "COLLABORATIVE GROWTH",
-    description: "Build strong professional networks and actively support the success of peers, recognizing that sharing opportunities and maintaining good communication creates a better environment for everyone to grow."
+    description: "Bridge design and engineering while actively supporting the success of peers, recognizing that shared knowledge and clear communication create a stronger environment for teams and products to grow."
   }
 ];
 
@@ -47,23 +47,15 @@ export default function About() {
 
             <div>
               <p className="text-gray-800 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
-                Development is no longer just written; it is composed. As a{" "}
+                Great products aren&apos;t just handed off; they are engineered from the first interaction. As a{" "}
                 <span className="text-primary font-bold">
-                  Front-End Developer and UI/UX Designer
+                  UX &amp; Product Engineer
                 </span>
-                , my absolute priority is the end-user experience. I 
-                bridge the gap between intuitive design and technical 
-                architecture. My process isn't about manual coding—it is 
-                about high-level orchestration. By using AI tools as a catalyst 
-                to accelerate delivery, I shift my focus away from routine 
-                tasks and dedicate my energy to what truly matters: 
-                crafting clear, accessible, and engaging interfaces. 
-                This approach allows me to seamlessly transform 
-                complex requirements into fast web pages with{" "}
+                , my priority is the end-user experience—bridging intuitive interaction design with solid front-end architecture. Through code-first UI/UX and AI-assisted workflows, I accelerate rapid prototyping while keeping full ownership of system logic and user flows. This approach lets me turn complex requirements into production-ready web applications with{" "}
                 <span className="text-primary font-bold">
-                  Next.js, React.js and Tailwind CSS
+                  React, Next.js, and Tailwind CSS
                 </span>
-                , and smooth mobile applications with{" "}
+                , and smooth mobile apps with{" "}
                 <span className="text-primary font-bold">
                   Flutter
                 </span>
