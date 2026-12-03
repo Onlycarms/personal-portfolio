@@ -10,6 +10,7 @@ export const allProjects = [
     techStack: ["NEXT.JS", "TAILWIND"],
     projectUrl: "#",
     image: "/3d-project/partners.webp",
+    previewIndices: [4, 0, 5],
     images: [
       { title: "Landing Hero Page", src: "/3d-project/landing.webp" },
       { title: "About Us", src: "/3d-project/about.webp" },
@@ -34,6 +35,7 @@ export const allProjects = [
     techStack: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     projectUrl: "#",
     image: "/ticketing-project/history.webp",
+    previewIndices: [1, 0, 3],
     images: [
       { title: "Ticketing Dashboard", src: "/ticketing-project/home.webp" },
       { title: "Create Ticket", src: "/ticketing-project/addticket.webp" },
@@ -56,6 +58,7 @@ export const allProjects = [
     techStack: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     projectUrl: "#",
     image: "/kiosk-project/Admin1.webp",
+    previewIndices: [0, 5, 3],
     images: [
       { title: "Customer Kiosk Menu", src: "/kiosk-project/Customer1.webp" },
       { title: "Kiosk Cart & Checkout", src: "/kiosk-project/Customer2.webp" },
@@ -195,3 +198,53 @@ export const allProjects = [
 
 // The 3 AFC projects for the Home page showcase
 export const afcProjects = allProjects.slice(0, 3);
+
+/**
+ * Returns 3 curated preview sheets [left, centerHero, right] for a project folder,
+ * preserving each sheet's original slideIndex for deep-linking into ProjectDetailModal.
+ */
+export function getProjectPreviewSheets(project) {
+  const images = Array.isArray(project?.images) ? project.images : [];
+
+  if (images.length === 0) {
+    const fallbackSrc = project?.image || null;
+    return [0, 1, 2].map((slot) => ({
+      slot,
+      slideIndex: 0,
+      title: project?.title || "Preview",
+      src: fallbackSrc,
+    }));
+  }
+
+  const defaultOrder =
+    images.length >= 3
+      ? [1, 0, 2]
+      : images.length === 2
+        ? [1, 0, 1]
+        : [0, 0, 0];
+
+  const indices =
+    Array.isArray(project.previewIndices) && project.previewIndices.length === 3
+      ? project.previewIndices
+      : defaultOrder;
+
+  return indices.map((rawIdx, slot) => {
+    const safeIdx = rawIdx >= 0 && rawIdx < images.length ? rawIdx : 0;
+    const item = images[safeIdx];
+    const src =
+      typeof item === "string"
+        ? item
+        : item?.src || item?.url || item?.image || project?.image || null;
+    const title =
+      typeof item === "object" && item?.title
+        ? item.title
+        : `${project?.title || "Screen"} ${safeIdx + 1}`;
+
+    return {
+      slot,
+      slideIndex: safeIdx,
+      title,
+      src,
+    };
+  });
+}
