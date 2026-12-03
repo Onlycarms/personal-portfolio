@@ -8,7 +8,7 @@ export default function Hero() {
   const [isTechHovered, setIsTechHovered] = useState(false);
 
   return (
-    <section id="home" className="relative min-h-0 xl:min-h-screen pt-24 sm:pt-28 md:pt-28 lg:pt-28 pb-6 md:pb-10 xl:pt-28 xl:pb-16 overflow-hidden flex flex-col xl:justify-between">
+    <section id="home" className="relative min-h-0 xl:min-h-screen pt-28 sm:pt-32 md:pt-32 lg:pt-36 pb-6 md:pb-10 xl:pt-36 xl:pb-16 overflow-hidden flex flex-col xl:justify-between">
       
       <div className="container-custom w-full flex-1 flex flex-col xl:justify-between pt-2 md:pt-4 gap-6 sm:gap-8 xl:gap-0">
         

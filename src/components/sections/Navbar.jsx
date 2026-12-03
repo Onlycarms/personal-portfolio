@@ -14,21 +14,12 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  // Ensure any previously cached dark class on <html> is cleared and track scroll position
+  // Ensure any previously cached dark class on <html> is cleared
   useEffect(() => {
     document.documentElement.classList.remove("dark");
-
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Close mobile menu on route change
@@ -66,18 +57,14 @@ export default function Navbar() {
       {/* Stays fixed while page content and center links scroll underneath         */}
       {/* ========================================================================= */}
       <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
-        <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 h-16 md:h-20 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 h-20 md:h-24 lg:h-28 flex items-center justify-between">
           {/* Left: Brand Name */}
           <Link
             href="/"
             onClick={handleLogoClick}
-            className={`pointer-events-auto group inline-flex items-center cursor-pointer select-none px-4 py-2 rounded-full border transition-all duration-300 ${
-              isScrolled
-                ? "bg-white/90 backdrop-blur-md border-gray-200/80 shadow-sm"
-                : "bg-transparent border-transparent shadow-none"
-            }`}
+            className="pointer-events-auto group inline-flex items-center cursor-pointer select-none px-4 py-2.5 md:px-5 md:py-3"
           >
-            <div className="text-base font-primary font-extrabold tracking-wider flex items-center gap-1.5">
+            <div className="text-lg md:text-xl lg:text-[1.35rem] font-primary font-extrabold tracking-wider flex items-center gap-1.5">
               <span className="text-dark group-hover:text-gray-600 transition-colors duration-200">
                 MARC
               </span>
@@ -88,14 +75,14 @@ export default function Navbar() {
           </Link>
 
           {/* Right: Let's Talk CTA + Mobile Menu Button */}
-          <div className="pointer-events-auto flex items-center gap-2.5">
+          <div className="pointer-events-auto flex items-center gap-3">
             <button
               type="button"
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 setIsContactModalOpen(true);
               }}
-              className="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-dark text-white font-primary font-semibold text-xs sm:text-sm px-4 py-2 md:px-6 md:py-2.5 shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-dark text-white font-primary font-semibold text-sm md:text-base px-5 py-2.5 md:px-7 md:py-3.5 shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
             >
               Let&apos;s Talk
             </button>
@@ -104,7 +91,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="md:hidden w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/80 shadow-xs flex flex-col items-center justify-center gap-1 text-dark transition-all cursor-pointer active:scale-95"
+              className="md:hidden w-10 h-10 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/80 shadow-xs flex flex-col items-center justify-center gap-1 text-dark transition-all cursor-pointer active:scale-95"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
             >
@@ -134,9 +121,9 @@ export default function Navbar() {
       {/* ========================================================================= */}
       <nav
         aria-label="Primary navigation"
-        className="hidden md:flex absolute top-0 inset-x-0 h-20 z-40 items-center justify-center pointer-events-none"
+        className="hidden md:flex absolute top-0 inset-x-0 h-24 lg:h-28 z-40 items-center justify-center pointer-events-none"
       >
-        <ul className="pointer-events-auto flex items-center gap-8 lg:gap-10">
+        <ul className="pointer-events-auto flex items-center gap-9 lg:gap-12">
           {navLinks.map((link) => {
             const isSelected = pathname === link.href;
 
@@ -145,7 +132,7 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative inline-flex items-center font-primary text-sm tracking-wide transition-colors duration-200 select-none py-1 ${
+                  className={`relative inline-flex items-center font-primary text-base lg:text-[1.05rem] tracking-wide transition-colors duration-200 select-none py-1.5 ${
                     isSelected
                       ? "text-primary font-bold"
                       : "text-gray-700 hover:text-primary font-semibold"
@@ -184,7 +171,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="md:hidden fixed top-18 left-5 right-5 z-50 bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-xl rounded-2xl p-3"
+              className="md:hidden fixed top-22 left-5 right-5 z-50 bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-xl rounded-2xl p-3"
             >
               <ul className="flex flex-col space-y-1">
                 {navLinks.map((link) => {
