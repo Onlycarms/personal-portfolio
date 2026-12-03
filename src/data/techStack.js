@@ -1,8 +1,13 @@
 export const featuredTechStack = [
-  "Next.js",
-  "React",
+  
   "Tailwind CSS",
   "JavaScript",
+  "Next.js",
+  "React",
   "TypeScript",
-  "Antigravity",
+  "HTML",
+  "CSS3",
+  "Php",
+  "Java",
+  "C#",
 ];

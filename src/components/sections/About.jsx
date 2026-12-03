@@ -1,3 +1,28 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+const bentoGridVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.5,
+    },
+  },
+};
+
+const bentoCardVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 const principles = [
   {
     number: "01",
@@ -75,11 +100,18 @@ export default function About() {
           </div>
 
           {/* 4-Card Staggered Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6">
+          <motion.div
+            variants={bentoGridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6"
+          >
             {principles.map((item) => (
-              <div
+              <motion.div
                 key={item.number}
-                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-all duration-300 overflow-hidden`}
+                variants={bentoCardVariants}
+                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-colors duration-300 overflow-hidden`}
               >
                 {/* Subtle ambient glow on hover */}
                 <div className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -100,9 +132,9 @@ export default function About() {
                     {item.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

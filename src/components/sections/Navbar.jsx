@@ -19,9 +19,13 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  // Ensure any previously cached dark class on <html> is cleared
+  // Ensure any previously cached dark class on <html> is cleared and always start at top on reload
   useEffect(() => {
     document.documentElement.classList.remove("dark");
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
   // Switch brand text to white whenever it overlaps a dark section
