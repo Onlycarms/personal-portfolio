@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const bentoGridVariants = {
@@ -87,10 +88,11 @@ export default function About() {
   return (
     <section id="about" className="w-full flex flex-col">
       
-      {/* Row 1: Light Workflow Section (Title Left 50% | Description Right 50%) */}
+      {/* Row 1: Light Workflow Section (2x2 Editorial Grid on xl+) */}
       <div className="w-full bg-transparent py-8 sm:py-12 md:py-16 xl:py-24">
         <div className="container-custom">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-10 xl:gap-16 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-y-8 sm:gap-y-10 xl:gap-y-12 gap-x-10 xl:gap-x-16 items-start">
+            {/* Top-Left: Section Title */}
             <motion.div
               initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -102,13 +104,14 @@ export default function About() {
               </h2>
             </motion.div>
 
+            {/* Top-Right: Paragraph 1 (Aligned with Title) */}
             <motion.div
               initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.25 }}
               transition={{
                 duration: 0.75,
-                delay: 0.1,
+                delay: 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -117,14 +120,51 @@ export default function About() {
                 <span className="text-primary font-bold">
                   UX &amp; Product Engineer
                 </span>
-                , my priority is the end-user experience—bridging intuitive interaction design with solid front-end architecture. Through code-first UI/UX and AI-assisted workflows, I accelerate rapid prototyping while keeping full ownership of system logic and user flows. This approach lets me turn complex requirements into {" "}
+                , my priority is the end-user experience—bridging intuitive interaction design with solid front-end architecture.
+              </p>
+            </motion.div>
+
+            {/* Bottom-Left: Realistic Workflow Image */}
+            <motion.div
+              initial={{ opacity: 0, y: 28, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative w-full rounded-sm overflow-hidden border border-slate-300/80 bg-white shadow-xs"
+            >
+              <Image
+                src="/workflow-realistic.webp"
+                alt="Photorealistic workspace showing hand-sketched UX wireframes alongside a split-screen code editor and live production web application"
+                width={1376}
+                height={768}
+                sizes="(max-width: 1279px) 92vw, 560px"
+                className="w-full h-auto object-cover"
+              />
+            </motion.div>
+
+            {/* Bottom-Right: Paragraph 2 (Aligned with Image) */}
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.18,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <p className="text-gray-800 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
+                Through code-first UI/UX and AI-assisted workflows, I accelerate rapid prototyping while keeping full ownership of system logic and user flows. This approach lets me turn complex requirements into{" "}
                 <span className="text-primary font-bold">
                   production-ready web applications
                 </span>
                 .
               </p>
             </motion.div>
-
           </div>
         </div>
       </div>
