@@ -6,19 +6,52 @@ const bentoGridVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.5,
+      staggerChildren: 0.26,
+      delayChildren: 0.08,
     },
   },
 };
 
 const bentoCardVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: {
+    opacity: 0,
+    y: 80,
+    scale: 0.96,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      y: {
+        duration: 0.95,
+        ease: [0.25, 0.9, 0.35, 1],
+      },
+      scale: {
+        duration: 0.95,
+        ease: [0.25, 0.9, 0.35, 1],
+      },
+      opacity: {
+        duration: 0.55,
+        ease: "easeOut",
+      },
+      staggerChildren: 0.12,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const bentoItemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.75,
+      ease: [0.25, 0.9, 0.35, 1],
     },
   },
 };
@@ -104,34 +137,45 @@ export default function About() {
             variants={bentoGridVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.2 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6"
           >
             {principles.map((item) => (
               <motion.div
                 key={item.number}
                 variants={bentoCardVariants}
-                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-colors duration-300 overflow-hidden`}
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.35, ease: "easeOut" },
+                }}
+                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.2)] p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-[border-color,box-shadow] duration-300 overflow-hidden`}
               >
                 {/* Subtle ambient glow on hover */}
                 <div className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/10 via-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Card Top Bar: Number Pill */}
-                <div className="relative z-10 flex items-center mb-6 sm:mb-8">
+                <motion.div
+                  variants={bentoItemVariants}
+                  className="relative z-10 flex items-center mb-6 sm:mb-8"
+                >
                   <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs sm:text-sm tracking-widest">
                     {item.number}
                   </span>
-                </div>
+                </motion.div>
 
                 {/* Card Content: Principle Title & Description */}
-                <div className="relative z-10 mt-auto">
+                <motion.div
+                  variants={bentoItemVariants}
+                  className="relative z-10 mt-auto"
+                >
                   <h4 className="text-white font-bold text-lg sm:text-xl md:text-2xl tracking-wide uppercase font-primary mb-2.5 sm:mb-3 group-hover:text-primary transition-colors">
                     {item.title}
                   </h4>
                   <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-secondary">
                     {item.description}
                   </p>
-                </div>
+                </motion.div>
               </motion.div>
             ))}
           </motion.div>
