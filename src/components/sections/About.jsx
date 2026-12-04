@@ -91,29 +91,39 @@ export default function About() {
       <div className="w-full bg-transparent py-8 sm:py-12 md:py-16 xl:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-10 xl:gap-16 items-start">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            >
               <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-black font-primary uppercase leading-[0.95]">
                 THE<br />WORKFLOW
               </h2>
-            </div>
+            </motion.div>
 
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
               <p className="text-gray-800 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
                 Great products aren&apos;t just handed off; they are engineered from the first interaction. As a{" "}
                 <span className="text-primary font-bold">
                   UX &amp; Product Engineer
                 </span>
-                , my priority is the end-user experience—bridging intuitive interaction design with solid front-end architecture. Through code-first UI/UX and AI-assisted workflows, I accelerate rapid prototyping while keeping full ownership of system logic and user flows. This approach lets me turn complex requirements into production-ready web applications with{" "}
+                , my priority is the end-user experience—bridging intuitive interaction design with solid front-end architecture. Through code-first UI/UX and AI-assisted workflows, I accelerate rapid prototyping while keeping full ownership of system logic and user flows. This approach lets me turn complex requirements into {" "}
                 <span className="text-primary font-bold">
-                  React, Next.js, and Tailwind CSS
-                </span>
-                , and smooth mobile apps with{" "}
-                <span className="text-primary font-bold">
-                  Flutter
+                  production-ready web applications
                 </span>
                 .
               </p>
-            </div>
+            </motion.div>
 
           </div>
         </div>

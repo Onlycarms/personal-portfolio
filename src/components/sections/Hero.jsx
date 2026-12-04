@@ -1,12 +1,102 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { featuredTechStack } from "@/data/techStack";
+
+const subscribeDesktop = (callback) => {
+  const mql = window.matchMedia("(min-width: 1024px)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+};
+const getDesktopSnapshot = () =>
+  window.matchMedia("(min-width: 1024px)").matches;
+const getDesktopServerSnapshot = () => false;
 
 export default function Hero() {
   const [isTechHovered, setIsTechHovered] = useState(false);
+  const heroRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    mass: 0.22,
+  });
+
+  // Dismiss tech stack popover once scroll transition begins
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (latest > 0.04) {
+      setIsTechHovered((prev) => (prev ? false : prev));
+    }
+  });
+
+  // Phase 1 (0 -> ~0.34): Left, Right, and Giant Title scroll up & fade out first
+  const leftY = useTransform(smoothProgress, [0, 0.34], [0, -260]);
+  const leftOpacity = useTransform(
+    smoothProgress,
+    [0, 0.18, 0.34],
+    [1, 0.85, 0]
+  );
+
+  const rightY = useTransform(smoothProgress, [0, 0.36], [0, -290]);
+  const rightOpacity = useTransform(
+    smoothProgress,
+    [0, 0.2, 0.36],
+    [1, 0.85, 0]
+  );
+
+  const titleY = useTransform(smoothProgress, [0, 0.32], [0, -220]);
+  const titleOpacity = useTransform(
+    smoothProgress,
+    [0, 0.16, 0.32],
+    [1, 0.82, 0]
+  );
+
+  const sidePointerEvents = useTransform(smoothProgress, (v) =>
+    v > 0.28 ? "none" : "auto"
+  );
+
+  // Phase 2 (0.28 -> 0.95): Portrait stays delayed first, then lags & dissolves smoothly into About
+  const portraitDesktopY = useTransform(
+    smoothProgress,
+    [0, 0.28, 0.95],
+    [0, -18, 135]
+  );
+  const portraitDesktopScale = useTransform(
+    smoothProgress,
+    [0, 0.28, 0.95],
+    [1, 1.025, 0.97]
+  );
+  const portraitDesktopOpacity = useTransform(
+    smoothProgress,
+    [0, 0.32, 0.62, 0.92],
+    [1, 1, 0.82, 0]
+  );
+
+  // Subtle delayed portrait lag on mobile/tablet without trapping vertical stack
+  const portraitMobileY = useTransform(smoothProgress, [0, 0.6], [0, 55]);
+
+  const animateDesktop = isDesktop && !prefersReducedMotion;
 
   const handleSeeProjectsClick = (e) => {
     e.preventDefault();
@@ -17,68 +107,113 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative w-full flex flex-col">
-        {/* =================================================================== */}
-        {/* Visual Hero Stage (Portrait + Side Columns + Giant Front Title)     */}
-        {/* =================================================================== */}
-        <div className="relative w-full flex flex-col pt-20 sm:pt-24 lg:pt-0 lg:min-h-[680px] lg:h-[100svh] lg:max-h-[1280px] lg:overflow-hidden lg:justify-between">
-          {/* Portrait + Fade Veil + Single H1 (grouped below lg, unboxed via lg:contents on lg+) */}
-          <div className="relative w-full overflow-hidden pt-2 lg:contents">
-            {/* Centered Portrait Layer (z-10) */}
-            <div className="relative flex justify-center pointer-events-none select-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10">
-              <div
-                className="relative aspect-square w-[min(104vw,480px)] sm:w-[min(92vw,560px)] md:w-[min(84vw,640px)] -mt-10 sm:-mt-12 lg:mt-0 lg:w-[min(82vw,110svh)] xl:w-[min(78vw,111svh)] 2xl:w-[min(76vw,111svh)] lg:max-w-[1320px]"
-                style={{
-                  maskImage:
-                    "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
-                }}
-              >
-                <Image
-                  src="/marc-carmona-full.webp"
-                  alt="Marc Carmona"
-                  fill
-                  priority
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 86vw, (max-width: 1536px) 80vw, 1200px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-            </div>
-
-            {/* Soft bottom fade veil to keep dark/blue title crisp over dark suit */}
+    <section
+      id="home"
+      ref={heroRef}
+      className="relative w-full flex flex-col lg:h-[138svh]"
+    >
+      {/* =================================================================== */}
+      {/* Visual Hero Stage (Pinned on lg+ for smooth two-phase handoff)      */}
+      {/* =================================================================== */}
+      <div className="relative w-full flex flex-col pt-20 sm:pt-24 lg:pt-0 lg:sticky lg:top-0 lg:min-h-[680px] lg:h-[100svh] lg:max-h-[1280px] lg:overflow-hidden lg:justify-between">
+        {/* Portrait + Fade Veil + Single H1 (grouped below lg, unboxed via lg:contents on lg+) */}
+        <div className="relative w-full overflow-hidden pt-2 lg:contents">
+          {/* Centered Delayed Portrait Layer (z-10) */}
+          <motion.div
+            style={
+              animateDesktop
+                ? {
+                    y: portraitDesktopY,
+                    scale: portraitDesktopScale,
+                    opacity: portraitDesktopOpacity,
+                  }
+                : !prefersReducedMotion
+                  ? { y: portraitMobileY }
+                  : undefined
+            }
+            className="relative flex justify-center pointer-events-none select-none will-change-transform lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10"
+          >
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-48 xl:h-56 z-20 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/80 to-transparent"
-            />
-
-            {/* Giant Hero Title Layered In Front of Portrait (z-30) */}
-            <div className="absolute inset-x-0 bottom-1 z-30 px-5 sm:px-8 lg:relative lg:inset-auto lg:order-2 lg:w-full lg:px-12 xl:px-16 lg:pb-6 xl:pb-8 pointer-events-none select-none">
-              <h1 className="font-primary font-extrabold tracking-tight leading-[0.95] lg:leading-[0.94] text-[2.05rem] sm:text-[2.75rem] md:text-[3.35rem] lg:text-[clamp(3.25rem,5.5vw,6.5rem)]">
-                <span className="text-dark block">DESIGNING IN CODE</span>
-                <span className="text-primary block">
-                  ENGINEERING SEAMLESS PRODUCT
-                </span>
-              </h1>
+              className="relative aspect-square w-[min(104vw,480px)] sm:w-[min(92vw,560px)] md:w-[min(84vw,640px)] -mt-10 sm:-mt-12 lg:mt-0 lg:w-[min(82vw,110svh)] xl:w-[min(78vw,111svh)] 2xl:w-[min(76vw,111svh)] lg:max-w-[1320px]"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
+              }}
+            >
+              <Image
+                src="/marc-carmona-full.webp"
+                alt="Marc Carmona"
+                fill
+                priority
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 86vw, (max-width: 1536px) 80vw, 1200px"
+                className="object-contain object-bottom"
+              />
             </div>
-          </div>
+          </motion.div>
 
-          {/* Left Role Column & Right Intro/CTA/Stats Column (stacked below on <lg, middle band on lg+) */}
-          <div className="relative z-40 lg:order-1 lg:flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-8 w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-5 pb-8 lg:pt-20 lg:pb-8 xl:pb-12 lg:pointer-events-none">
-            {/* Left Column: Availability Badge + Role Headline */}
-            <div className="pointer-events-auto lg:max-w-[250px] xl:max-w-[310px] 2xl:max-w-[360px] text-left">
+          {/* Soft bottom fade veil to keep dark/blue title crisp over dark suit */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-48 xl:h-56 z-20 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/80 to-transparent"
+          />
 
-              <p className="font-primary font-bold text-dark text-lg sm:text-xl md:text-2xl lg:text-[1.85rem] xl:text-[2.3rem] 2xl:text-[2.5rem] leading-snug lg:leading-[1.12] tracking-tight">
-                Code-First{" "}
-                <br className="hidden lg:inline" />
-                UI/UX based{" "}
-                <br className="hidden lg:inline" />
-                in Bulacan, PH
-              </p>
-            </div>
+          {/* Giant Hero Title Layered In Front of Portrait (z-30) — Scrolls Up First */}
+          <motion.div
+            style={
+              animateDesktop
+                ? { y: titleY, opacity: titleOpacity }
+                : undefined
+            }
+            className="absolute inset-x-0 bottom-1 z-30 px-5 sm:px-8 will-change-transform lg:relative lg:inset-auto lg:order-2 lg:w-full lg:px-12 xl:px-16 lg:pb-6 xl:pb-8 pointer-events-none select-none"
+          >
+            <h1 className="font-primary font-extrabold tracking-tight leading-[0.95] lg:leading-[0.94] text-[2.05rem] sm:text-[2.75rem] md:text-[3.35rem] lg:text-[clamp(3.25rem,5.5vw,6.5rem)]">
+              <span className="text-dark block">DESIGNING IN CODE</span>
+              <span className="text-primary block">
+                ENGINEERING SEAMLESS PRODUCT
+              </span>
+            </h1>
+          </motion.div>
+        </div>
 
-            {/* Right Column: Intro Bio + Arrow-in-Circle CTA + Socials */}
-            <div className="pointer-events-auto max-w-xl lg:max-w-[270px] xl:max-w-[340px] 2xl:max-w-[380px] text-left lg:ml-auto">
+        {/* Left Role Column & Right Intro/CTA/Stats Column — Scroll Up First */}
+        <div className="relative z-40 lg:order-1 lg:flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-8 w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-5 pb-8 lg:pt-20 lg:pb-8 xl:pb-12 lg:pointer-events-none">
+          {/* Left Column: Role Headline */}
+          <motion.div
+            style={
+              animateDesktop
+                ? {
+                    y: leftY,
+                    opacity: leftOpacity,
+                    pointerEvents: sidePointerEvents,
+                  }
+                : undefined
+            }
+            className="pointer-events-auto will-change-transform lg:max-w-[250px] xl:max-w-[310px] 2xl:max-w-[360px] text-left"
+          >
+            <p className="font-primary font-bold text-dark text-lg sm:text-xl md:text-2xl lg:text-[1.85rem] xl:text-[2.3rem] 2xl:text-[2.5rem] leading-snug lg:leading-[1.12] tracking-tight">
+              Code-First{" "}
+              <br className="hidden lg:inline" />
+              UI/UX based{" "}
+              <br className="hidden lg:inline" />
+              in Bulacan, PH
+            </p>
+          </motion.div>
+
+          {/* Right Column: Intro Bio + Arrow-in-Circle CTA + Socials + Stacked Stats */}
+          <motion.div
+            style={
+              animateDesktop
+                ? {
+                    y: rightY,
+                    opacity: rightOpacity,
+                    pointerEvents: sidePointerEvents,
+                  }
+                : undefined
+            }
+            className="pointer-events-auto will-change-transform max-w-xl lg:max-w-[270px] xl:max-w-[340px] 2xl:max-w-[380px] text-left lg:ml-auto"
+          >
               <p className="text-slate-600 text-sm sm:text-base lg:text-[13px] xl:text-[15px] leading-relaxed font-secondary mb-5 lg:mb-6">
                 Hi, I&apos;m Marc Carmona, a UX &amp; Product Engineer
                 specializing in code-first UI/UX. As an Interaction Architect
@@ -227,10 +362,10 @@ export default function Hero() {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 }
 
