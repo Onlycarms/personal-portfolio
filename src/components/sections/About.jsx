@@ -1,7 +1,47 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+
+const craftListVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.14,
+    },
+  },
+};
+
+const craftSpecVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const craftSpecs = [
+  {
+    key: "INTERFACE",
+    label: "Interaction & Systems UI",
+    copy: "Wireframes, user flows, micro-interactions, and accessible responsive layouts.",
+  },
+  {
+    key: "STACK",
+    label: "Frontend Architecture",
+    copy: "React, Next.js, Tailwind CSS, Framer Motion, and modular component state.",
+  },
+  {
+    key: "DELIVERY",
+    label: "Concept to Production",
+    copy: "Browser-native prototypes engineered through to fast, maintainable web apps.",
+  },
+];
 
 const bentoGridVariants = {
   hidden: {},
@@ -60,111 +100,157 @@ const bentoItemVariants = {
 const principles = [
   {
     number: "01",
-    title: "CODE-FIRST UX",
-    description: "Architect intuitive, accessible, and responsive user journeys directly in code—aligning visual craft, micro-interactions, and front-end state from day one.",
+    title: "DESIGN IN THE MEDIUM",
+    description:
+      "Solve layout rhythm, motion timing, and edge-case states directly in live code—eliminating the fidelity loss of static design handoffs.",
     span: "lg:col-span-7",
   },
   {
     number: "02",
-    title: "ACCOUNTABLE INNOVATION",
-    description: "Leverage AI-assisted workflows as a catalyst to accelerate rapid prototyping and delivery, while always maintaining full ownership of the underlying architecture and application logic.",
+    title: "ACCOUNTABLE AI WORKFLOWS",
+    description:
+      "Use AI tooling as a speed multiplier for exploration and velocity while keeping strict human ownership over architecture, logic, and code quality.",
     span: "lg:col-span-5",
   },
   {
     number: "03",
-    title: "RAPID PROTOTYPING",
-    description: "Engineer functional prototypes and production-ready products that solve real-world bottlenecks, measuring every build's true value by its everyday impact on users and businesses.",
+    title: "OUTCOME-DRIVEN SHIPPING",
+    description:
+      "Measure every build by the real bottlenecks it removes for users and businesses—favoring clarity, speed, and everyday reliability over visual noise.",
     span: "lg:col-span-5",
   },
   {
     number: "04",
     title: "COLLABORATIVE GROWTH",
-    description: "Bridge design and engineering while actively supporting the success of peers, recognizing that shared knowledge and clear communication create a stronger environment for teams and products to grow.",
+    description:
+      "Bridge design and engineering with clear communication, shared patterns, and active peer support that make the entire team faster.",
     span: "lg:col-span-7",
   },
 ];
 
 export default function About() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="about" className="w-full flex flex-col">
-      
-      {/* Row 1: Light Workflow Section (2x2 Editorial Grid on xl+) */}
-      <div className="w-full bg-transparent py-8 sm:py-12 md:py-16 xl:py-24">
+      {/* Row 1: Light Craft & Spec Section (Asymmetric 5/7 Editorial Grid on lg+) */}
+      <div className="w-full bg-transparent py-10 sm:py-14 md:py-18 xl:py-24">
         <div className="container-custom">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-y-8 sm:gap-y-10 xl:gap-y-12 gap-x-10 xl:gap-x-16 items-start">
-            {/* Top-Left: Section Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-black font-primary uppercase leading-[0.95]">
-                THE<br />WORKFLOW
-              </h2>
-            </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 xl:gap-x-16 items-stretch">
+            {/* Left Column (5 cols): Eyebrow + Heading + Blueprint Figure */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-7 lg:gap-8">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
+                  />
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    DISCIPLINE
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-dark font-primary uppercase leading-[0.95]">
+                  THE
+                  <br />
+                  CRAFT
+                </h2>
+              </motion.div>
 
-            {/* Top-Right: Paragraph 1 (Aligned with Title) */}
-            <motion.div
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{
-                duration: 0.75,
-                delay: 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <p className="text-gray-800 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
-                Great products aren&apos;t just handed off; they are engineered from the first interaction. As a{" "}
-                <span className="text-primary font-bold">
-                  UX &amp; Product Engineer
-                </span>
-                , my priority is the end-user experience—bridging intuitive interaction design with solid front-end architecture.
-              </p>
-            </motion.div>
+              <motion.figure
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, y: 24, scale: 0.985 }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{
+                  duration: 0.8,
+                  delay: 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-full"
+              >
+                <div className="relative w-full rounded-lg overflow-hidden border border-black/10 bg-white">
+                  <Image
+                    src="/workflow-realistic.webp"
+                    alt="Workspace showing hand-sketched UX wireframes alongside a split-screen code editor and live production web application"
+                    width={1376}
+                    height={768}
+                    quality={95}
+                    sizes="(max-width: 1023px) 92vw, (max-width: 1279px) 40vw, 480px"
+                    className="w-full h-auto object-cover brightness-[1.04] contrast-[0.95] saturate-[0.96]"
+                  />
+                </div>
+                <figcaption className="mt-2.5 flex items-center justify-between gap-3 font-mono text-[11px] leading-none uppercase tracking-widest text-slate-500 select-none">
+                  <span>FIG 01 — WIREFRAME TO CODE</span>
+                  <span className="text-slate-400">UX / UI / PROD</span>
+                </figcaption>
+              </motion.figure>
+            </div>
 
-            {/* Bottom-Left: Realistic Workflow Image */}
-            <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative w-full rounded-sm overflow-hidden border border-slate-300/80 bg-white shadow-xs"
-            >
-              <Image
-                src="/workflow-realistic.webp"
-                alt="Photorealistic workspace showing hand-sketched UX wireframes alongside a split-screen code editor and live production web application"
-                width={1376}
-                height={768}
-                sizes="(max-width: 1279px) 92vw, 560px"
-                className="w-full h-auto object-cover"
-              />
-            </motion.div>
+            {/* Right Column (7 cols): Lead Hook + Bio + 3-Row Architectural Spec Sheet */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-8 lg:gap-10">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.25 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <p className="font-primary font-semibold text-dark text-[1.375rem] sm:text-2xl xl:text-[1.625rem] leading-[1.25] tracking-[-0.02em]">
+                  Great products aren&apos;t just handed off; they are
+                  engineered from the first interaction.
+                </p>
+                <p className="mt-3.5 sm:mt-4 font-secondary text-[15px] sm:text-base text-slate-600 leading-[1.65]">
+                  As a{" "}
+                  <span className="text-primary font-semibold">
+                    UX &amp; Product Engineer
+                  </span>
+                  , I close the gap between design intent and live
+                  software—shaping how an interface feels, responds, and scales
+                  directly in the browser.
+                </p>
+              </motion.div>
 
-            {/* Bottom-Right: Paragraph 2 (Aligned with Image) */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.18,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <p className="text-gray-800 text-base sm:text-lg xl:text-xl leading-relaxed font-normal">
-                Through code-first UI/UX and AI-assisted workflows, I accelerate rapid prototyping while keeping full ownership of system logic and user flows. This approach lets me turn complex requirements into{" "}
-                <span className="text-primary font-bold">
-                  production-ready web applications
-                </span>
-                .
-              </p>
-            </motion.div>
+              <motion.ul
+                variants={
+                  prefersReducedMotion ? undefined : craftListVariants
+                }
+                initial={prefersReducedMotion ? false : "hidden"}
+                whileInView="visible"
+                viewport={{ once: false, amount: 0.2 }}
+                className="divide-y divide-slate-200/90 border-y border-slate-200/90"
+              >
+                {craftSpecs.map((item) => (
+                  <motion.li
+                    key={item.key}
+                    variants={
+                      prefersReducedMotion ? undefined : craftSpecVariants
+                    }
+                    className="py-3.5 sm:py-4 grid grid-cols-[5.75rem_1fr] sm:grid-cols-[6rem_11.5rem_1fr] xl:grid-cols-[6.25rem_13rem_1fr] items-baseline gap-x-4 gap-y-1"
+                  >
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                      {item.key}
+                    </span>
+                    <h3 className="font-primary text-sm sm:text-[15px] font-semibold text-dark tracking-tight">
+                      {item.label}
+                    </h3>
+                    <p className="col-start-2 sm:col-start-3 font-secondary text-sm text-slate-600 leading-relaxed">
+                      {item.copy}
+                    </p>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
           </div>
         </div>
       </div>
@@ -177,6 +263,15 @@ export default function About() {
         <div className="container-custom relative z-10">
           {/* Full-Width Section Title */}
           <div className="mb-10 sm:mb-12 md:mb-14">
+            <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
+              />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                STANDARDS
+              </span>
+            </div>
             <h3 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
               CORE PRINCIPLES
             </h3>

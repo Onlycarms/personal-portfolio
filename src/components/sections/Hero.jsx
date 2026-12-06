@@ -77,15 +77,18 @@ export default function Hero() {
   );
 
   // Phase 2 (0.28 -> 0.95): Portrait stays delayed first, then lags & dissolves smoothly into About
-  const portraitDesktopY = useTransform(
+  const rawPortraitDesktopY = useTransform(
     smoothProgress,
     [0, 0.28, 0.95],
     [0, -18, 135]
   );
+  const portraitDesktopY = useTransform(rawPortraitDesktopY, (v) =>
+    Math.abs(v) < 0.5 ? 0 : v
+  );
   const portraitDesktopScale = useTransform(
     smoothProgress,
     [0, 0.28, 0.95],
-    [1, 1.025, 0.97]
+    [1, 1, 0.97]
   );
   const portraitDesktopOpacity = useTransform(
     smoothProgress,
@@ -94,7 +97,10 @@ export default function Hero() {
   );
 
   // Subtle delayed portrait lag on mobile/tablet without trapping vertical stack
-  const portraitMobileY = useTransform(smoothProgress, [0, 0.6], [0, 55]);
+  const rawPortraitMobileY = useTransform(smoothProgress, [0, 0.6], [0, 55]);
+  const portraitMobileY = useTransform(rawPortraitMobileY, (v) =>
+    Math.abs(v) < 0.5 ? 0 : v
+  );
 
   const animateDesktop = isDesktop && !prefersReducedMotion;
 
@@ -131,24 +137,23 @@ export default function Hero() {
                   ? { y: portraitMobileY }
                   : undefined
             }
-            className="relative flex justify-center pointer-events-none select-none will-change-transform lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10"
+            className="relative flex justify-center pointer-events-none select-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10"
           >
-            <div
-              className="relative aspect-square w-[min(104vw,480px)] sm:w-[min(92vw,560px)] md:w-[min(84vw,640px)] -mt-10 sm:-mt-12 lg:mt-0 lg:w-[min(82vw,110svh)] xl:w-[min(78vw,111svh)] 2xl:w-[min(76vw,111svh)] lg:max-w-[1320px]"
-              style={{
-                maskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
-              }}
-            >
+            <div className="relative aspect-square w-[min(104vw,480px)] sm:w-[min(92vw,560px)] md:w-[min(84vw,640px)] -mt-10 sm:-mt-12 lg:mt-0 lg:w-[min(82vw,110svh)] xl:w-[min(78vw,111svh)] 2xl:w-[min(76vw,111svh)] lg:max-w-[1320px]">
               <Image
                 src="/marc-carmona-full.webp"
                 alt="Marc Carmona"
                 fill
                 priority
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 86vw, (max-width: 1536px) 80vw, 1200px"
+                unoptimized
+                decoding="sync"
                 className="object-contain object-bottom"
+                style={{
+                  maskImage:
+                    "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, rgba(0,0,0,1) 58%, rgba(0,0,0,0.45) 80%, rgba(0,0,0,0) 98%)",
+                }}
               />
             </div>
           </motion.div>
