@@ -53,15 +53,30 @@ export function Preloader() {
           className="fixed inset-0 z-[9999] bg-[#f5f7fa] text-[#333333] flex flex-col items-center justify-center p-6 select-none pointer-events-auto"
         >
           {/* Centered Minimal Container */}
-          <div className="w-full max-w-[320px] sm:max-w-[420px] flex flex-col items-center">
-            
-            {/* Big Bold Uppercase Name */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#444444] font-primary uppercase mb-4 text-center">
+          <div className="w-full max-w-[260px] sm:max-w-[300px] flex flex-col items-center">
+
+            {/* Large Numeric Progress Counter */}
+            <div className="relative flex items-center justify-center mb-4">
+              {progress < 100 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center text-6xl sm:text-7xl md:text-8xl font-extrabold leading-none tracking-[0.08em] pl-[0.08em] tabular-nums font-primary text-[#222222]/20 blur-[3px] scale-105 pointer-events-none"
+                >
+                  {progress}
+                </span>
+              )}
+              <span className="relative text-6xl sm:text-7xl md:text-8xl font-extrabold leading-none tracking-[0.08em] pl-[0.08em] tabular-nums font-primary text-[#222222]">
+                {progress}
+              </span>
+            </div>
+
+            {/* Tracked Uppercase Name */}
+            <h1 className="text-[11px] sm:text-xs font-semibold tracking-[0.3em] pl-[0.3em] text-[#555555] font-secondary uppercase mb-4 text-center">
               MARC CARMONA
             </h1>
 
             {/* Thin Accent Progress Bar with Digitalized Laser Light Effect */}
-            <div className="w-full h-[2.5px] bg-[#e0e0e0] rounded-full overflow-hidden relative mb-2">
+            <div className="w-full h-[2px] bg-[#e0e0e0] rounded-full overflow-hidden relative">
               <motion.div
                 className="h-full bg-primary rounded-full relative overflow-hidden shadow-[0_0_8px_rgba(37,99,235,0.5)]"
                 style={{ width: `${progress}%` }}
@@ -74,12 +89,6 @@ export function Preloader() {
                   transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
                 />
               </motion.div>
-            </div>
-
-            {/* Sub-label Row: Clean LOADING & Percentage */}
-            <div className="w-full flex items-center justify-between font-mono text-[10px] sm:text-xs font-semibold tracking-widest text-[#777777] uppercase px-0.5">
-              <span>LOADING</span>
-              <span>{progress}%</span>
             </div>
 
           </div>
