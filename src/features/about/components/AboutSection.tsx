@@ -85,7 +85,73 @@ export function AboutSection() {
 
   return (
     <section id="about" className="w-full flex flex-col">
-      {/* Row 1: Light Craft & Spec Section (Asymmetric 5/7 Editorial Grid on lg+) */}
+      {/* Row 1: Dark Core Principles Section (Full-Width Header + 4-Card Bento Grid) */}
+      <div
+        data-theme="dark"
+        className="w-full bg-black text-white py-14 sm:py-16 md:py-20 xl:py-24 relative overflow-hidden"
+      >
+        {/* Minimalist background dotted matrix overlay with slanting bottom-left fade */}
+        <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_100%_at_0%_100%,#000_25%,transparent_85%)]" />
+
+        <div className="container-custom relative z-10">
+          {/* Full-Width Section Title */}
+          <div className="mb-10 sm:mb-12 md:mb-14">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
+              CORE PRINCIPLES
+            </h2>
+          </div>
+
+          {/* 4-Card Staggered Bento Grid */}
+          <motion.div
+            variants={bentoGridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6"
+          >
+            {principles.map((item) => (
+              <motion.div
+                key={item.number}
+                variants={bentoCardVariants}
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.35, ease: "easeOut" },
+                }}
+                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.2)] p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-[border-color,box-shadow] duration-300 overflow-hidden`}
+              >
+                {/* Subtle ambient glow on hover */}
+                <div className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/10 via-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                {/* Card Top Bar: Number Pill */}
+                <motion.div
+                  variants={bentoItemVariants}
+                  className="relative z-10 flex items-center mb-6 sm:mb-8"
+                >
+                  <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs sm:text-sm tracking-widest">
+                    {item.number}
+                  </span>
+                </motion.div>
+
+                {/* Card Content: Principle Title & Description */}
+                <motion.div
+                  variants={bentoItemVariants}
+                  className="relative z-10 mt-auto"
+                >
+                  <h3 className="text-white font-bold text-lg sm:text-xl md:text-2xl tracking-wide uppercase font-primary mb-2.5 sm:mb-3 group-hover:text-primary transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-secondary">
+                    {item.description}
+                  </p>
+                </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Row 2: Light Craft & Spec Section (Asymmetric 5/7 Editorial Grid on lg+) */}
       <div className="w-full bg-transparent py-10 sm:py-14 md:py-18 xl:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 xl:gap-x-16 items-stretch">
@@ -196,72 +262,6 @@ export function AboutSection() {
               </motion.ul>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Row 2: Dark Core Principles Section (Full-Width Header + 4-Card Bento Grid) */}
-      <div
-        data-theme="dark"
-        className="w-full bg-black text-white py-14 sm:py-16 md:py-20 xl:py-24 relative overflow-hidden"
-      >
-        {/* Minimalist background dotted matrix overlay with slanting bottom-left fade */}
-        <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_100%_at_0%_100%,#000_25%,transparent_85%)]" />
-
-        <div className="container-custom relative z-10">
-          {/* Full-Width Section Title */}
-          <div className="mb-10 sm:mb-12 md:mb-14">
-            <h3 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
-              CORE PRINCIPLES
-            </h3>
-          </div>
-
-          {/* 4-Card Staggered Bento Grid */}
-          <motion.div
-            variants={bentoGridVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6"
-          >
-            {principles.map((item) => (
-              <motion.div
-                key={item.number}
-                variants={bentoCardVariants}
-                whileHover={{
-                  y: -6,
-                  transition: { duration: 0.35, ease: "easeOut" },
-                }}
-                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.2)] p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-[border-color,box-shadow] duration-300 overflow-hidden`}
-              >
-                {/* Subtle ambient glow on hover */}
-                <div className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/10 via-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                {/* Card Top Bar: Number Pill */}
-                <motion.div
-                  variants={bentoItemVariants}
-                  className="relative z-10 flex items-center mb-6 sm:mb-8"
-                >
-                  <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs sm:text-sm tracking-widest">
-                    {item.number}
-                  </span>
-                </motion.div>
-
-                {/* Card Content: Principle Title & Description */}
-                <motion.div
-                  variants={bentoItemVariants}
-                  className="relative z-10 mt-auto"
-                >
-                  <h4 className="text-white font-bold text-lg sm:text-xl md:text-2xl tracking-wide uppercase font-primary mb-2.5 sm:mb-3 group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h4>
-                  <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-secondary">
-                    {item.description}
-                  </p>
-                </motion.div>
-              </motion.div>
-            ))}
-          </motion.div>
         </div>
       </div>
     </section>
