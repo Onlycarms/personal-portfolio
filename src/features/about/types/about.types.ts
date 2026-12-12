@@ -6,7 +6,9 @@ export interface CraftSpec {
 
 export interface CorePrinciple {
   number: string;
+  problem: string;
   title: string;
   description: string;
   span: string;
+  highlighted?: boolean;
 }

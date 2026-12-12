@@ -85,7 +85,7 @@ export function AboutSection() {
 
   return (
     <section id="about" className="w-full flex flex-col">
-      {/* Row 1: Dark Core Principles Section (Full-Width Header + 4-Card Bento Grid) */}
+      {/* Row 1: Dark Dual-Audience Bento Grid ("THE FRICTION & THE FIX") */}
       <div
         data-theme="dark"
         className="w-full bg-black text-white py-14 sm:py-16 md:py-20 xl:py-24 relative overflow-hidden"
@@ -97,7 +97,7 @@ export function AboutSection() {
           {/* Full-Width Section Title */}
           <div className="mb-10 sm:mb-12 md:mb-14">
             <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
-              CORE PRINCIPLES
+              THE FRICTION &amp; THE FIX
             </h2>
           </div>
 
@@ -109,53 +109,98 @@ export function AboutSection() {
             viewport={{ once: true, amount: 0.2 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 md:gap-6"
           >
-            {principles.map((item) => (
-              <motion.div
-                key={item.number}
-                variants={bentoCardVariants}
-                whileHover={{
-                  y: -6,
-                  transition: { duration: 0.35, ease: "easeOut" },
-                }}
-                className={`${item.span} group relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.2)] p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[210px] sm:min-h-[235px] transition-[border-color,box-shadow] duration-300 overflow-hidden`}
-              >
-                {/* Subtle ambient glow on hover */}
-                <div className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/10 via-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {principles.map((item) => {
+              const isHighlighted = Boolean(item.highlighted);
 
-                {/* Card Top Bar: Number Pill */}
+              return (
                 <motion.div
-                  variants={bentoItemVariants}
-                  className="relative z-10 flex items-center mb-6 sm:mb-8"
+                  key={item.number}
+                  variants={bentoCardVariants}
+                  whileHover={{
+                    y: -6,
+                    transition: { duration: 0.35, ease: "easeOut" },
+                  }}
+                  className={`${item.span} group relative rounded-2xl ${
+                    isHighlighted
+                      ? "bg-gradient-to-br from-neutral-950 via-neutral-950 to-primary/[0.12] border border-primary/45 shadow-[0_18px_44px_-15px_rgba(37,99,235,0.28)] hover:border-primary/75 hover:shadow-[0_24px_52px_-12px_rgba(37,99,235,0.38)]"
+                      : "bg-neutral-950/90 border border-neutral-800/90 hover:border-primary/50 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.2)]"
+                  } p-6 sm:p-8 md:p-9 flex flex-col justify-between min-h-[220px] sm:min-h-[245px] transition-[border-color,box-shadow] duration-300 overflow-hidden`}
                 >
-                  <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs sm:text-sm tracking-widest">
-                    {item.number}
-                  </span>
-                </motion.div>
+                  {/* Top-edge highlight hairline for featured Card 04 */}
+                  {isHighlighted && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+                    />
+                  )}
 
-                {/* Card Content: Principle Title & Description */}
-                <motion.div
-                  variants={bentoItemVariants}
-                  className="relative z-10 mt-auto"
-                >
-                  <h3 className="text-white font-bold text-lg sm:text-xl md:text-2xl tracking-wide uppercase font-primary mb-2.5 sm:mb-3 group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-secondary">
-                    {item.description}
-                  </p>
+                  {/* Ambient blue glow layers (resting on highlighted card, hover on standard cards) */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-primary/15 blur-3xl transition-opacity duration-500 ${
+                      isHighlighted
+                        ? "opacity-75 group-hover:opacity-100"
+                        : "opacity-0 group-hover:opacity-100"
+                    }`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/10 via-primary/[0.03] to-transparent transition-opacity duration-500 ${
+                      isHighlighted
+                        ? "opacity-75 group-hover:opacity-100"
+                        : "opacity-0 group-hover:opacity-100"
+                    }`}
+                  />
+
+                  {/* Card Top Bar: Number Pill */}
+                  <motion.div
+                    variants={bentoItemVariants}
+                    className="relative z-10 flex items-center mb-6 sm:mb-8"
+                  >
+                    <span
+                      className={`inline-flex items-center justify-center px-3 py-1 rounded-full font-mono font-bold text-xs sm:text-sm tracking-widest ${
+                        isHighlighted
+                          ? "bg-primary/20 border border-primary/40 text-primary-light"
+                          : "bg-primary/10 border border-primary/25 text-primary"
+                      }`}
+                    >
+                      {item.number}
+                    </span>
+                  </motion.div>
+
+                  {/* Card Content: Problem Eyebrow → Solution Title → Proof Copy */}
+                  <motion.div
+                    variants={bentoItemVariants}
+                    className="relative z-10 mt-auto"
+                  >
+                    <p
+                      className={`font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-2 ${
+                        isHighlighted
+                          ? "text-primary-light/90"
+                          : "text-neutral-400"
+                      }`}
+                    >
+                      {item.problem}
+                    </p>
+                    <h3 className="text-white font-bold text-lg sm:text-xl md:text-2xl tracking-wide uppercase font-primary mb-2.5 sm:mb-3 group-hover:text-primary transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-secondary">
+                      {item.description}
+                    </p>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
-            ))}
+              );
+            })}
           </motion.div>
         </div>
       </div>
 
-      {/* Row 2: Light Craft & Spec Section (Asymmetric 5/7 Editorial Grid on lg+) */}
+      {/* Row 2: Light Dual-Audience Breakdown ("THE APPROACH", Asymmetric 5/7 Grid on lg+) */}
       <div className="w-full bg-transparent py-10 sm:py-14 md:py-18 xl:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 xl:gap-x-16 items-stretch">
-            {/* Left Column (5 cols): Heading + Blueprint Figure */}
+            {/* Left Column (5 cols): Heading + Workspace Visual */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-7 lg:gap-8">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
@@ -169,11 +214,11 @@ export function AboutSection() {
                 <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-dark font-primary uppercase leading-[0.95]">
                   THE
                   <br />
-                  CRAFT
+                  APPROACH
                 </h2>
               </motion.div>
 
-              <motion.figure
+              <motion.div
                 initial={
                   prefersReducedMotion
                     ? false
@@ -199,14 +244,10 @@ export function AboutSection() {
                     className="w-full h-auto object-cover brightness-[1.04] contrast-[0.95] saturate-[0.96]"
                   />
                 </div>
-                <figcaption className="mt-2.5 flex items-center justify-between gap-3 font-mono text-[11px] leading-none uppercase tracking-widest text-slate-500 select-none">
-                  <span>FIG 01 — WIREFRAME TO CODE</span>
-                  <span className="text-slate-400">UX / UI / PROD</span>
-                </figcaption>
-              </motion.figure>
+              </motion.div>
             </div>
 
-            {/* Right Column (7 cols): Lead Hook + Bio + 3-Row Architectural Spec Sheet */}
+            {/* Right Column (7 cols): Promise Headline + 3-Row Value Breakdown */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-8 lg:gap-10">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
@@ -219,17 +260,17 @@ export function AboutSection() {
                 }}
               >
                 <p className="font-primary font-semibold text-dark text-[1.375rem] sm:text-2xl xl:text-[1.625rem] leading-[1.25] tracking-[-0.02em]">
-                  Great products aren&apos;t just handed off; they are
-                  engineered from the first interaction.
+                  Great products don&apos;t stall in handoff. They&apos;re built
+                  end-to-end.
                 </p>
                 <p className="mt-3.5 sm:mt-4 font-secondary text-[15px] sm:text-base text-slate-600 leading-[1.65]">
                   As a{" "}
                   <span className="text-primary font-semibold">
                     UX &amp; Product Engineer
                   </span>
-                  , I close the gap between design intent and live
-                  software—shaping how an interface feels, responds, and scales
-                  directly in the browser.
+                  , I turn rough ideas, messy workflows, and static designs into
+                  fast, polished web applications built for real users and
+                  structured cleanly for growing teams.
                 </p>
               </motion.div>
 
@@ -246,12 +287,12 @@ export function AboutSection() {
                     variants={
                       prefersReducedMotion ? undefined : craftSpecVariants
                     }
-                    className="py-3.5 sm:py-4 grid grid-cols-[5.75rem_1fr] sm:grid-cols-[6rem_11.5rem_1fr] xl:grid-cols-[6.25rem_13rem_1fr] items-baseline gap-x-4 gap-y-1"
+                    className="py-3.5 sm:py-4 grid grid-cols-[6.75rem_1fr] sm:grid-cols-[7.25rem_13.5rem_1fr] xl:grid-cols-[7.5rem_15rem_1fr] items-baseline gap-x-4 gap-y-1"
                   >
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                       {item.key}
                     </span>
-                    <h3 className="font-primary text-sm sm:text-[15px] font-semibold text-dark tracking-tight">
+                    <h3 className="font-primary text-sm sm:text-[15px] font-semibold text-dark tracking-tight leading-snug">
                       {item.label}
                     </h3>
                     <p className="col-start-2 sm:col-start-3 font-secondary text-sm text-slate-600 leading-relaxed">

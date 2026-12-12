@@ -2,49 +2,54 @@ import type { CorePrinciple, CraftSpec } from "../types/about.types";
 
 export const craftSpecs: readonly CraftSpec[] = [
   {
-    key: "INTERFACE",
-    label: "Interaction & Systems UI",
-    copy: "Wireframes, user flows, micro-interactions, and accessible responsive layouts.",
+    key: "EXPERIENCE",
+    label: "Interfaces Users Trust Instantly",
+    copy: "Intuitive flows, responsive layouts, and subtle micro-interactions that make products feel credible on every screen.",
   },
   {
-    key: "STACK",
-    label: "Frontend Architecture",
-    copy: "React, Next.js, Tailwind CSS, Framer Motion, and modular component state.",
+    key: "ENGINEERING",
+    label: "Maintainable Front-End Systems",
+    copy: "React, Next.js, Tailwind CSS, and Framer Motion, written as modular, accessible code built to load fast and scale cleanly.",
   },
   {
     key: "DELIVERY",
     label: "Concept to Production",
-    copy: "Browser-native prototypes engineered through to fast, maintainable web apps.",
+    copy: "From browser-native prototypes to live deployment, engineered to ship quickly without sacrificing code quality.",
   },
 ];
 
 export const principles: readonly CorePrinciple[] = [
   {
     number: "01",
-    title: "DESIGN IN THE MEDIUM",
+    problem: "THE PROBLEM: DESIGNS BREAK DURING HANDOFF",
+    title: "ZERO-LOSS EXECUTION",
     description:
-      "Solve layout rhythm, motion timing, and edge-case states directly in live code—eliminating the fidelity loss of static design handoffs.",
+      "Static mockups often feel stiff once coded. I bridge design and engineering directly in the browser, shipping live interfaces that hold every detail of the original vision.",
     span: "lg:col-span-7",
   },
   {
     number: "02",
-    title: "ACCOUNTABLE AI WORKFLOWS",
+    problem: "THE PROBLEM: SLOW DELIVERY OR FRAGILE AI CODE",
+    title: "HIGH VELOCITY, CLEAN ARCHITECTURE",
     description:
-      "Use AI tooling as a speed multiplier for exploration and velocity while keeping strict human ownership over architecture, logic, and code quality.",
+      "Speed shouldn't create technical debt. I use AI workflows to accelerate exploration and shipping while keeping strict human ownership over logic, security, and maintainability.",
     span: "lg:col-span-5",
   },
   {
     number: "03",
-    title: "OUTCOME-DRIVEN SHIPPING",
+    problem: "THE PROBLEM: PRETTY UI THAT STALLS USERS",
+    title: "CLARITY BUILT FOR OUTCOMES",
     description:
-      "Measure every build by the real bottlenecks it removes for users and businesses—favoring clarity, speed, and everyday reliability over visual noise.",
+      "Visual noise slows people down. Every layout, flow, and interaction is built to cut friction, load fast, and guide users cleanly toward the actions that matter.",
     span: "lg:col-span-5",
   },
   {
     number: "04",
-    title: "COLLABORATIVE GROWTH",
+    problem: "THE PROBLEM: SILOED WORKFLOWS & DELAYS",
+    title: "BUILT TO PLUG IN & SHIP",
     description:
-      "Bridge design and engineering with clear communication, shared patterns, and active peer support that make the entire team faster.",
+      "Whether partnering directly with a founder or embedding into a product squad, I speak both design and code, cutting miscommunication and keeping releases moving.",
     span: "lg:col-span-7",
+    highlighted: true,
   },
 ];

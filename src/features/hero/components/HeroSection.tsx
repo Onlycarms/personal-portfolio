@@ -171,7 +171,7 @@ export function HeroSection() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-48 xl:h-56 z-20 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/80 to-transparent"
           />
 
-          {/* Giant Hero Title Layered In Front of Portrait (z-30) — Scrolls Up First */}
+          {/* Giant Hero Title Layered In Front of Portrait (z-30), Scrolls Up First */}
           <motion.div
             style={
               animateDesktop ? { y: titleY, opacity: titleOpacity } : undefined
@@ -187,7 +187,7 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Left Role Column & Right Intro/CTA/Stats Column — Scroll Up First */}
+        {/* Left Role Column & Right Intro/CTA/Stats Column, Scroll Up First */}
         <div className="relative z-40 lg:order-1 lg:flex-1 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-8 w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-5 pb-8 lg:pt-20 lg:pb-8 xl:pb-12 lg:pointer-events-none">
           {/* Left Column: Role Headline */}
           <motion.div

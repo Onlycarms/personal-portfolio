@@ -1,3 +1,3 @@
 export { AboutSection } from "./components/AboutSection";
 export { craftSpecs, principles } from "./data/about.data";
-export type { CraftSpec, CorePrinciple } from "./types/about.types";
+export type { CorePrinciple, CraftSpec } from "./types/about.types";

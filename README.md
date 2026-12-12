@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🚀 Marc Carmona — Portfolio
+# 🚀 Marc Carmona | Portfolio
 
 **UX & Product Engineer · Interaction Architect · Rapid Prototyper**
 
-A code-first personal portfolio engineered with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion** — showcasing production-ready digital products, scroll-linked motion systems, and UI/UX craft.
+A code-first personal portfolio engineered with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion**, showcasing production-ready digital products, scroll-linked motion systems, and UI/UX craft.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.1-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -52,8 +52,8 @@ Dedicated `/projects` border-to-border editorial index of all 9 builds paired wi
 <tr>
 <td>
 
-### 🧭 Core Principles & The Craft
-High-contrast About flow pairing a dark 4-card staggered **Core Principles** bento grid with an asymmetric 5/7 **The Craft** architectural spec sheet.
+### 🧭 The Friction & The Fix + The Approach
+Dual-audience About flow pairing a dark 4-card **The Friction & The Fix** problem-to-solution bento grid with an asymmetric 5/7 **The Approach** value breakdown.
 
 </td>
 <td>
@@ -109,7 +109,7 @@ carmona-portfolio/
     ├── features/                 # Self-contained domain modules (components, data, utils, types, barrel API)
     │   ├── hero/                 # Sticky two-phase scroll hero stage, stats, & tech stack popover
     │   ├── projects/             # 3D tactile folder showcase, full archive list, & fullscreen detail modal
-    │   ├── about/                # Dark Core Principles bento grid & light "The Craft" spec sheet
+    │   ├── about/                # Dark "The Friction & The Fix" bento grid & "The Approach" breakdown
     │   ├── experience/           # Connected professional & academic timeline
     │   └── contact/              # Dark CTA footer & Start-a-Project inquiry modal
     └── shared/                   # Cross-cutting UI primitives, layout, site config, & global styles

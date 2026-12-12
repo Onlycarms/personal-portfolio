@@ -29,7 +29,7 @@ export function ContactFooter() {
                 className="inline-flex flex-col items-start cursor-pointer group mb-8 md:mb-10"
               >
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight font-primary transition-colors duration-300 mb-1 opacity-90">
-                  Anything in Mind?
+                  Building a product?
                 </h2>
                 <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
                   <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-tight font-primary group-hover:text-primary transition-colors duration-300 tracking-tight uppercase">
