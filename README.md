@@ -7,6 +7,7 @@
 A modern, animated personal portfolio built with **Next.js 16** and **Tailwind CSS 4** — designed to showcase my projects, design philosophy, and tech stack.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 
@@ -77,28 +78,26 @@ Subtle tsparticles background for visual depth
 </tr>
 </table>
 
-## 📂 Project Structure
+## 📂 Project Structure (Feature-Based Architecture)
 
-```
+```text
 src/
-├── app/
-│   └── page.js              # Main entry point
-├── components/
-│   ├── sections/
-│   │   ├── Navbar.jsx        # Responsive sidebar / bottom navigation
-│   │   ├── Hero.jsx          # Hero section with tech stack tooltips
-│   │   ├── About.jsx         # Design principles accordion
-│   │   ├── Projects.jsx      # Project showcase grid
-│   │   ├── TechStack.jsx     # Technology stack display
-│   │   ├── Experience.jsx    # Work experience timeline
-│   │   └── Footer.jsx        # Footer with links
-│   └── ui/
-│       ├── Preloader.jsx     # Animated loading screen
-│       ├── CometCard.jsx     # Glowing comet border card
-│       ├── ProjectDetailModal.jsx  # Project detail overlay
-│       ├── FloatingLines.jsx       # Decorative SVG lines
-│       └── ...               # Additional UI primitives
-└── styles/                   # Global styles
+├── app/                          # Thin Next.js App Router layer (Server Components & Metadata)
+│   ├── layout.tsx                # Root layout, next/font setup, and persistent Navbar
+│   ├── page.tsx                  # Home route composing feature modules
+│   ├── projects/page.tsx         # /projects route
+│   └── experience/page.tsx       # /experience route
+├── features/                     # Self-contained domain modules (components, data, utils, types, barrel API)
+│   ├── hero/                     # Sticky two-phase hero stage & tech stack popover
+│   ├── about/                    # Craft spec grid & dark Core Principles bento grid
+│   ├── projects/                 # Featured 3D folder showcase, full archive, & fullscreen detail modal
+│   ├── experience/               # Connected professional & academic timeline
+│   └── contact/                  # Dark CTA footer & Start-a-Project inquiry modal
+└── shared/                       # Cross-cutting layout, UI primitives, site config, & global styles
+    ├── components/               # Navbar, Preloader, TextHoverEffect
+    ├── config/                   # Centralized site metadata & social links
+    ├── styles/                   # Tailwind CSS v4 @theme & global utility layers
+    └── types/                    # Ambient TypeScript declarations
 ```
 
 ## 📋 Featured Projects
