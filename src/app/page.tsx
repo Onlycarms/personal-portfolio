@@ -11,8 +11,8 @@ export default function HomePage() {
       <div className="w-full pb-0 flex flex-col min-h-screen">
         <main className="flex-1">
           <HeroSection />
-          <AboutSection />
           <FeaturedProjectsSection />
+          <AboutSection />
         </main>
         <ContactFooter />
       </div>

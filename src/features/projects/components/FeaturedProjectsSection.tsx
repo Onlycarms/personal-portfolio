@@ -44,7 +44,7 @@ export function FeaturedProjectsSection() {
     <>
       <section
         id="projects"
-        className="section-padding bg-transparent border-t border-slate-200/80 relative select-none"
+        className="section-padding bg-transparent relative select-none"
       >
         <div className="container-custom">
           {/* Section Header with "All Projects ↗" Headline Link (Preserved) */}
