@@ -200,8 +200,8 @@ export function AboutSection() {
       <div className="w-full bg-transparent py-10 sm:py-14 md:py-18 xl:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 xl:gap-x-16 items-stretch">
-            {/* Left Column (5 cols): Heading + Workspace Visual */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-7 lg:gap-8">
+            {/* Left Column (5 cols): Heading + Tall Workspace Visual */}
+            <div className="lg:col-span-5 flex flex-col gap-6 lg:gap-7">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -231,17 +231,16 @@ export function AboutSection() {
                   delay: 0.1,
                   ease: [0.22, 1, 0.36, 1] as const,
                 }}
-                className="w-full"
+                className="w-full lg:flex-1 lg:flex lg:flex-col"
               >
-                <div className="relative w-full rounded-lg overflow-hidden border border-black/10 bg-white">
+                <div className="relative w-full aspect-[4/5] sm:max-w-lg lg:max-w-none lg:aspect-auto lg:flex-1 lg:min-h-[450px] xl:min-h-[490px] rounded-xl overflow-hidden border border-black/10 bg-white">
                   <Image
-                    src="/workflow-realistic.webp"
-                    alt="Workspace showing hand-sketched UX wireframes alongside a split-screen code editor and live production web application"
-                    width={1376}
-                    height={768}
+                    src="/approach-workflow.webp"
+                    alt="End-to-end UX and product engineering workspace showing dot-grid UI wireframes, responsive mobile interface, component code editor, and live production web application"
+                    fill
                     quality={95}
                     sizes="(max-width: 1023px) 92vw, (max-width: 1279px) 40vw, 480px"
-                    className="w-full h-auto object-cover brightness-[1.04] contrast-[0.95] saturate-[0.96]"
+                    className="object-cover object-[50%_54%]"
                   />
                 </div>
               </motion.div>
