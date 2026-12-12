@@ -83,24 +83,24 @@ export function HeroSection() {
     (v: number): "none" | "auto" => (v > 0.28 ? "none" : "auto")
   );
 
-  // Phase 2 (0.28 -> 0.95): Portrait stays delayed first, then lags & dissolves smoothly into About
+  // Phase 2 (0.24 -> 0.85): Portrait holds briefly, then recedes & dissolves smoothly into Projects
   const rawPortraitDesktopY = useTransform(
     smoothProgress,
-    [0, 0.28, 0.95],
-    [0, -18, 135]
+    [0, 0.24, 0.85],
+    [0, -16, 120]
   );
   const portraitDesktopY = useTransform(rawPortraitDesktopY, (v: number) =>
     Math.abs(v) < 0.5 ? 0 : v
   );
   const portraitDesktopScale = useTransform(
     smoothProgress,
-    [0, 0.28, 0.95],
-    [1, 1, 0.97]
+    [0, 0.24, 0.85],
+    [1, 1, 0.96]
   );
   const portraitDesktopOpacity = useTransform(
     smoothProgress,
-    [0, 0.32, 0.62, 0.92],
-    [1, 1, 0.82, 0]
+    [0, 0.24, 0.52, 0.82],
+    [1, 1, 0.45, 0]
   );
 
   // Subtle delayed portrait lag on mobile/tablet without trapping vertical stack
@@ -123,7 +123,7 @@ export function HeroSection() {
     <section
       id="home"
       ref={heroRef}
-      className="relative w-full flex flex-col lg:h-[138svh]"
+      className="relative z-10 w-full flex flex-col lg:h-[132svh]"
     >
       {/* =================================================================== */}
       {/* Visual Hero Stage (Pinned on lg+ for smooth two-phase handoff)      */}
