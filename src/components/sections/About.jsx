@@ -137,7 +137,7 @@ export default function About() {
       <div className="w-full bg-transparent py-10 sm:py-14 md:py-18 xl:py-24">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 xl:gap-x-16 items-stretch">
-            {/* Left Column (5 cols): Eyebrow + Heading + Blueprint Figure */}
+            {/* Left Column (5 cols): Heading + Blueprint Figure */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-7 lg:gap-8">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
@@ -145,15 +145,6 @@ export default function About() {
                 viewport={{ once: false, amount: 0.25 }}
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
-                  />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                    DISCIPLINE
-                  </span>
-                </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-dark font-primary uppercase leading-[0.95]">
                   THE
                   <br />
@@ -263,15 +254,6 @@ export default function About() {
         <div className="container-custom relative z-10">
           {/* Full-Width Section Title */}
           <div className="mb-10 sm:mb-12 md:mb-14">
-            <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
-              <span
-                aria-hidden="true"
-                className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
-              />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
-                STANDARDS
-              </span>
-            </div>
             <h3 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black tracking-wider text-white uppercase font-primary leading-[0.95]">
               CORE PRINCIPLES
             </h3>
