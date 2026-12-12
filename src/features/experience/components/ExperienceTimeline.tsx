@@ -12,9 +12,9 @@ export function ExperienceTimeline() {
                 EXPERIENCE
               </h1>
               <p className="text-sm sm:text-base text-gray-600 max-w-2xl font-secondary leading-relaxed">
-                Building across front-end engineering and UI/UX design &mdash;
-                from enterprise solutions and 3D web platforms to
-                production-ready applications.
+                Building across front-end engineering and UI/UX design, from
+                enterprise solutions and 3D web platforms to production-ready
+                applications.
               </p>
             </div>
 

@@ -244,7 +244,7 @@ export function ProjectFolderCard({
                     {sheet.src ? (
                       <Image
                         src={sheet.src}
-                        alt={`${project.title} — ${sheet.title}`}
+                        alt={`${project.title} - ${sheet.title}`}
                         fill
                         sizes="(max-width: 768px) 65vw, 260px"
                         className="object-cover object-top"

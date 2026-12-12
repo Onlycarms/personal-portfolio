@@ -29,7 +29,7 @@ export const experiences: readonly ExperienceItem[] = [
     duration: "3 mos",
     location: "Philippines · On-site / Hybrid",
     role: "Web Developer Trainee",
-    dates: "APRIL 2026 — JUNE 2026 · 3 MOS",
+    dates: "APRIL 2026 - JUNE 2026 · 3 MOS",
     description:
       "Developed enterprise web platforms and interactive internal systems. Built responsive user interfaces, streamlined ticketing workflows, and integrated 3D interactive web experiences.",
     skills: [
@@ -50,7 +50,7 @@ export const experiences: readonly ExperienceItem[] = [
     duration: "3 mos",
     location: "Philippines",
     role: "Web Developer Trainee",
-    dates: "NOVEMBER 2025 — FEBRUARY 2026 · 3 MOS",
+    dates: "NOVEMBER 2025 - FEBRUARY 2026 · 3 MOS",
     description:
       "Built responsive client interfaces and customized content management solutions. Translated Figma prototypes into clean, component-driven layouts using React and Tailwind CSS.",
     skills: [
@@ -66,12 +66,12 @@ export const experiences: readonly ExperienceItem[] = [
     id: "nu-student",
     initials: "NU",
     year: "2022",
-    company: "National University — Baliwag",
+    company: "National University Baliwag",
     employmentType: "Academic Journey",
     duration: "4 yrs",
     location: "Baliwag, Bulacan, Philippines",
     role: "Hello World!",
-    dates: "2022 — 2026 · 4 YRS",
+    dates: "2022 - 2026 · 4 YRS",
     description:
       "Completed a 4-year rigorous curriculum in computing and application development. Designed and developed desktop applications, full-stack web platforms, mobile apps, and relational database systems.",
     skills: [
