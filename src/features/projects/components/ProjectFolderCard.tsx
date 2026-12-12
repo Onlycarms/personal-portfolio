@@ -67,7 +67,7 @@ export function ProjectFolderCard({
 
   const isOpen = isHovered || isFocused || (isTouchDevice && isTouchInView);
   const sheets = getProjectPreviewSheets(project);
-  const screenCount = Array.isArray(project?.images) ? project.images.length : 0;
+  const fileCount = Array.isArray(project?.images) ? project.images.length : 0;
 
   const handleCardClick = () => {
     if (onOpenProject) {
@@ -309,7 +309,9 @@ export function ProjectFolderCard({
                   isOpen ? "text-primary" : "text-slate-400"
                 }`}
               >
-                {isOpen ? "OPENING..." : `${screenCount} SCREENS`}
+                {isOpen
+                  ? "OPENING..."
+                  : `${fileCount} ${fileCount === 1 ? "FILE" : "FILES"}`}
               </span>
             </div>
 
