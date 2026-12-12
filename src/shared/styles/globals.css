@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #60a5fa;
+  --color-secondary: #e0f2fe;
+  --color-accent: #3b82f6;
+  --color-dark: #0f172a;
+  
+  --font-primary: var(--font-outfit, 'Outfit'), sans-serif;
+  --font-secondary: var(--font-inter, 'Inter'), sans-serif;
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  :root {
+    --background: #f8fafc; /* very light gray, almost white */
+    --foreground: #0f172a; /* slate 900 for text */
+    --dot-color: rgba(15, 23, 42, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-secondary antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-primary font-bold text-dark tracking-tight;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-8 py-3.5 font-primary text-base font-semibold rounded-full cursor-pointer transition-all duration-300 border-none outline-none;
+  }
+  .btn-primary {
+    @apply bg-primary text-white shadow-lg shadow-primary/30 hover:-translate-y-1 hover:shadow-primary/50;
+  }
+  .btn-secondary {
+    @apply bg-white text-primary border-2 border-primary hover:bg-primary/5 hover:border-primary-dark;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white shadow-xl rounded-2xl;
+  }
+  
+  .blue-gradient-bg {
+    @apply bg-gradient-to-br from-primary to-accent;
+  }
+  
+  .section-padding {
+    @apply py-20 md:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-5 sm:px-8 md:px-8 lg:px-14 xl:px-20;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl mb-12;
+  }
+}
+
+/* Utilities for the dotted noise background */
+.bg-dots {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
